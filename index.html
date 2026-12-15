@@ -101,10 +101,8 @@
 
    <div class="step">
     <div class="d">16–26 Nov<small>map editing</small></div>
-    <div><h3><span class="tag sim">sim</span>A clean navigation map from the point cloud</h3>
-     <ul><li>I cut a 2D top-view image out of the campus 3D point cloud (about 15.8 million points).</li>
-     <li>I fixed noisy spots and missing wall sections by hand in GIMP, and closed the walls as “virtual walls”.</li>
-     <li>The result is a closed, unambiguous map on which the planner can search for a path safely.</li></ul></div>
+    <div><h3><span class="tag sim">sim</span>The Campus Heart map is done</h3>
+     <ul><li>This is where I spent the most time. First I had to get to know the point cloud and learn how to edit it.</li><li>I made several recordings and compared the dimensions with each other and with distances measured in reality.</li><li>I cut a 2D top-view image out of the 3D point cloud (about 15.8 million points). I thinned it out so the map would be smaller and faster to handle.</li><li>I edited the 2D map in GIMP with layers: the raw map, the manual fixes and the virtual walls each on their own layer. I fixed noisy spots and missing wall sections by hand.</li><li>For the virtual walls the technique mattered too: I tried several methods before the walls were closed while the free passages stayed open.</li><li>The result is a closed, unambiguous map on which the planner can search for a path safely.</li></ul></div>
     <div class="ph two"><figure><img src="img/m_map_raw.jpg" alt="Grey, speckled top-view map from the point cloud" loading="lazy"><figcaption>Raw top view from the point cloud (16 Nov)</figcaption></figure><figure><img src="img/m_map_clean.jpg" alt="The same map with less noise and closed walls" loading="lazy"><figcaption>Corrected version (26 Nov)</figcaption></figure></div>
    </div>
 
@@ -152,7 +150,7 @@
    <div class="step">
     <div class="d">16–18 Dec<small>Campus Heart</small></div>
     <div><h3><span class="tag plan">plan</span>Campus Heart trial and handover</h3>
-     <ul><li>Recording a real Campus Heart map with the robot, with glass surfaces as keep-out zones.</li><li>The first autonomous A→B trip in Campus Heart, with the same program as in the lab.</li><li>Handover: documentation and demo. My contract ends on 18 December.</li></ul></div>
+     <ul><li>Trying the finished Campus Heart map with the real robot, with glass surfaces as keep-out zones.</li><li>The first autonomous A→B trip in Campus Heart, with the same program as in the lab.</li><li>Handover: documentation and demo. My contract ends on 18 December.</li></ul></div>
    </div>
 
   </div>
@@ -317,6 +315,7 @@
    <div class="prob"><div class="q">How accurate is the point cloud?</div><div class="a">Measuring to the centimetre in a point cloud is hard. In Campus Heart I measured the distances from the column where the scan started and compared them with the values measured in CloudCompare.</div><div class="when">3–5 Nov, CloudCompare</div></div>
    <div class="prob"><div class="q">Tilted map</div><div class="a">The floor leaned about 3° in the recording. I straightened the cloud using the floor plane, so the Gazebo world became level too.</div><div class="when">5 Nov</div></div>
    <div class="prob"><div class="q">Unneeded points</div><div class="a">The scan also picked up points beyond the glass and from the ceiling. I cut these away before making the map.</div><div class="when">3–5 Nov</div></div>
+   <div class="prob"><div class="q">A large, noisy campus map</div><div class="a">15.8 million points, several recordings. I thinned it out, compared dimensions with reality, handled layers in GIMP and tried several techniques for the virtual walls.</div><div class="when">16–26 Nov</div></div>
    <div class="prob open"><div class="q">A tight lab full of chairs</div><div class="a">Because of the ~10 cm clearance the robot often stops or gives up the goal. That is the safe direction, but for the demo it is better to set goals in the open area.</div><div class="when">15 Dec evening, 4 of 7 goals aborted</div></div>
    <div class="prob open"><div class="q">Glass walls</div><div class="a">The LiDAR sees through them, so they have to be drawn in as keep-out zones.</div><div class="when">especially important on campus</div></div>
    <div class="prob open"><div class="q">Simulated robot controller crashing</div><div class="a">The simulated controller (pointfoot_node) sometimes stopped with a SIGSEGV error, and once the robot rolled back and fell over. The cause was not confirmed.</div><div class="when">late Nov – early Dec</div></div>
@@ -369,8 +368,8 @@
    <p class="lead">The lab is only the first stop. That is why there are no “lab tricks”: no markers taped to the floor, the robot finds its start pose by itself, and I check every fix on the campus map as well.</p>
    <ul>
     <li>The program handles “sites”: <b>Lab</b> and <b>Campus</b>, each with its own map, keep-out zones and start point.</li>
-    <li>Campus is currently a Gazebo map and runs only in simulation.</li>
-    <li>The real campus map and test will be done by 18 December (on 15 Dec the robot could not go there because of a celebration).</li>
+    <li>The Campus Heart map is done: a 2D map edited from the point cloud, with virtual walls. The Gazebo simulation is built on it too.</li>
+    <li>The campus test with the real robot will be done by 18 December (on 15 Dec the robot could not go there because of a celebration).</li>
     <li>In the large open space, glass surfaces and longer distances are expected to be the new challenges.</li>
    </ul>
    <a class="vid" href="https://youtu.be/8qie8q1bnBw" target="_blank" rel="noopener"><img src="img/m_vtitle.jpg" alt="" loading="lazy"><span><b>▶ Video on YouTube</b>TRON1 autonomous A→B navigation in the Campus Heart Gazebo simulation</span></a>
@@ -405,7 +404,7 @@
    <li><div><b>Demo in the lab</b> in the open area, following the steps in <i>BEMUTATO_HU.txt</i>, without Claude.</div></li>
    <li><div><b>Handling tight spaces</b>: backing out of a stuck position, or a careful mode with smaller clearance.</div></li>
    <li><div><b>More reliable automatic localization</b> in cluttered places (remembering the last good pose).</div></li>
-   <li><div><b>A real Campus Heart map</b>: recording it, drawing keep-out zones (glass), first test in Campus Heart, by 18 December.</div></li>
+   <li><div><b>Campus Heart test with the real robot</b>: loading the finished map, checking keep-out zones (glass), first autonomous trip, by 18 December.</div></li>
   </ol>
   <footer style="margin-top:36px">Source: GitHub, <a href="https://github.com/Morganaa-01/Tron-Control/tree/tron-control-1.6.2">Morganaa-01/Tron-Control</a>, branch <i>tron-control-1.6.2</i> (docs/HANDOFF.md, lab notes, logs). Images: screenshots from the Dell (Oct–Dec), TRON Control images, frames from the 15 December videos, earlier ChatGPT work notes and the <a href="https://youtu.be/8qie8q1bnBw">Gazebo demo video</a>.</footer>
  </div>

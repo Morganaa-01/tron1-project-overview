@@ -101,10 +101,8 @@
 
    <div class="step">
     <div class="d">16.–26.11.<small>kartan muokkaus</small></div>
-    <div><h3><span class="tag sim">sim.</span>Pistepilvestä selkeä navigointikartta</h3>
-     <ul><li>Leikkasin kampuksen 3D-pistepilvestä (noin 15,8 miljoonaa pistettä) 2D-yläkuvan.</li>
-     <li>Korjasin kohinaiset kohdat ja puuttuvat seinäosat käsin GIMPissä ja suljin seinät ”virtuaaliseinillä”.</li>
-     <li>Tuloksena on suljettu, yksiselitteinen kartta, jolla reitinsuunnittelija voi etsiä reitin turvallisesti.</li></ul></div>
+    <div><h3><span class="tag sim">sim.</span>Campus Heartin kartta valmistui</h3>
+     <ul><li>Tähän käytin eniten aikaa. Ensin piti tutustua pistepilveen ja oppia muokkaamaan sitä.</li><li>Tein useita tallenteita ja vertasin mittoja keskenään ja todellisuudessa mitattuihin etäisyyksiin.</li><li>Leikkasin 3D-pistepilvestä (noin 15,8 miljoonaa pistettä) 2D-yläkuvan. Harvensin sitä, jotta kartta olisi pienempi ja nopeampi käsitellä.</li><li>Muokkasin 2D-karttaa GIMPissä tasoilla: raaka kartta, käsin tehdyt korjaukset ja virtuaaliseinät kukin omalla tasollaan. Korjasin kohinaiset kohdat ja puuttuvat seinäosat käsin.</li><li>Virtuaaliseinissäkään tekniikka ei ollut yhdentekevä: kokeilin useita tapoja, ennen kuin seinät olivat suljettuja ja vapaat kulkuväylät pysyivät auki.</li><li>Tuloksena on suljettu, yksiselitteinen kartta, jolla reitinsuunnittelija voi etsiä reitin turvallisesti.</li></ul></div>
     <div class="ph two"><figure><img src="img/m_map_raw.jpg" alt="Harmaa, pilkullinen yläkuvakartta pistepilvestä" loading="lazy"><figcaption>Raaka yläkuva pistepilvestä (16.11.)</figcaption></figure><figure><img src="img/m_map_clean.jpg" alt="Sama kartta vähemmällä kohinalla ja suljetuin seinin" loading="lazy"><figcaption>Korjattu versio (26.11.)</figcaption></figure></div>
    </div>
 
@@ -152,7 +150,7 @@
    <div class="step">
     <div class="d">16.–18.12.<small>Campus Heart</small></div>
     <div><h3><span class="tag plan">suunn.</span>Campus Heart -kokeilu ja luovutus</h3>
-     <ul><li>Campus Heartin oikean kartan tallennus robotilla, lasipinnat kieltoalueina.</li><li>Ensimmäinen itsenäinen A→B-matka Campus Heartissa samalla ohjelmalla kuin laboratoriossa.</li><li>Luovutus: dokumentaatio ja esittely. Sopimukseni päättyy 18. joulukuuta.</li></ul></div>
+     <ul><li>Valmiin Campus Heart -kartan kokeilu oikealla robotilla, lasipinnat kieltoalueina.</li><li>Ensimmäinen itsenäinen A→B-matka Campus Heartissa samalla ohjelmalla kuin laboratoriossa.</li><li>Luovutus: dokumentaatio ja esittely. Sopimukseni päättyy 18. joulukuuta.</li></ul></div>
    </div>
 
   </div>
@@ -317,6 +315,7 @@
    <div class="prob"><div class="q">Kuinka tarkka pistepilvi on?</div><div class="a">Pistepilvessä on vaikea mitata senttimetrin tarkkuudella. Mittasin Campus Heartissa etäisyydet pilarista, josta skannaus alkoi, ja vertasin niitä CloudComparessa mitattuihin arvoihin.</div><div class="when">3.–5.11., CloudCompare</div></div>
    <div class="prob"><div class="q">Vino kartta</div><div class="a">Lattia oli tallenteessa noin 3° kallellaan. Suoristin pilven lattiatason avulla, joten myös Gazebo-maailma tuli vaakasuoraksi.</div><div class="when">5.11.</div></div>
    <div class="prob"><div class="q">Turhat pisteet</div><div class="a">Skannaus toi pisteitä myös lasin takaa ja katosta. Leikkasin ne pois ennen kartan tekoa.</div><div class="when">3.–5.11.</div></div>
+   <div class="prob"><div class="q">Suuri, kohinainen kampuskartta</div><div class="a">15,8 miljoonaa pistettä, useita tallenteita. Harvensin, vertasin mittoja todellisuuteen, käsittelin tasoja GIMPissä ja kokeilin useita tekniikoita virtuaaliseiniin.</div><div class="when">16.–26.11.</div></div>
    <div class="prob open"><div class="q">Ahdas laboratorio täynnä tuoleja</div><div class="a">~10 cm:n turvavälin takia robotti pysähtyy usein tai luopuu kohteesta. Se on turvallinen suunta, mutta esittelyssä kohteet kannattaa asettaa avoimelle alueelle.</div><div class="when">15.12. illalla, 4 kohdetta 7:stä keskeytyi</div></div>
    <div class="prob open"><div class="q">Lasiseinät</div><div class="a">LiDAR näkee niiden läpi, joten ne on piirrettävä kartalle kieltoalueiksi.</div><div class="when">erityisen tärkeää kampuksella</div></div>
    <div class="prob open"><div class="q">Simuloitu robottiohjain kaatuili</div><div class="a">Simuloitu ohjain (pointfoot_node) pysähtyi joskus SIGSEGV-virheeseen, ja kerran robotti vieri taaksepäin ja kaatui. Syytä ei saatu varmistettua.</div><div class="when">marraskuun loppu – joulukuun alku</div></div>
@@ -369,8 +368,8 @@
    <p class="lead">Laboratorio on vasta ensimmäinen pysäkki. Siksi ”laboratoriokikkoja” ei ole: lattiaan ei ole teipattu merkkejä, robotti löytää lähtösijaintinsa itse, ja tarkistan jokaisen korjauksen myös kampuskartalla.</p>
    <ul>
     <li>Ohjelma käsittelee ”paikkoja”: <b>Laboratorio</b> ja <b>Kampus</b>, kummallakin oma kartta, kieltoalueet ja lähtöpiste.</li>
-    <li>Kampus on tällä hetkellä Gazebo-kartta ja toimii vain simulaatiossa.</li>
-    <li>Oikea kampuskartta ja -testi tehdään 18.12. mennessä (15.12. robotti ei päässyt sinne juhlatilaisuuden vuoksi).</li>
+    <li>Campus Heartin kartta on valmis: pistepilvestä muokattu 2D-kartta virtuaaliseinineen. Myös Gazebo-simulaatio perustuu siihen.</li>
+    <li>Kampustesti oikealla robotilla tehdään 18.12. mennessä (15.12. robotti ei päässyt sinne juhlatilaisuuden vuoksi).</li>
     <li>Suuressa avoimessa tilassa uusiksi haasteiksi odotetaan lasipintoja ja pidempiä etäisyyksiä.</li>
    </ul>
    <a class="vid" href="https://youtu.be/8qie8q1bnBw" target="_blank" rel="noopener"><img src="img/m_vtitle.jpg" alt="" loading="lazy"><span><b>▶ Video YouTubessa</b>TRON1:n itsenäinen A→B-navigointi Campus Heartin Gazebo-simulaatiossa</span></a>
@@ -405,7 +404,7 @@
    <li><div><b>Esittely laboratoriossa</b> avoimella alueella, <i>BEMUTATO_HU.txt</i>-tiedoston vaiheiden mukaan, ilman Claudea.</div></li>
    <li><div><b>Ahtaiden paikkojen hallinta</b>: peruutus jumiutuneesta tilanteesta tai varovainen tila pienemmällä turvavälillä.</div></li>
    <li><div><b>Luotettavampi automaattinen paikannus</b> täysissä tiloissa (viimeisen hyvän sijainnin muistaminen).</div></li>
-   <li><div><b>Oikea Campus Heart -kartta</b>: tallennus, kieltoalueiden (lasi) piirtäminen, ensimmäinen testi Campus Heartissa 18.12. mennessä.</div></li>
+   <li><div><b>Campus Heart -testi oikealla robotilla</b>: valmiin kartan lataus, kieltoalueiden (lasi) tarkistus, ensimmäinen itsenäinen matka 18.12. mennessä.</div></li>
   </ol>
   <footer style="margin-top:36px">Lähde: GitHub, <a href="https://github.com/Morganaa-01/Tron-Control/tree/tron-control-1.6.2">Morganaa-01/Tron-Control</a>, haara <i>tron-control-1.6.2</i> (docs/HANDOFF.md, laboratoriomuistiinpanot, lokit). Kuvat: Dellin kuvakaappaukset (loka–joulukuu), TRON Control -kuvat, ruudut 15. joulukuuta kuvatuista videoista, aiemmat ChatGPT-työmuistiinpanot ja <a href="https://youtu.be/8qie8q1bnBw">Gazebo-esittelyvideo</a>.</footer>
  </div>
