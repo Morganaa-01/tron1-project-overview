@@ -156,3 +156,12 @@ footer{font-size:14px;color:var(--mute)}
 .cph img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block}
 .cph figcaption{font-size:13.5px;color:var(--mute);margin-top:4px}
 .step .ph+.ph{margin-top:10px}
+
+.flow{margin:22px 0 6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;overflow-x:auto}
+.flow svg{width:100%;min-width:720px;height:auto;display:block;color:var(--ink);font-family:"Red Hat Text",sans-serif}
+.flow .fb rect{fill:var(--bg,#fff);stroke:var(--blue);stroke-width:2}
+.flow .fb.g rect{stroke:#8a8f99;stroke-dasharray:5 4}.flow .fb.r rect{stroke:var(--red)}.flow .fb.k rect{stroke:currentColor;fill:currentColor}
+.flow .fb.k text{fill:var(--bg,#fff)}
+.flow .t1{font-weight:800;font-size:15px;text-anchor:middle;fill:currentColor}.flow .t2{font-size:12.5px;text-anchor:middle;fill:currentColor;opacity:.75}
+.flow .rl{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;fill:currentColor;opacity:.6}
+.flow .fa{fill:none;stroke:currentColor;stroke-width:1.8}.flow .fa.d{stroke-dasharray:5 4;opacity:.7}
