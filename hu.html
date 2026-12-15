@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRON1 projekt-áttekintő</title>
+<meta name="claude:search" content="Magyar nyelvű, képes projektáttekintő egy kerekes-lábas robot (LimX TRON1) önálló A-ból B-be navigálásáról: idővonal, rendszerfelépítés-ábrák, nehézségek és megoldásaik, használt eszközök, eredmények. Képernyőképekkel, térképekkel és videókockákkal illusztrált, poszterszerű oldal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="band hero">
+ <div class="in">
+  <div>
+   <nav class="lang" aria-label="Nyelv / Language / Kieli"><a href="index.html" lang="en">English</a><a href="hu.html" lang="hu" aria-current="page">Magyar</a><a href="fi.html" lang="fi">Suomi</a></nav>
+   <div class="who">Projekt-áttekintő · Morgana · 2026. december 15.</div>
+   <h1>A TRON1 robot a szimulációból a valódi laborba: önálló út A pontból B pontba</h1>
+   <p style="margin-top:16px">Egy LimX TRON1 kerekes-lábas robotnak kell önállóan eljutnia egy kijelölt pontba, előbb a robotikai laborban, később a „Campus Heart” campusterületen. A munka szeptemberben a robot és a dokumentáció megismerésével indult, majd Gazebo-szimulációval folytatódott, és december 15-én a valódi robot először tett meg önállóan egy A→B utat. A rendszer egy saját grafikus vezérlőprogrammal (TRON Control) indítható, így a bemutatóhoz nincs szükség parancssorra.</p>
+   <div class="kpis">
+    <div class="kpi"><b>12.15.</b><span>első valódi önálló A→B út, kb. 3 m</span></div>
+    <div class="kpi"><b>~7 m</b><span>a leghosszabb elért cél a laborban</span></div>
+    <div class="kpi"><b><em>0</em></b><span>ütközés az 1.6.2-es éles teszten</span></div>
+    <div class="kpi"><b>1.2→1.6.2</b><span>a TRON Control verziói okt. 26. óta</span></div>
+   </div>
+  </div>
+  <div class="pics">
+   <figure><img src="img/b_06.jpg" alt="A TRON1 robot áll a labor közepén, szemből fotózva"></figure>
+   <figure><img src="img/b_01.jpg" alt="A Dell laptop képernyőjén az RViz a labor térképével, mögötte a labor"></figure>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Fejezetek">
+ <a href="#ido">Idővonal</a><a href="#rendszer">Felépítés</a><a href="#algoritmusok">Algoritmusok</a><a href="#biztonsag">Biztonság</a><a href="#nehezsegek">Nehézségek</a><a href="#eszkozok">Eszközök</a><a href="#verziok">Verziók</a><a href="#eredmenyek">Eredmények</a><a href="#campus">Campus Heart</a><a href="#kovetkezo">Következő lépések</a>
+</nav>
+
+<section class="band" id="ido">
+ <div class="in">
+  <h2>Hogyan jutottunk el idáig</h2>
+  <p class="lead">Szeptemberben ismerkedés és első csatlakozás, októberben a ROS-kapcsolat és a saját vezérlőprogram, novemberben térképek és szimuláció, decemberben a valódi, mozgó robot. A szerződésem december 18-ig tart, addig a Campus Heartban is kipróbáljuk. <span class="tag prep">előkészítés</span> <span class="tag sim">szimuláció</span> <span class="tag">valódi robot</span> <span class="tag plan">terv</span></p>
+  <div class="months"><div><b>Szeptember</b><span>ismerkedés, dokumentáció, első csatlakozás</span></div><div><b>Október</b><span>ROS-kapcsolat, Dell-környezet, TRON Control</span></div><div><b>November</b><span>térképek, Campus Heart Gazebo-világ</span></div><div><b>December 1–15.</b><span>valódi robot: mozgás, első önálló A→B</span></div><div class="plan"><b>Dec. 16–18.</b><span>Campus Heart teszt, átadás</span></div></div>
+  <div class="tl">
+   <div class="mon">Szeptember</div>
+   <div class="step">
+    <div class="d">Szeptember<small>ismerkedés</small></div>
+    <div><h3><span class="tag prep">előkészítés</span>Ismerkedés a robottal és a dokumentációval</h3>
+     <ul><li>Végigolvastam a LimX TRON1 dokumentációját: SDK, ROS-felületek, biztonsági előírások, távirányító.</li><li>Megismertem a robotot: hogyan áll fel és ül le, hogyan kell biztonságosan kezelni. Bevallom, eleinte kicsit tartottam tőle.</li><li>Kitűztem a célt: térképezés és önálló A→B navigáció, előbb a laborban, aztán a Campus Heartban.</li></ul></div>
+   </div>
+
+   <div class="step">
+    <div class="d">Szept. vége<small>első csatlakozás</small></div>
+    <div><h3><span class="tag ">valódi</span>Első próbálkozások a csatlakozással</h3>
+     <ul><li>A laptopot a robot saját Wi-Fi-hálózatára kötöttem, és elkezdtem kiismerni a hálózati címeket és a ROS-beállításokat.</li><li>Október 20-ára ebből lett az első működő kapcsolat.</li></ul></div>
+   </div>
+
+
+   <div class="mon">Október</div>
+   <div class="step">
+    <div class="d">Okt. 20–21<small>első kapcsolat</small></div>
+    <div><h3><span class="tag">valódi</span>Először beszél a laptop a robottal</h3>
+     <ul><li>A laptop a robot saját Wi-Fi-jére csatlakozott, és a ROS a robot központjához (ROS Master) kapcsolódott: megjelentek a kamera-, pontfelhő-, IMU- és koordinátatémák.</li>
+     <li>A RealSense kamera elérhető volt, de épp nem küldött képkockákat („no new messages”). Az okát nem sikerült biztosan kideríteni.</li>
+     <li>Elkészült a TRON Connect: pendrive-ról telepíthető indító, amely egy kattintással beállítja a ROS-kapcsolatot a robothoz.</li></ul></div>
+   </div>
+
+   <div class="step">
+    <div class="d">Okt. 22–23<small>alapok</small></div>
+    <div><h3><span class="tag sim">szim.</span>Ubuntu 20.04 és ROS Noetic a Dell gépen</h3>
+     <ul><li>Fejlesztői környezet felállítása, az első ROS-eszközök kipróbálása.</li>
+     <li>Az első napok tele voltak összeomlással (rqt, rostopic): csomagfüggőségek és megjelenítési hibák.</li>
+     <li>Az első pontfelhő megjelent az RViz-ben.</li></ul></div>
+    <div class="ph two"><figure><img src="img/ros_crash.jpg" alt="Ubuntu asztal hibajelentő ablakokkal" loading="lazy"><figcaption>Összeomlás-jelentések a telepítés után</figcaption></figure><figure><img src="img/rviz_first.jpg" alt="RViz ablak egy pontfelhővel" loading="lazy"><figcaption>Első pontfelhő az RViz-ben</figcaption></figure></div>
+   </div>
+
+   <div class="step">
+    <div class="d">Okt. 26–27<small>saját program</small></div>
+    <div><h3><span class="tag sim">szim.</span>Megszületik a TRON Control</h3>
+     <ul><li>Grafikus felület (Python + Tkinter), hogy a robotkapcsolat, a LiDAR és a térképezés gombokkal induljon.</li>
+     <li>Szimuláció fül: a robot Gazebóban indítható.</li>
+     <li>Okt. 27-én létrejött a GitHub-tároló (1.4.9), azóta minden verzió ott van.</li></ul></div>
+    <div class="ph two"><figure><img src="img/tc12.jpg" alt="A TRON Control 1.2 ablaka gombokkal és naplóval" loading="lazy"><figcaption>TRON Control 1.2</figcaption></figure><figure><img src="img/tc148_sim.jpg" alt="A TRON Control 1.4.8 Szimuláció füle" loading="lazy"><figcaption>1.4.8: Szimuláció fül</figcaption></figure></div>
+   </div>
+
+   <div class="mon">November</div>
+   <div class="step">
+    <div class="d">Nov. 3–5<small>térképek</small></div>
+    <div><h3><span class="tag sim">szim.</span>Pontfelhőkből térkép: labor és Campus Heart</h3>
+     <ul><li>A robottal korábban felvett 3D pontfelhőket (labor, Campus Heart) CloudCompare-ben dolgoztam fel. Először le kellett vágnom a felesleges pontokat: az üvegen és falon túli részeket, a mennyezetet és a szórt „szellempontokat”.</li><li>A térkép ferde volt: a padlóra illesztett sík kb. 3°-kal dőlt. A felhőt a padlósík alapján kiegyenesítettem, különben a Gazebóban az egész világ ferdén állt volna.</li><li>Nehéz volt kideríteni, mennyire pontosak az adatok, mert a pontfelhőben centire pontosan mérni szinte lehetetlen (a falak „vastagok” és zajosak). Ezért a Campus Heartban a valóságban is lemértem a távolságokat az oszloptól, ahonnan a robottal a szkennelést indítottam, és összevetettem a CloudCompare-ben mért értékekkel (pl. egy 6,83 m-es falszakasz).</li>
+     <li>A padló és a falak szétválasztása, felülnézet, majd ebből 2D navigációs térkép.</li>
+     <li>Ebből készült a Campus Heart Gazebo-világ és a hozzá tartozó térkép.</li>
+     <li>Három felvételt (164030, 164803, 165505) hasonlítottam össze: ICP-illesztés után a pontok közti medián távolság kb. 32 cm-ről 16 cm-re csökkent.</li></ul></div>
+    <div class="ph two"><figure><img src="img/cc_campus.jpg" alt="A campus épületének pontfelhője CloudCompare-ben" loading="lazy"><figcaption>Campus Heart pontfelhő (CloudCompare)</figcaption></figure><figure><img src="img/cc_seg.jpg" alt="Felülnézeti pontfelhő kijelölt padlórésszel" loading="lazy"><figcaption>Felülnézet, padló kivágása</figcaption></figure><figure><img src="img/m_scan.jpg" alt="Kék-zöld pontfelhő egy épületről CloudCompare-ben" loading="lazy"><figcaption>Az első nagy szkennelés megnyitva (nov. 3., 18 millió pont)</figcaption></figure><figure><img src="img/m_ssh.jpg" alt="PowerShell ablak: SSH kapcsolat időtúllépés" loading="lazy"><figcaption>Közben: a Windowsról nem értem el a gépet SSH-n (nov. 3.)</figcaption></figure><figure><img src="img/p_ch_col.jpg" alt="A robot egy fehér oszlop mellett a Campus Heartban" loading="lazy"><figcaption>A szkennelés innen, az oszlop mellől indult</figcaption></figure><figure><img src="img/p_cc_crop.jpg" alt="Megtisztított épület-pontfelhő felülről" loading="lazy"><figcaption>A pontfelhő a felesleges pontok levágása után</figcaption></figure><figure><img src="img/p_cc_dip.jpg" alt="CloudCompare: illesztett padlósík, dőlés 3°" loading="lazy"><figcaption>A padlósík 3°-kal dőlt, ezt egyenesítettem ki</figcaption></figure><figure><img src="img/p_cc_measure.jpg" alt="CloudCompare: két pont közti távolság mérése" loading="lazy"><figcaption>Távolságmérés a pontfelhőben: 6,83 m</figcaption></figure></div>
+   </div>
+
+   <div class="step">
+    <div class="d">Nov. 16–26<small>térképszerkesztés</small></div>
+    <div><h3><span class="tag sim">szim.</span>A pontfelhőből tiszta navigációs térkép</h3>
+     <ul><li>A campus 3D pontfelhőjéből (kb. 15,8 millió pont) felülnézeti 2D képet vágtam ki.</li>
+     <li>A zajos foltokat és a hiányzó falszakaszokat GIMP-ben kézzel javítottam, a falakat „virtuális falként” lezártam.</li>
+     <li>Így lett egy zárt, egyértelmű térkép, amin a tervező biztonságosan útvonalat kereshet.</li></ul></div>
+    <div class="ph two"><figure><img src="img/m_map_raw.jpg" alt="Szürke, pöttyös felülnézeti térkép a pontfelhőből" loading="lazy"><figcaption>Nyers felülnézet a pontfelhőből (nov. 16.)</figcaption></figure><figure><img src="img/m_map_clean.jpg" alt="Ugyanaz a térkép kevesebb zajjal, lezárt falakkal" loading="lazy"><figcaption>Javított változat (nov. 26.)</figcaption></figure></div>
+   </div>
+
+   <div class="step">
+    <div class="d">Nov. 26 – dec. 2<small>Gazebo</small></div>
+    <div><h3><span class="tag sim">szim.</span>A→B navigáció a Campus Heart szimulációban</h3>
+     <ul><li>Gazebóban a robot a campus térképén önállóan megy a kijelölt célba.</li>
+     <li>A falra vagy térképen kívülre adott célt a program elutasítja.</li>
+     <li>Eleinte a robot átment a zöld, beszkennelt lelátón: a modellnek csak látványa volt, fizikai teste nem. Ütközési felületet kapott, és a fejjel lefelé álló, rossz magasságú pályát is helyre forgattuk.</li>
+     <li>Ez lett a minta a valódi robothoz: ugyanaz a logika, csak valódi érzékelőkkel.</li></ul></div>
+    <div class="ph two"><figure><img src="img/m_gz_spawn.jpg" alt="A TRON1 robot modellje üres Gazebo-világban" loading="lazy"><figcaption>Első próba: a robot modellje üres világban (nov. 26.)</figcaption></figure><figure><img src="img/m_world3d.jpg" alt="A 2D térképből felhúzott 3D falak Gazebóban" loading="lazy"><figcaption>A térképből felhúzott 3D világ (dec. 1.)</figcaption></figure><figure><img src="img/m_gz_robot.jpg" alt="A robot a campus-világ falai között" loading="lazy"><figcaption>A robot a Campus Heart virtuális másában</figcaption></figure><figure><img src="img/m_nav.jpg" alt="Bal oldalt RViz térkép tervezett úttal, jobb oldalt Gazebo a robottal" loading="lazy"><figcaption>RViz (terv) és Gazebo (világ) együtt (dec. 2.)</figcaption></figure><figure><img src="img/m_ball.jpg" alt="A robot előtt egy nagy gömb akadály" loading="lazy"><figcaption>Váratlan akadály: gömb az úton</figcaption></figure><figure><img src="img/m_obst.jpg" alt="Dobozokból rakott fal a robot útjában" loading="lazy"><figcaption>Dobozfal: a robotnak kerülnie kell</figcaption></figure></div>
+    <div class="ph" style="margin-top:10px"><figure><img src="img/campus_map.jpg" alt="A Campus Heart 2D navigációs térképe méterskálával" loading="lazy"><figcaption>A Campus Heart navigációs térképe (kb. 27 × 16 m)</figcaption></figure></div>
+   </div>
+
+   <div class="mon">December</div>
+   <div class="step">
+    <div class="d">Dec. 12<small>újra a roboton</small></div>
+    <div><h3><span class="tag">valódi</span>Az első óvatos lépések a valódi robottal</h3>
+     <ul><li>Csak olvasó felmérés: milyen adatokat ad a robot (LiDAR, IMU, odometria).</li>
+     <li>Kiderült, hogy a robot órája minden indításkor 1970-re áll vissza, ezért kapott a program óraszinkron-gombot (1.5.7).</li></ul></div>
+    <div class="ph"><figure><img src="img/map_1214b.jpg" alt="A labor első 2D térképe a robot saját felvételéből" loading="lazy"><figcaption>A labor első 2D térképe a robot LiDAR-jából (dec. 14.)</figcaption></figure></div>
+   </div>
+
+   <div class="step">
+    <div class="d">Dec. 14<small>mozgás</small></div>
+    <div><h3><span class="tag">valódi</span>Megvan, hogyan lehet a robotot mozgatni</h3>
+     <ul><li>A robot mozgásvezérlője hálózaton fogad parancsokat (WebSocket). Ezt meg kellett találni.</li>
+     <li>Négy próbálkozásra a robot meg sem mozdult. Az ötödiknél (0,3 m/s) ment kb. 37 cm-t: kiderült, hogy 0,1 m/s alatt el sem indul, és a vezérlő órája 234 s-mal el van csúszva.</li>
+     <li>Saját, biztonságos „híd” program készült, és saját helymeghatározó, mert a gyári nem boldogult a kis labortérképpel.</li>
+     <li>Este otthon: 2D szimulátor automatikus tesztekkel, 5/5 eset sikeres.</li></ul></div>
+    <div class="ph"><figure><img src="img/lab_1215.jpg" alt="A labor 2D térképe, piros jellel a robot kezdőhelyén" loading="lazy"><figcaption>Teljes labortérkép (dec. 15.): a fekete foltok bútorok</figcaption></figure></div>
+   </div>
+
+   <div class="step">
+    <div class="d">Dec. 15<small>áttörés</small></div>
+    <div><h3><span class="tag">valódi</span>Az első önálló út, majd sok tanulság egy nap alatt</h3>
+     <ul><li><b>12:10</b> első valódi önálló A→B: kb. 3 m, 0,3 m/s, kormányozva. A 3 m-es biztonsági kerítés pontosan megállította.</li>
+     <li><b>13:26–13:28</b> négy egymás utáni cél sikerült (3,6 / 2,2 / 5,9 / 6,2 m), helyben fordulással.</li>
+     <li><b>13:29</b> egy elé tolt szék a LiDAR 45 cm-es vakfoltjába került és „eltűnt”; a robot nekiindult. Ebből lett az akadály-memória.</li>
+     <li><b>Délután</b> új labortérkép: a bútorok tömör foltként szerepeltek, ezért a robot sok helyen „otthon érezte magát”. A V3 térkép már csak a körvonalakat használja.</li>
+     <li><b>17:54–18:13</b> az 1.6.2 éles tesztje: 0 ütközés, 1,7 m és ~7 m-es cél elérve; szűk helyen inkább megáll.</li></ul></div>
+    <div class="ph two"><figure><img src="img/a_05.jpg" alt="A robot egy irodai szék mögött a laborban" loading="lazy"><figcaption>Székek között a laborban</figcaption></figure><figure><img src="img/a_02.jpg" alt="A robot a labor ajtaja előtt" loading="lazy"><figcaption>A labor, dec. 15.</figcaption></figure><figure><img src="img/d_nav_stop.jpg" alt="A TRON Control 1.5.9 Navigáció füle és az RViz költségtérképe a laborról" loading="lazy"><figcaption>11:58–12:04: a robot megtalálta magát a térképen, a mozgás engedélyezve. Pár perccel később jött az első önálló út.</figcaption></figure><figure><img src="img/d_nav_v3.jpg" alt="RViz: a V3 labortérkép elforgatva, a robot körül piros jelölés" loading="lazy"><figcaption>16:52, TRON Control 1.6.1: a V3 labortérkép az RViz-ben</figcaption></figure></div>
+   </div>
+
+   <div class="step">
+    <div class="d">Dec. 16–18.<small>Campus Heart</small></div>
+    <div><h3><span class="tag plan">terv</span>Campus Heart próba és átadás</h3>
+     <ul><li>A Campus Heart valódi térképének felvétele a robottal, az üvegfelületek tiltott zónaként.</li><li>Az első önálló A→B út a Campus Heartban, ugyanazzal a programmal, mint a laborban.</li><li>Átadás: dokumentáció és bemutató. A szerződésem december 18-án zárul.</li></ul></div>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<section class="band" id="rendszer" style="background:var(--panel)">
+ <div class="in">
+  <h2>Hogyan épül fel a rendszer</h2>
+  <p class="lead">Három gép dolgozik együtt. A Windowsos MSI-n folyik a fejlesztés, a Dell laptop a „pult”, a robot pedig két saját számítógéppel érzékel és mozog.</p>
+  <div class="diag">
+   <svg viewBox="0 0 1000 430" role="img" aria-label="Rendszerábra: MSI fejlesztőgép kábellel a Dell laptophoz, a Dell Wi-Fi-n a robot fedélzeti számítógépéhez, az pedig WebSocketen a robot mozgásvezérlőjéhez">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+     <rect x="20" y="40" width="250" height="150" rx="12"/>
+     <rect x="370" y="40" width="260" height="150" rx="12"/>
+     <rect x="720" y="20" width="262" height="390" rx="14" stroke-dasharray="6 5"/>
+     <rect x="740" y="50" width="222" height="160" rx="10"/>
+     <rect x="740" y="270" width="222" height="120" rx="10" stroke="#e2321f" stroke-width="2"/>
+     <rect x="20" y="300" width="250" height="90" rx="12"/>
+    </g>
+    <g fill="currentColor" font-size="13">
+     <text x="36" y="70" font-size="17" font-weight="700">MSI B7UCX · Windows 11</text>
+     <text x="36" y="96">fejlesztés, Python-kód</text><text x="36" y="116">tesztek, verziókezelés</text><text x="36" y="136">videók, dokumentáció</text>
+     <text x="386" y="70" font-size="17" font-weight="700">Dell Precision 3520</text>
+     <text x="386" y="96">Ubuntu 20.04 · ROS 1 (Noetic)</text><text x="386" y="116">TRON Control (kezelőfelület)</text><text x="386" y="136">RViz, Gazebo, naplók, „fekete doboz”</text><text x="386" y="156">térképek készítése</text>
+     <text x="736" y="42" font-size="13" font-weight="700">TRON1 robot</text>
+     <text x="756" y="78" font-size="16" font-weight="700">Fedélzeti gép (Jetson)</text>
+     <text x="756" y="100">ROS master</text>
+     <text x="756" y="122">Livox MID-360 LiDAR, IMU</text><text x="756" y="142">FAST-LIO odometria</text><text x="756" y="162">helymeghatározás, útvonaltervező</text><text x="756" y="182">akadályfigyelő + biztonsági híd</text>
+     <text x="756" y="298" font-size="16" font-weight="700">Mozgásvezérlő</text>
+     <text x="756" y="320">WebSocket · 30 Hz</text><text x="756" y="342">gyári egyensúly- és kerékszabályzó</text><text x="756" y="362">WebSocket-parancsokat fogad</text>
+     <text x="36" y="330" font-size="16" font-weight="700">GitHub</text>
+     <text x="36" y="352">Morganaa-01/Tron-Control</text><text x="36" y="372">minden verzió külön ágon</text>
+    </g>
+    <g stroke="currentColor" stroke-width="1.8" marker-end="url(#ar)" marker-start="url(#ar)">
+     <line x1="272" y1="115" x2="366" y2="115"/>
+     <line x1="632" y1="115" x2="736" y2="115"/>
+    </g>
+    <line x1="145" y1="192" x2="145" y2="296" stroke="currentColor" stroke-width="1.8" marker-end="url(#ar)"/>
+    <line x1="851" y1="212" x2="851" y2="266" stroke="#e2321f" stroke-width="2.4" marker-end="url(#ar)" color="#e2321f"/>
+    <g fill="currentColor" font-size="12.5">
+     <text x="319" y="106" text-anchor="middle">UTP-kábel</text><text x="319" y="136" text-anchor="middle">ssh</text>
+     <text x="684" y="106" text-anchor="middle">robot Wi-Fi</text><text x="684" y="136" text-anchor="middle">ssh + ROS</text>
+     <text x="155" y="250">git push</text>
+     <text x="862" y="236" fill="#e2321f" font-weight="700">sebességparancs</text><text x="862" y="252" fill="#e2321f">30× / másodperc</text>
+    </g>
+   </svg>
+  </div>
+  <p class="cap" style="margin-top:10px">A robot csak akkor érhető el, ha a Dell a robot saját Wi-Fi-jére csatlakozik (ott nincs internet). Távolról a Dell Tailscale-en keresztül is elérhető.</p>
+
+  <h3 style="margin-top:36px">Az adat útja: a lézerpontoktól a kerékig</h3>
+  <p class="mute">Minden doboz egy önálló program a robot fedélzetén. A piros keretesek a biztonsági rétegek: bármelyik megállíthatja a robotot.</p>
+  <div class="diag">
+   <svg viewBox="0 0 1000 250" role="img" aria-label="Adatfolyam: LiDAR, odometria, vízszintes letapogatás, helymeghatározás a térképen, útvonaltervező, akadályfigyelő, biztonsági híd, mozgásvezérlő">
+    <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+     <rect x="10" y="20" width="110" height="64" rx="8"/><rect x="150" y="20" width="120" height="64" rx="8"/><rect x="300" y="20" width="130" height="64" rx="8"/>
+     <rect x="300" y="150" width="130" height="64" rx="8"/><rect x="460" y="150" width="140" height="64" rx="8"/>
+     <rect x="630" y="150" width="110" height="64" rx="8" stroke="#e2321f" stroke-width="2.2"/><rect x="770" y="150" width="100" height="64" rx="8" stroke="#e2321f" stroke-width="2.2"/>
+     <rect x="895" y="150" width="95" height="64" rx="8"/>
+     <rect x="460" y="20" width="140" height="64" rx="8" stroke-dasharray="5 4"/>
+    </g>
+    <g fill="currentColor" font-size="13" text-anchor="middle">
+     <text x="65" y="48" font-weight="700">LiDAR + IMU</text><text x="65" y="68">10 Hz / 200 Hz</text>
+     <text x="210" y="48" font-weight="700">FAST-LIO</text><text x="210" y="68">hol tartok?</text>
+     <text x="365" y="48" font-weight="700">vízszintes szelet</text><text x="365" y="68">falak, akadályok</text>
+     <text x="530" y="48" font-weight="700">térkép</text><text x="530" y="68">labor / campus</text>
+     <text x="365" y="178" font-weight="700">helymeghatározó</text><text x="365" y="198">hol vagyok a térképen?</text>
+     <text x="530" y="178" font-weight="700">útvonaltervező</text><text x="530" y="198">move_base, max 0,3 m/s</text>
+     <text x="685" y="178" font-weight="700">akadályfigyelő</text><text x="685" y="198">tron_guard</text>
+     <text x="820" y="178" font-weight="700">biztonsági híd</text><text x="820" y="198">watchdog, kerítés</text>
+     <text x="942" y="178" font-weight="700">kerekek</text><text x="942" y="198">gyári vezérlő</text>
+    </g>
+    <g stroke="currentColor" stroke-width="1.6" marker-end="url(#ar2)" fill="none">
+     <line x1="122" y1="52" x2="146" y2="52"/><line x1="272" y1="52" x2="296" y2="52"/>
+     <line x1="365" y1="86" x2="365" y2="146"/><line x1="530" y1="86" x2="530" y2="146"/><path d="M500 86 Q450 120 420 146"/>
+     <line x1="432" y1="182" x2="456" y2="182"/><line x1="602" y1="182" x2="626" y2="182"/><line x1="742" y1="182" x2="766" y2="182"/><line x1="872" y1="182" x2="891" y2="182"/>
+     <path d="M430 60 Q660 60 685 146"/>
+    </g>
+    <g fill="currentColor" font-size="12" text-anchor="middle"><text x="600" y="112">akadálypontok közvetlenül</text><text x="530" y="240">sebességcél</text><text x="760" y="240" fill="#e2321f">csak ellenőrzött parancs megy tovább</text></g>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="algoritmusok">
+ <div class="in">
+  <h2>Algoritmusok: mi mit csinál</h2>
+  <p class="lead">A lézerponttól a kerékig minden lépést egy-egy algoritmus végez. A gyári megoldások közül, ahol nem működtek a mi robotunkon, sajátot írtam. Itt az is látszik, miért.</p>
+  <div class="algg"><h3>Térkép készítése</h3><div class="algs">
+   <div class="alg"><div class="t">Pontfelhőből 2D térkép</div><code>map_from_pcd.py</code><div class="w">A FAST-LIO által mentett 3D pontfelhőből navigációs rácsot készítek.</div><div class="h"><b>Hogyan:</b> Megkeresem a padló síkját, és a felhőt úgy forgatom, hogy a padló vízszintes legyen. Utána felülről 5 cm-es cellákra vetítem: ahol a padló fölött adott magasságsávban elég pont van, az fal (fekete); ahol csak padlót mért a LiDAR, az szabad (fehér); a többi ismeretlen (szürke).</div><div class="n"><b>Számok:</b> 5 cm/cella · a térkép (0,0) pontja a felvétel kezdőpontja</div></div>
+   <div class="alg"><div class="t">Felvételek összevetése (ICP)</div><code>Iterative Closest Point</code><div class="w">Megnézem, mennyire fedik egymást a különböző napokon felvett pontfelhők.</div><div class="h"><b>Hogyan:</b> Az ICP minden pontnak megkeresi a legközelebbi párját a másik felhőben, kiszámolja azt a forgatást és eltolást, ami a párok távolságát a legkisebbre csökkenti, és ezt addig ismétli, amíg már nem javul.</div><div class="n"><b>Számok:</b> 3 felvétel · medián eltérés ~32 → 16 cm · eltolás ~14–18 cm, forgás 1,5–2°</div></div>
+   <div class="alg"><div class="t">Tervezőtérkép virtuális falakkal</div><code>make_nav_map.py</code><div class="w">A pöttyös szabad területből összefüggő, biztonságos tervezőtérkép lesz.</div><div class="h"><b>Hogyan:</b> A megmért padlópontok körül 15 cm-en belül a lyukakat szabadnak veszem. Utána rárajzolom a virtuális falakat: az engedélyezett terület sokszögét, ajtókat, tiltott zónákat (pl. üveg). A helymeghatározó az eredeti térképet használja, csak a tervező kapja a falakkal kiegészítettet.</div><div class="n"><b>Számok:</b> 10 cm vastag virtuális fal · helyszínenként saját keepout.yaml</div></div>
+  </div></div>
+  <div class="algg"><h3>Hol vagyok?</h3><div class="algs">
+   <div class="alg"><div class="t">LiDAR-inerciális odometria</div><code>FAST-LIO</code><div class="w">Megmondja, mennyit mozdult a robot az indulás óta, centiméteres pontossággal.</div><div class="h"><b>Hogyan:</b> Iterált hibaállapot-Kálmán-szűrő: az IMU 200 Hz-cel előrejelzi a mozgást, a LiDAR 10 Hz-es pontjai pedig ezt a becslést javítják úgy, hogy a pontokat a folyamatosan épülő helyi 3D térképhez illeszti.</div><div class="n"><b>Számok:</b> IMU 200 Hz · LiDAR 10 Hz · méterekre nagyon pontos, de lassan elcsúszik</div></div>
+   <div class="alg"><div class="t">Fejjel lefelé LiDAR + szintezett szelet</div><code>tron_scan_odom.py</code><div class="w">A 3D pontfelhőből egy vízszintes, 2D „lézerszeletet” készít az akadályokhoz.</div><div class="h"><b>Hogyan:</b> A fejjel lefelé szerelt szenzor adatait 180°-kal visszafordítom (ugyanígy, mint a gyári kód). Minden szkennelést a robot dőlésével szintezek, és szkennelésenként újra illesztem a padló síkját. Így a padló sosem lesz fal, akkor sem, ha a robot pár fokot dől.</div><div class="n"><b>Számok:</b> akadály: 6 cm – 1,40 m a padló fölött · helymeghatározáshoz 12 cm-től</div></div>
+   <div class="alg"><div class="t">Saját helymeghatározó</div><code>tron_localizer.py</code><div class="w">Megmondja, hol van a robot a térképen.</div><div class="h"><b>Hogyan:</b> A térképből „valószínűségi mezőt” számolok: minden cella értéke annál nagyobb, minél közelebb van egy falhoz (Gauss-görbe). A LiDAR-szelet pontjait különböző eltolásokkal és elfordításokkal ráteszem, és azt a pozíciót választom, ahol a legtöbb pont esik falra (korrelatív keresés). Indításkor nagy ablakban keres, utána fél másodpercenként csak a FAST-LIO elcsúszását javítja.</div><div class="n"><b>Számok:</b> indulás: ±0,7 m, ±25° · követés 0,5 s-onként: ±0,15 m, ±4° · teljes térképes keresés gombra</div></div>
+  </div></div>
+  <div class="algg"><h3>Merre menjek?</h3><div class="algs">
+   <div class="alg"><div class="t">Globális útvonaltervező</div><code>move_base · GlobalPlanner</code><div class="w">Megkeresi a legrövidebb biztonságos utat A-ból B-be.</div><div class="h"><b>Hogyan:</b> Költségtérképen fut Dijkstra-kereséssel: a falak körüli „felfújt” sáv drága, ezért az út magától távol marad tőlük. Ismeretlen területre nem tervez, és másodpercenként újratervez, így kikerüli az új akadályokat is.</div><div class="n"><b>Számok:</b> robot körvonala 0,64 × 0,56 m · felfújás 0,70 m · újratervezés 1 Hz</div></div>
+   <div class="alg"><div class="t">Helyi tervező</div><code>move_base · DWA</code><div class="w">Eldönti, mekkora sebességgel és milyen ívben menjen a következő pillanatban.</div><div class="h"><b>Hogyan:</b> Dinamikus ablak: sok lehetséges (előre-, forgási) sebességpárt kipróbál, mindegyikkel 2 másodpercet előre szimulál, és pontozza: mennyire követi az utat, mennyire közelít a célhoz, és milyen messze marad az akadályoktól. A legjobbat küldi tovább.</div><div class="n"><b>Számok:</b> max 0,3 m/s, csak előre · 2 s előretekintés · 7 sebességminta</div></div>
+  </div></div>
+  <div class="algg"><h3>Biztonság</h3><div class="algs">
+   <div class="alg g3"><div class="t">Akadályfigyelő</div><code>tron_guard.py</code><div class="w">Az utolsó szűrő a tervező és a kerekek között.</div><div class="h"><b>Hogyan:</b> A robot körvonalát (+4 cm) „végighúzom” azon az íven, amit a parancs csinálna. Ha közben bármilyen akadálypont belekerül, az előremenetet nullázom. Ha a szkennelés 0,5 s-nál régebbi, mindent nullázok. Megállás után csak akkor indul, ha egy ideig tiszta az út. Ha a tervezett út több mint 60°-kal mögötte van, helyben fordítja a robotot.</div><div class="n"><b>Számok:</b> oldalsó ráhagyás 4 cm · előre 0,8 m-es sáv · elavult adat: 0,5 s</div></div>
+   <div class="alg g3"><div class="t">Vakfolt-memória</div><code>tron_scan_memory.py</code><div class="w">Emlékszik azokra a tárgyakra, amelyeket a LiDAR közelről már nem lát.</div><div class="h"><b>Hogyan:</b> A szenzor 45 cm-en belül vak. Az 1,2 m-en belül látott akadálypontokat elmentem a robot saját koordinátarendszerében. Ha egy ilyen pont a vakfoltba kerül, továbbra is akadálynak számít. Ha a robot rááll a helyére, törlöm (a tárgy már nincs ott).</div><div class="n"><b>Számok:</b> vakfolt 0,45 m · emlékezés 1,2 m-en belül</div></div>
+   <div class="alg g3"><div class="t">Biztonsági híd</div><code>tron_cmd_bridge.py</code><div class="w">Csak ezen keresztül mozdulhat a robot.</div><div class="h"><b>Hogyan:</b> Másodpercenként 30-szor küldi a sebességparancsot WebSocketen. Ha 0,3 s-ig nem jön friss parancs, nullát küld. Korlátozza a sebességet, a túl kicsi parancsot felemeli az elindulási küszöbre vagy nullázza, és lezár, ha a robot 3 m-nél messzebb kerül a kiindulástól. Csak WALK módban és ismert pozícióval enged mozgást.</div><div class="n"><b>Számok:</b> 30 Hz · watchdog 0,3 s · 3 m-es kerítés · max 0,3 m/s</div></div>
+  </div></div>
+  <div class="guard"><svg viewBox="0 0 520 230" role="img" aria-label="tervezett ív, robot körvonala + 4 cm, akadálypont → előre 0">
+<path d="M90 190 Q230 180 330 90" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/>
+<g fill="none" stroke="#1f56d1" stroke-width="1.6" opacity=".35"><rect x="150" y="140" width="64" height="56" rx="6" transform="rotate(-12 182 168)"/><rect x="215" y="112" width="64" height="56" rx="6" transform="rotate(-28 247 140)"/></g>
+<rect x="60" y="162" width="64" height="56" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/>
+<rect x="280" y="62" width="64" height="56" rx="6" fill="none" stroke="#1f56d1" stroke-width="2" transform="rotate(-42 312 90)"/>
+<circle cx="318" cy="78" r="7" fill="#e2321f"/>
+<g fill="currentColor" font-size="13" font-family="Red Hat Text,sans-serif"><text x="140" y="214">tervezett ív</text><text x="330" y="150">robot körvonala + 4 cm</text><text x="336" y="64" fill="#e2321f" font-weight="700">akadálypont → előre 0</text></g>
+</svg></div>
+  <div class="algg"><h3>Tesztelés</h3><div class="algs">
+   <div class="alg"><div class="t">Szimulátor és automatikus tesztek</div><code>tron_sim.py · make_campus_map.py</code><div class="w">Robot nélkül is kipróbálom a navigációt.</div><div class="h"><b>Hogyan:</b> Otthoni 2D szimulátor: sugárkövetéssel (ray casting) számolok egy virtuális LiDAR-képet a térképen, és a robotot a híd sebességszabályaival mozgatom. Előre megírt esetek (szék elé tolva, szűk rés, tiltott cél) futnak le automatikusan, JSON-jelentéssel. A Campus térképét a Gazebo-világ ütközési dobozaiból generálom, így a kettő nem térhet el.</div><div class="n"><b>Számok:</b> 8 teszteset · 8/8 sikeres az 1.6.2-vel</div></div>
+  </div></div>
+ </div>
+</section>
+
+<section class="band" id="biztonsag">
+ <div class="in grid2">
+  <div>
+   <h2>Biztonság rétegekben</h2>
+   <p class="lead">A robot 0,3 m/s-nál gyorsabban nem mehet, és csak akkor mozdul, ha minden réteg engedi. A gyári parancsfogadónak nem volt időkorlátja, ezért készült saját híd.</p>
+   <div class="layers">
+    <div class="layer"><div><b>Ember a távirányítóval</b><div class="w" style="width:100%"></div></div><div>Végig kézben van; a két kar benyomása vészfék. Minden mozgásos lépést Morgana hagy jóvá.</div></div>
+    <div class="layer"><div><b>■ ÁLLJ gomb</b><div class="w" style="width:88%"></div></div><div>Törli a célt és letiltja a mozgást a TRON Controlban.</div></div>
+    <div class="layer"><div><b>Biztonsági híd</b><div class="w" style="width:76%"></div></div><div>0,3 s-os watchdog, sebességkorlát, csak WALK módban és csak ha a robot tudja, hol van. Célonkénti „kerítés”. Ha a robot gyorsabb, mint amit a navigáció valaha kér (&gt;0,4 m/s), lezár.</div></div>
+    <div class="layer"><div><b>Akadályfigyelő</b><div class="w" style="width:64%"></div></div><div>A robot körvonalát előre „végighúzza” a tervezett íven; ~10 cm-nél közelebb nem megy. A vakfoltba került tárgyakat 30 s-ig megjegyzi.</div></div>
+    <div class="layer"><div><b>Tiltott zónák a térképen</b><div class="w" style="width:52%"></div></div><div>Üvegfal, ajtó, térképen kívüli rész: ide célt sem lehet adni.</div></div>
+   </div>
+  </div>
+  <figure><img src="img/nav_tab.jpg" alt="A TRON Control Navigáció füle számozott gombokkal és piros ÁLLJ sávval" loading="lazy"><figcaption>A Navigáció fül: a bemutató hat számozott gombbal végigvihető, parancssor nélkül.</figcaption>
+   <img src="img/buttons.jpg" alt="A gombok állapotszínei: piros hiba, zöld fut, sárga folyamatban" loading="lazy" style="margin-top:14px"><figcaption>A gombok színe mutatja az állapotot: sárga folyamatban, zöld kész, piros hiba.</figcaption></figure>
+ </div>
+</section>
+
+<section class="band" id="nehezsegek" style="background:var(--panel)">
+ <div class="in">
+  <h2>A nehézségek, és mit tanultunk belőlük</h2>
+  <p class="lead">A legtöbb akadályt nem az algoritmus okozta, hanem a valódi robot apró, dokumentálatlan sajátosságai.</p>
+  <div class="probs">
+   <div class="prob"><div class="q">A robot nem mozdult a parancsra</div><div class="a">0,1 m/s alatt el sem indul, és a vezérlő órája 234 s-mal eltér. A híd most a vezérlő órájához igazít, a kis parancsokat 0,3 m/s-ra emeli vagy nullázza.</div><div class="when">dec. 14., ötödik próbára sikerült</div></div>
+   <div class="prob"><div class="q">A gyári helymeghatározás nem talált rá a térképre</div><div class="a">Kis térképhez legalább 30 kulcspozíció kellett volna. Saját, egyszerűbb helymeghatározó készült, amit felvett adatokon is ellenőriztem.</div><div class="when">dec. 14.</div></div>
+   <div class="prob"><div class="q">Fejjel lefelé szerelt LiDAR</div><div class="a">Kiderült, hogy ez gyári kialakítás; a szoftver forgatja és vízszintesre igazítja a pontfelhőt.</div><div class="when">dec. 14.</div></div>
+   <div class="prob"><div class="q">Minden újraindításkor 1970-es óra</div><div class="a">Óraszinkron-gomb a TRON Controlban; a LiDAR indítása előtt a program ellenőrzi.</div><div class="when">dec. 12.</div></div>
+   <div class="prob"><div class="q">A szék „eltűnt” a vakfoltban</div><div class="a">A LiDAR 45 cm-en belül nem lát. Az akadályfigyelő megjegyzi az eltűnő tárgyakat, és 1 s szabad utat vár, mielőtt újra elindul.</div><div class="when">dec. 15., 13:29</div></div>
+   <div class="prob"><div class="q">Alacsony széklábak</div><div class="a">A kerék egyszer hozzáért egy széklábhoz. A figyelt sáv 12 cm helyett már 6 cm-től kezdődik, a padló zaját megmértük.</div><div class="when">dec. 15., ~17:01</div></div>
+   <div class="prob"><div class="q">„Mindenhol otthon vagyok”</div><div class="a">A bútorok tömör foltként a térképen sok helyet egyformává tettek. Az új térkép csak körvonalakat használ, a robot pedig megtartja a jó pozícióját.</div><div class="when">dec. 15. délután</div></div>
+   <div class="prob"><div class="q">Lemerülő akku, elvesző Wi-Fi</div><div class="a">20 % alatt a robot leül és megszakad a kapcsolat. Tesztelni csak 50 % felett érdemes.</div><div class="when">dec. 15., 13:30</div></div>
+   <div class="prob"><div class="q">8 GB-os szemétfájlok</div><div class="a">A navigáció kilépéskor teljes pontfelhőt mentett. Kikapcsolva; a régieket archiváltuk, nem töröltük.</div><div class="when">dec. 15.</div></div>
+   <div class="prob"><div class="q">Nem értem el a gépet hálózaton</div><div class="a">Az egyetemi Wi-Fi-n az SSH és a ping is elakadt. Később a robot saját hálózatán dolgoztam, a Dellt távolról pedig Tailscale-en értem el.</div><div class="when">nov. 3.</div></div>
+   <div class="prob"><div class="q">Zajos, lyukas térkép a pontfelhőből</div><div class="a">A 3D szkennelés felülnézete pöttyös és hézagos volt. Kézi javítás GIMP-ben és „virtuális falak”, hogy a tervező ne szökjön ki a térképről.</div><div class="when">nov. 16–26.</div></div>
+   <div class="prob"><div class="q">Átjárható falak a szimulációban</div><div class="a">A beszkennelt lelátónak és oszlopoknak csak látványa volt, fizikai teste nem, így a robot átment rajtuk. Ütközési geometriát kaptak.</div><div class="when">nov. vége</div></div>
+   <div class="prob"><div class="q">Fejre állt, elcsúszott pálya</div><div class="a">A szkennelt modell fordítva és rossz magasságban jelent meg, a plafon a padlóba lógott. A tájolást, a padlószintet és a bal–jobb oldalt (a zongora helye alapján) javítottuk.</div><div class="when">okt. 26. után</div></div>
+   <div class="prob"><div class="q">Összeomló Gazebo-visszaállítás</div><div class="a">A teljes világ visszaállítása összeomlást okozott. Helyette csak a robotmodellt állítjuk vissza, előtte Stop.</div><div class="when">nov. vége</div></div>
+   <div class="prob"><div class="q">Mennyire pontos a pontfelhő?</div><div class="a">A pontfelhőben nehéz centire pontosan mérni. A Campus Heartban lemértem a távolságokat az oszloptól, ahonnan a szkennelés indult, és összevetettem a CloudCompare-ben mért értékekkel.</div><div class="when">nov. 3–5., CloudCompare</div></div>
+   <div class="prob"><div class="q">Ferde térkép</div><div class="a">A padló kb. 3°-kal dőlt a felvételen. A padlósík alapján kiegyenesítettem a felhőt, így a Gazebo-világ is vízszintes lett.</div><div class="when">nov. 5.</div></div>
+   <div class="prob"><div class="q">Felesleges pontok</div><div class="a">A szkennelés az üvegen túlról és a mennyezetről is hozott pontokat. Ezeket levágtam, mielőtt térkép lett belőle.</div><div class="when">nov. 3–5.</div></div>
+   <div class="prob open"><div class="q">Szűk, székekkel teli labor</div><div class="a">A ~10 cm-es távolság miatt a robot gyakran megáll vagy feladja a célt. Ez a biztonságos irány, de a bemutatóhoz nyitott területen érdemes célt adni.</div><div class="when">dec. 15. este, 4 cél a 7-ből megszakadt</div></div>
+   <div class="prob open"><div class="q">Üvegfalak</div><div class="a">A LiDAR átlát rajtuk, ezért tiltott zónaként kell felrajzolni őket.</div><div class="when">a campuson különösen fontos</div></div>
+   <div class="prob open"><div class="q">Leálló szimulált robotvezérlő</div><div class="a">A szimulált vezérlő (pointfoot_node) néha SIGSEGV hibával leállt, és egyszer a robot hátragurult és felborult. Az okát nem sikerült igazolni.</div><div class="when">nov. vége – dec. eleje</div></div>
+   <div class="prob open"><div class="q">A kamera nem küldött képet</div><div class="a">A RealSense témái látszottak, de képkocka nem jött. A navigáció jelenleg csak a LiDAR-t használja.</div><div class="when">okt. 20–21.</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="eszkozok">
+ <div class="in">
+  <h2>Amit használok</h2>
+  <p class="lead">Csak ingyenes eszközök; a Dell operációs rendszerét szándékosan nem frissítettük, hogy a ROS Noetic stabil maradjon.</p>
+  <div class="tools" id="tools"></div>
+  <div class="grid2" style="margin-top:28px">
+   <figure><img src="img/cc_lab.jpg" alt="A labor pontfelhője CloudCompare-ben" loading="lazy"><figcaption>CloudCompare: a labor 3D pontfelhője</figcaption></figure>
+   <figure><img src="img/rviz_map.jpg" alt="Élő térképezés az RViz-ben, színes pontfelhő" loading="lazy"><figcaption>RViz: élő térképezés (okt. 27.)</figcaption></figure>
+   <figure><img src="img/m_tc154.jpg" alt="A TRON Control 1.5.4 főablaka számozott lépésekkel" loading="lazy"><figcaption>TRON Control 1.5.4: a térképezés hét számozott lépésben (dec. 1.)</figcaption></figure>
+   <figure><img src="img/m_vtitle.jpg" alt="Videó címkockája: TRON1 Autonomous A→B Navigation in Gazebo" loading="lazy"><figcaption>A Gazebo-bemutató videó címkockája (dec. 2.)</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="verziok" style="background:var(--panel)">
+ <div class="in">
+  <h2>A TRON Control fejlődése</h2>
+  <p class="lead">Minden új verzió a régi mellé települ, így bármikor vissza lehet állni. A jelenlegi: <b>1.6.2</b>.</p>
+  <div class="vers" id="vers"></div>
+ </div>
+</section>
+
+<section class="band dark" id="eredmenyek">
+ <div class="in">
+  <h2>Eredmények számokban</h2>
+  <div class="res">
+   <div><b>~3 m</b><span>első önálló út, 10 s alatt (12:10)</span></div>
+   <div><b>4/4</b><span>egymás utáni cél délben, helyben fordulással</span></div>
+   <div><b>~7 m</b><span>leghosszabb elért cél az 1.6.2-vel</span></div>
+   <div><b><em>0</em></b><span>ütközés az 1.6.2 éles tesztjén; ~46-szor állt meg óvatosságból</span></div>
+  </div>
+  <h3>Szimulációs tesztek az 1.6.2-vel (labor-térkép, 8/8 sikeres)</h3>
+  <p class="mute">A sáv a legkisebb távolság a robot teste és a legközelebbi akadály között (teljes sáv = 25 cm). Sárga: szándékosan megáll.</p>
+  <div class="sims" id="sims"></div>
+ </div>
+</section>
+
+<section class="band" id="campus">
+ <div class="in campus">
+  <div>
+   <h2>Campus Heart: minden ott is működjön</h2>
+   <p class="lead">A labor csak az első állomás. Ezért nincs „labortrükk”: nincs padlóra ragasztott jel, a kezdőpozíciót a robot maga találja meg, és minden javítást a campus térképén is ellenőrzök.</p>
+   <ul>
+    <li>A program „helyszíneket” kezel: <b>Labor</b> és <b>Campus</b>, mindegyiknek saját térképe, tiltott zónái és kezdőpontja van.</li>
+    <li>A Campus jelenleg Gazebo-térkép, csak szimulációban fut.</li>
+    <li>A valódi campus-térkép és -teszt december 18-ig készül el (dec. 15-én ünnepség miatt a robot nem mehetett oda).</li>
+    <li>A nagy, nyitott térben várhatóan az üvegfelületek és a nagyobb távolságok lesznek az új kihívás.</li>
+   </ul>
+   <a class="vid" href="https://youtu.be/8qie8q1bnBw" target="_blank" rel="noopener"><img src="img/m_vtitle.jpg" alt="" loading="lazy"><span><b>▶ Videó a YouTube-on</b>TRON1 önálló A→B navigáció a Campus Heart Gazebo-szimulációjában</span></a>
+  </div>
+  <figure><img src="img/cc_top.jpg" alt="A campus felülnézeti pontfelhője CloudCompare-ben" loading="lazy"><figcaption>A Campus Heart felülnézetből, ebből készült a szimulációs térkép</figcaption></figure>
+  <div class="cph"><figure><img src="img/p_ch_stage.jpg" alt="A robot a Campus Heart színpada előtt, előtérben a Dell laptop" loading="lazy"><figcaption>A robot a Campus Heartban, a Dellen fut a TRON Control</figcaption></figure><figure><img src="img/p_ch_laptop.jpg" alt="A Dell laptop a TRON Controllal, háttérben a robot" loading="lazy"><figcaption>A laptop felől</figcaption></figure><figure><img src="img/p_ch_col2.jpg" alt="A robot a Campus Heart nyitott terében" loading="lazy"><figcaption>A nyitott tér, középen az oszlop</figcaption></figure><figure><img src="img/p_ch_col3.jpg" alt="A robot az oszlop mellett" loading="lazy"><figcaption>Az oszlop, ahonnan a szkennelés indult</figcaption></figure></div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+ <div class="in">
+  <h2>Képek a laborból</h2>
+  <p class="mute">Fotók a robotról és kockák a december 15-i felvételekből. Az esti videón Morgana a távirányítóval vezeti a robotot a székek között, a teszt után.</p>
+  <div class="gal" id="gal">
+   <figure><img src="img/p_sensor.jpg" alt="A robot fejrésze kamerával, felül a LiDAR" loading="lazy"><figcaption>A robot „feje”: kamera, felette a LiDAR</figcaption></figure>
+   <figure><img src="img/p_body.jpg" alt="A robot teste közelről Savonia-matricával" loading="lazy"><figcaption>Közelről</figcaption></figure>
+   <figure><img src="img/b_06.jpg" alt="A robot szemből" loading="lazy"><figcaption>Indulásra készen</figcaption></figure>
+   <figure><img src="img/b_01.jpg" alt="Laptop RViz-zel" loading="lazy"><figcaption>RViz a Dellen: térkép és robot</figcaption></figure>
+   <figure><img src="img/a_02.jpg" alt="Robot az ajtónál" loading="lazy"><figcaption>A labor ajtajánál</figcaption></figure>
+   <figure><img src="img/a_05.jpg" alt="Robot szék mögött" loading="lazy"><figcaption>Szék a robot előtt</figcaption></figure>
+   <figure><img src="img/b_13.jpg" alt="Robot asztalsorok között" loading="lazy"><figcaption>Asztalsorok között</figcaption></figure>
+   <figure><img src="img/b_15.jpg" alt="Robot közelről" loading="lazy"><figcaption>Közelről: a LiDAR a robot tetején</figcaption></figure>
+  </div>
+  <div class="galbtn"><button id="prev" aria-label="Előző kép">‹ Előző</button><button id="next" aria-label="Következő kép">Következő ›</button></div>
+ </div>
+</section>
+
+<section class="band" id="kovetkezo">
+ <div class="in">
+  <h2>Következő lépések</h2>
+  <ol class="next">
+   <li><div><b>Bemutató a laborban</b> a nyitott részen, a <i>BEMUTATO_HU.txt</i> lépései szerint, Claude nélkül.</div></li>
+   <li><div><b>Szűk helyek kezelése</b>: tolatás kiszorult helyzetből, vagy óvatos mód kisebb távolsággal.</div></li>
+   <li><div><b>Megbízhatóbb automatikus helymeghatározás</b> zsúfolt helyen (az utolsó jó pozíció megjegyzése).</div></li>
+   <li><div><b>Valódi Campus Heart térkép</b> felvétele, tiltott zónák (üveg) berajzolása, első teszt a Campus Heartban, december 18-ig.</div></li>
+  </ol>
+  <footer style="margin-top:36px">Forrás: GitHub, <a href="https://github.com/Morganaa-01/Tron-Control/tree/tron-control-1.6.2">Morganaa-01/Tron-Control</a>, ág: <i>tron-control-1.6.2</i> (docs/HANDOFF.md, laborjegyzetek, naplók). Képek: a Dell képernyőképei (okt.–dec.), TRON Control-képek, a dec. 15-i videók kockái, a korábbi ChatGPT-s munkajegyzetek és a <a href="https://youtu.be/8qie8q1bnBw">Gazebo-bemutató videó</a>.</footer>
+ </div>
+</section>
+
+<script>
+{
+const tools=[
+ ["LimX TRON1","kerekes-lábas robot, gyári egyensúlyszabályzóval",1],
+ ["Livox MID-360","360°-os LiDAR, 10 Hz, beépített IMU",1],
+ ["Dell Precision 3520","laptop, Ubuntu 20.04 + ROS 1 Noetic, a bemutató gépe",1],
+ ["MSI B7UCX","15,6″-os laptop, Windows 11: fejlesztés, GitHub, dokumentáció",1],
+ ["ROS 1 (Noetic)","a robotprogramok közös „idegrendszere”"],
+ ["Gazebo","3D szimuláció, Campus Heart világ"],
+ ["RViz","térkép, robot és cél megjelenítése, célkijelölés"],
+ ["FAST-LIO","LiDAR-alapú helyzetkövetés és 3D térképezés"],
+ ["move_base","útvonaltervezés és -követés (ROS)"],
+ ["CloudCompare","pontfelhők vágása és kiegyenesítése, távolságmérés, 2D térkép előkészítése"],
+ ["GIMP","a térkép kézi javítása, virtuális falak"],
+ ["Python + Tkinter","a TRON Control és a saját ROS-programok"],
+ ["WebSocket","a mozgásparancsok útja a robot vezérlőjéhez"],
+ ["TRON Connect","saját indító a ROS-kapcsolathoz (okt. 21.)"],
+ ["Git + GitHub","verziókezelés, minden verzió saját ágon"],
+ ["ssh, Tailscale","gépek közti elérés, távoli munka"],
+ ["AI-asszisztensek","ChatGPT a kezdeti beállításnál, Claude a fejlesztésben és elemzésben"]
+];
+document.getElementById('tools').innerHTML=tools.map(t=>`<div class="tool${t[2]?' hw':''}"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+
+const vers=[
+ ["1.2","okt. 26.","első grafikus felület: kapcsolat, LiDAR, térképezés gombokkal"],
+ ["1.4.9","okt. 27.","Szimuláció fül, angol/magyar nyelv, GitHub-tároló"],
+ ["1.4.11–1.4.14","nov. vége","Campus Heart pálya: helyes tájolás, ütközés, kezdőpont"],
+ ["1.5.0","dec. eleje","első A→B navigáció Gazebóban: mentett A pont, B kijelölése RViz-ben"],
+ ["1.5.6","dec. eleje","Campus Heart A→B navigáció szimulációban, térképeszközök"],
+ ["1.5.7","dec. 12.","óraellenőrzés, robot-felmérés, pontfelhőből 2D térkép"],
+ ["1.5.8–1.5.9","dec. 15. de.","helyszínválasztó, Navigáció fül, színes gombállapotok; első valódi A→B"],
+ ["1.6.0","dec. 15. du.","célonkénti kerítés, sodródás-figyelés, vakfolt-memória"],
+ ["1.6.1","dec. 15. du.","Kezdőpont gomb, „Mi történik most?” panel, tiszta leállítás"],
+ ["1.6.2","dec. 15. este","távolságtartás, alacsony akadályok, idegen mozgás zárolása, fekete doboz"]
+];
+document.getElementById('vers').innerHTML=vers.map((v,i)=>`<div class="ver${i==vers.length-1?' cur':''}"><b>${v[0]}</b><span class="dt">${v[1]}</span><span>${v[2]}</span></div>`).join('');
+
+const sims=[
+ ["Egyenes, 3 m",0.183,"elérve"],["Hosszú út nyitott térbe",0.229,"elérve"],["Székláb az út mellett",0.154,"elérve"],
+ ["Visszafordulás",0.162,"elérve"],["Szék 1 m-re elé tolva",null,"megáll"],["Ember lép elé",null,"megáll"],
+ ["Szűk rés",null,"megáll"],["Cél tiltott zónában",null,"elutasítva"]
+];
+document.getElementById('sims').innerHTML=sims.map(s=>`<div class="sim"><span>${s[0]}</span><div class="bar"><i class="${s[1]?'':'stop'}" style="width:${s[1]?Math.min(100,s[1]/0.25*100):100}%"></i></div><span>${s[1]?(s[1]*100).toFixed(0)+' cm':s[2]}</span></div>`).join('');
+
+const gal=document.getElementById('gal');
+const step=d=>{const f=gal.querySelector('figure');gal.scrollBy({left:d*(f.offsetWidth+12),behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+}
+</script>
+</body>
+</html>

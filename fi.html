@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRON1-projektin yleiskatsaus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="band hero">
+ <div class="in">
+  <div>
+   <nav class="lang" aria-label="Nyelv / Language / Kieli"><a href="index.html" lang="en">English</a><a href="hu.html" lang="hu">Magyar</a><a href="fi.html" lang="fi" aria-current="page">Suomi</a></nav>
+   <div class="who">Projektin yleiskatsaus · Morgana · 15.12.2026</div>
+   <h1>TRON1-robotti simulaatiosta oikeaan laboratorioon: itsenäinen matka pisteestä A pisteeseen B</h1>
+   <p style="margin-top:16px">LimX TRON1 -pyöräjalkarobotin pitää päästä itsenäisesti valittuun kohteeseen, ensin robotiikkalaboratoriossa ja myöhemmin Campus Heart -kampusalueella. Työ alkoi syyskuussa robottiin ja dokumentaatioon tutustumisella, jatkui Gazebo-simulaatiolla, ja 15. joulukuuta oikea robotti teki ensimmäisen itsenäisen A→B-matkansa. Koko järjestelmä käynnistyy omasta graafisesta ohjausohjelmasta (TRON Control), joten esittely ei vaadi komentoriviä.</p>
+   <div class="kpis">
+    <div class="kpi"><b>15.12.</b><span>ensimmäinen oikea itsenäinen A→B-matka, noin 3 m</span></div>
+    <div class="kpi"><b>~7 m</b><span>pisin saavutettu kohde laboratoriossa</span></div>
+    <div class="kpi"><b><em>0</em></b><span>törmäystä version 1.6.2 livetestissä</span></div>
+    <div class="kpi"><b>1.2→1.6.2</b><span>TRON Controlin versiot 26.10. lähtien</span></div>
+   </div>
+  </div>
+  <div class="pics">
+   <figure><img src="img/b_06.jpg" alt="TRON1-robotti seisoo laboratorion keskellä edestä kuvattuna"></figure>
+   <figure><img src="img/b_01.jpg" alt="Dell-kannettavan näytöllä RViz ja laboratorion kartta, taustalla laboratorio"></figure>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Osiot">
+ <a href="#ido">Aikajana</a><a href="#rendszer">Rakenne</a><a href="#algoritmusok">Algoritmit</a><a href="#biztonsag">Turvallisuus</a><a href="#nehezsegek">Haasteet</a><a href="#eszkozok">Työkalut</a><a href="#verziok">Versiot</a><a href="#eredmenyek">Tulokset</a><a href="#campus">Campus Heart</a><a href="#kovetkezo">Seuraavat askeleet</a>
+</nav>
+
+<section class="band" id="ido">
+ <div class="in">
+  <h2>Miten tähän päästiin</h2>
+  <p class="lead">Syyskuussa tutustuminen ja ensimmäiset yhteyskokeilut, lokakuussa ROS-yhteys ja oma ohjausohjelma, marraskuussa kartat ja simulaatio, joulukuussa oikea, liikkuva robotti. Sopimukseni on voimassa 18. joulukuuta asti, ja siihen mennessä kokeilemme robottia myös Campus Heartissa. <span class="tag prep">valmistelu</span> <span class="tag sim">simulaatio</span> <span class="tag">oikea robotti</span> <span class="tag plan">suunnitelma</span></p>
+  <div class="months"><div><b>Syyskuu</b><span>tutustuminen, dokumentaatio, ensimmäinen yhteys</span></div><div><b>Lokakuu</b><span>ROS-yhteys, Dell-ympäristö, TRON Control</span></div><div><b>Marraskuu</b><span>kartat, Campus Heartin Gazebo-maailma</span></div><div><b>Joulukuu 1.–15.</b><span>oikea robotti: liike, ensimmäinen itsenäinen A→B</span></div><div class="plan"><b>16.–18.12.</b><span>Campus Heart -testi, luovutus</span></div></div>
+  <div class="tl">
+   <div class="mon">Syyskuu</div>
+   <div class="step">
+    <div class="d">Syyskuu<small>tutustuminen</small></div>
+    <div><h3><span class="tag prep">valmistelu</span>Tutustuminen robottiin ja sen dokumentaatioon</h3>
+     <ul><li>Luin läpi LimX TRON1:n dokumentaation: SDK, ROS-rajapinnat, turvallisuusohjeet, kaukosäädin.</li><li>Tutustuin robottiin: miten se nousee seisomaan ja istuu, ja miten sitä käsitellään turvallisesti. Myönnän, että aluksi vähän pelkäsin sitä.</li><li>Asetin tavoitteen: kartoitus ja itsenäinen A→B-navigointi, ensin laboratoriossa, sitten Campus Heartissa.</li></ul></div>
+   </div>
+
+   <div class="step">
+    <div class="d">Syyskuun loppu<small>ensimmäinen yhteys</small></div>
+    <div><h3><span class="tag ">oikea</span>Ensimmäiset yhteyskokeilut</h3>
+     <ul><li>Liitin kannettavan robotin omaan Wi-Fi-verkkoon ja aloin selvittää verkko-osoitteita ja ROS-asetuksia.</li><li>Tästä tuli 20. lokakuuta mennessä ensimmäinen toimiva yhteys.</li></ul></div>
+   </div>
+
+
+   <div class="mon">Lokakuu</div>
+   <div class="step">
+    <div class="d">20.–21.10.<small>ensikosketus</small></div>
+    <div><h3><span class="tag">oikea</span>Kannettava puhuu robotille ensimmäistä kertaa</h3>
+     <ul><li>Kannettava liittyi robotin omaan Wi-Fi-verkkoon, ja ROS yhdisti robotin ROS Masteriin: kamera-, pistepilvi-, IMU- ja koordinaattiaiheet tulivat näkyviin.</li>
+     <li>RealSense-kamera oli tavoitettavissa, mutta se ei juuri silloin lähettänyt kuvia (”no new messages”). Syytä ei saatu varmistettua.</li>
+     <li>Syntyi TRON Connect: USB-tikulta asennettava käynnistin, joka asettaa ROS-yhteyden robottiin yhdellä klikkauksella.</li></ul></div>
+   </div>
+
+   <div class="step">
+    <div class="d">22.–23.10.<small>perusta</small></div>
+    <div><h3><span class="tag sim">sim.</span>Ubuntu 20.04 ja ROS Noetic Dell-koneelle</h3>
+     <ul><li>Kehitysympäristön pystytys ja ensimmäisten ROS-työkalujen kokeilu.</li>
+     <li>Ensimmäiset päivät olivat täynnä kaatumisia (rqt, rostopic): pakettiriippuvuuksia ja näyttövirheitä.</li>
+     <li>Ensimmäinen pistepilvi näkyi RVizissä.</li></ul></div>
+    <div class="ph two"><figure><img src="img/ros_crash.jpg" alt="Ubuntu-työpöytä virheraporttiikkunoineen" loading="lazy"><figcaption>Kaatumisraportteja asennuksen jälkeen</figcaption></figure><figure><img src="img/rviz_first.jpg" alt="RViz-ikkuna ja pistepilvi" loading="lazy"><figcaption>Ensimmäinen pistepilvi RVizissä</figcaption></figure></div>
+   </div>
+
+   <div class="step">
+    <div class="d">26.–27.10.<small>oma ohjelma</small></div>
+    <div><h3><span class="tag sim">sim.</span>TRON Control syntyy</h3>
+     <ul><li>Graafinen käyttöliittymä (Python + Tkinter), jotta robottiyhteys, LiDAR ja kartoitus käynnistyvät napeista.</li>
+     <li>Simulaatio-välilehti: robotin voi käynnistää Gazebossa.</li>
+     <li>27.10. perustettiin GitHub-repositorio (1.4.9); siitä lähtien jokainen versio on tallessa siellä.</li></ul></div>
+    <div class="ph two"><figure><img src="img/tc12.jpg" alt="TRON Control 1.2 -ikkuna nappeineen ja lokeineen" loading="lazy"><figcaption>TRON Control 1.2</figcaption></figure><figure><img src="img/tc148_sim.jpg" alt="TRON Control 1.4.8:n Simulaatio-välilehti" loading="lazy"><figcaption>1.4.8: Simulaatio-välilehti</figcaption></figure></div>
+   </div>
+
+   <div class="mon">Marraskuu</div>
+   <div class="step">
+    <div class="d">3.–5.11.<small>kartat</small></div>
+    <div><h3><span class="tag sim">sim.</span>Pistepilvistä kartoiksi: laboratorio ja Campus Heart</h3>
+     <ul><li>Käsittelin robotilla aiemmin tallennetut 3D-pistepilvet (laboratorio, Campus Heart) CloudComparessa. Ensin piti leikata pois turhat pisteet: lasin ja seinien takaiset alueet, katto ja hajanaiset ”haamupisteet”.</li><li>Kartta oli vino: lattiaan sovitettu taso oli noin 3° kallellaan. Suoristin pilven lattiatason avulla, muuten koko maailma olisi ollut Gazebossa vinossa.</li><li>Oli vaikea selvittää, kuinka tarkkoja tiedot ovat, koska pistepilvessä on lähes mahdotonta mitata senttimetrin tarkkuudella (seinät ovat ”paksuja” ja kohinaisia). Siksi mittasin Campus Heartissa etäisyydet myös todellisuudessa siitä pilarista, josta aloitin skannauksen robotilla, ja vertasin niitä CloudComparessa mitattuihin arvoihin (esim. 6,83 m:n seinäosuus).</li>
+     <li>Lattian ja seinien erottelu, yläkuva ja siitä 2D-navigointikartta.</li>
+     <li>Tästä tuli pohja Campus Heartin Gazebo-maailmalle ja sen kartalle.</li>
+     <li>Vertasin kolmea tallennetta (164030, 164803, 165505): ICP-sovituksen jälkeen pisteiden välinen mediaanietäisyys pieneni noin 32 cm:stä 16 cm:iin.</li></ul></div>
+    <div class="ph two"><figure><img src="img/cc_campus.jpg" alt="Kampusrakennuksen pistepilvi CloudComparessa" loading="lazy"><figcaption>Campus Heartin pistepilvi (CloudCompare)</figcaption></figure><figure><img src="img/cc_seg.jpg" alt="Yläkuvan pistepilvi, lattia-alue valittuna" loading="lazy"><figcaption>Yläkuva, lattian rajaus</figcaption></figure><figure><img src="img/m_scan.jpg" alt="Sinivihreä pistepilvi rakennuksesta CloudComparessa" loading="lazy"><figcaption>Ensimmäinen suuri skannaus avattuna (3.11., 18 miljoonaa pistettä)</figcaption></figure><figure><img src="img/m_ssh.jpg" alt="PowerShell-ikkuna: SSH-yhteyden aikakatkaisu" loading="lazy"><figcaption>Samaan aikaan: SSH-yhteys koneeseen ei toiminut Windowsista (3.11.)</figcaption></figure><figure><img src="img/p_ch_col.jpg" alt="Robotti valkoisen pilarin vieressä Campus Heartissa" loading="lazy"><figcaption>Skannaus alkoi tästä, pilarin vierestä</figcaption></figure><figure><img src="img/p_cc_crop.jpg" alt="Siivottu rakennuksen pistepilvi ylhäältä" loading="lazy"><figcaption>Pistepilvi turhien pisteiden leikkaamisen jälkeen</figcaption></figure><figure><img src="img/p_cc_dip.jpg" alt="CloudCompare: sovitettu lattiataso, kaltevuus 3°" loading="lazy"><figcaption>Lattiataso oli 3° kallellaan, ja suoristin sen</figcaption></figure><figure><img src="img/p_cc_measure.jpg" alt="CloudCompare: kahden pisteen välisen etäisyyden mittaus" loading="lazy"><figcaption>Mittaus pistepilvessä: 6,83 m</figcaption></figure></div>
+   </div>
+
+   <div class="step">
+    <div class="d">16.–26.11.<small>kartan muokkaus</small></div>
+    <div><h3><span class="tag sim">sim.</span>Pistepilvestä selkeä navigointikartta</h3>
+     <ul><li>Leikkasin kampuksen 3D-pistepilvestä (noin 15,8 miljoonaa pistettä) 2D-yläkuvan.</li>
+     <li>Korjasin kohinaiset kohdat ja puuttuvat seinäosat käsin GIMPissä ja suljin seinät ”virtuaaliseinillä”.</li>
+     <li>Tuloksena on suljettu, yksiselitteinen kartta, jolla reitinsuunnittelija voi etsiä reitin turvallisesti.</li></ul></div>
+    <div class="ph two"><figure><img src="img/m_map_raw.jpg" alt="Harmaa, pilkullinen yläkuvakartta pistepilvestä" loading="lazy"><figcaption>Raaka yläkuva pistepilvestä (16.11.)</figcaption></figure><figure><img src="img/m_map_clean.jpg" alt="Sama kartta vähemmällä kohinalla ja suljetuin seinin" loading="lazy"><figcaption>Korjattu versio (26.11.)</figcaption></figure></div>
+   </div>
+
+   <div class="step">
+    <div class="d">26.11.–2.12.<small>Gazebo</small></div>
+    <div><h3><span class="tag sim">sim.</span>A→B-navigointi Campus Heart -simulaatiossa</h3>
+     <ul><li>Gazebossa robotti ajaa itsenäisesti valittuun kohteeseen kampuskartalla.</li>
+     <li>Ohjelma hylkää kohteen, joka on seinällä tai kartan ulkopuolella.</li>
+     <li>Aluksi robotti ajoi vihreän skannatun katsomon läpi: mallilla oli vain ulkonäkö, ei fyysistä kappaletta. Se sai törmäysgeometrian, ja ylösalaisin ja väärällä korkeudella ollut rata käännettiin oikein päin.</li>
+     <li>Tästä tuli malli oikealle robotille: sama logiikka, vain oikeilla antureilla.</li></ul></div>
+    <div class="ph two"><figure><img src="img/m_gz_spawn.jpg" alt="TRON1-robotin malli tyhjässä Gazebo-maailmassa" loading="lazy"><figcaption>Ensimmäinen kokeilu: robotin malli tyhjässä maailmassa (26.11.)</figcaption></figure><figure><img src="img/m_world3d.jpg" alt="2D-kartasta nostetut 3D-seinät Gazebossa" loading="lazy"><figcaption>Kartasta rakennettu 3D-maailma (1.12.)</figcaption></figure><figure><img src="img/m_gz_robot.jpg" alt="Robotti kampusmaailman seinien välissä" loading="lazy"><figcaption>Robotti Campus Heartin virtuaalisessa kopiossa</figcaption></figure><figure><img src="img/m_nav.jpg" alt="Vasemmalla RViz-kartta suunnitellulla reitillä, oikealla Gazebo ja robotti" loading="lazy"><figcaption>RViz (suunnitelma) ja Gazebo (maailma) yhdessä (2.12.)</figcaption></figure><figure><img src="img/m_ball.jpg" alt="Suuri pallo esteenä robotin edessä" loading="lazy"><figcaption>Odottamaton este: pallo tiellä</figcaption></figure><figure><img src="img/m_obst.jpg" alt="Laatikoista koottu seinä robotin reitillä" loading="lazy"><figcaption>Laatikkoseinä: robotin on kierrettävä se</figcaption></figure></div>
+    <div class="ph" style="margin-top:10px"><figure><img src="img/campus_map.jpg" alt="Campus Heartin 2D-navigointikartta mittakaavalla" loading="lazy"><figcaption>Campus Heartin navigointikartta (noin 27 × 16 m)</figcaption></figure></div>
+   </div>
+
+   <div class="mon">Joulukuu</div>
+   <div class="step">
+    <div class="d">12.12.<small>taas robotilla</small></div>
+    <div><h3><span class="tag">oikea</span>Ensimmäiset varovaiset askeleet oikean robotin kanssa</h3>
+     <ul><li>Pelkkä lukeva kartoitus: mitä dataa robotti antaa (LiDAR, IMU, odometria).</li>
+     <li>Selvisi, että robotin kello palautuu vuoteen 1970 joka käynnistyksessä, joten ohjelma sai kellon synkronointinapin (1.5.7).</li></ul></div>
+    <div class="ph"><figure><img src="img/map_1214b.jpg" alt="Laboratorion ensimmäinen 2D-kartta robotin omasta tallenteesta" loading="lazy"><figcaption>Laboratorion ensimmäinen 2D-kartta robotin LiDARista (14.12.)</figcaption></figure></div>
+   </div>
+
+   <div class="step">
+    <div class="d">14.12.<small>liike</small></div>
+    <div><h3><span class="tag">oikea</span>Selvisi, miten robotti saadaan liikkumaan</h3>
+     <ul><li>Robotin liikeohjain ottaa komentoja vastaan verkon kautta (WebSocket). Tämä piti ensin löytää.</li>
+     <li>Neljällä yrityksellä robotti ei liikahtanutkaan. Viidennellä (0,3 m/s) se ajoi noin 37 cm: selvisi, ettei se lähde liikkeelle alle 0,1 m/s:n nopeudella ja että ohjaimen kello on 234 s pielessä.</li>
+     <li>Tehtiin oma, turvallinen ”silta”-ohjelma ja oma paikannin, koska valmis paikannus ei pärjännyt pienellä laboratoriokartalla.</li>
+     <li>Illalla kotona: 2D-simulaattori automaattisilla testeillä, 5/5 tapausta onnistui.</li></ul></div>
+    <div class="ph"><figure><img src="img/lab_1215.jpg" alt="Laboratorion 2D-kartta, punainen merkki robotin lähtöpaikassa" loading="lazy"><figcaption>Koko laboratorion kartta (15.12.): mustat läikät ovat huonekaluja</figcaption></figure></div>
+   </div>
+
+   <div class="step">
+    <div class="d">15.12.<small>läpimurto</small></div>
+    <div><h3><span class="tag">oikea</span>Ensimmäinen itsenäinen matka ja paljon opittavaa yhdessä päivässä</h3>
+     <ul><li><b>12.10</b> ensimmäinen oikea itsenäinen A→B: noin 3 m nopeudella 0,3 m/s, ohjaten. 3 metrin turva-aita pysäytti sen täsmälleen.</li>
+     <li><b>13.26–13.28</b> neljä peräkkäistä kohdetta onnistui (3,6 / 2,2 / 5,9 / 6,2 m), paikallaan kääntyen.</li>
+     <li><b>13.29</b> eteen työnnetty tuoli joutui LiDARin 45 cm:n katvealueelle ja ”katosi”; robotti lähti ajamaan sitä kohti. Tästä syntyi estemuisti.</li>
+     <li><b>Iltapäivällä</b> uusi laboratoriokartta: huonekalut näkyivät umpinaisina läikkinä, joten robotti ”tunsi olonsa kotoisaksi” monessa paikassa. V3-kartta käyttää vain ääriviivoja.</li>
+     <li><b>17.54–18.13</b> version 1.6.2 livetesti: 0 törmäystä, 1,7 m:n ja ~7 m:n kohteet saavutettu; ahtaassa paikassa se mieluummin pysähtyy.</li></ul></div>
+    <div class="ph two"><figure><img src="img/a_05.jpg" alt="Robotti toimistotuolin takana laboratoriossa" loading="lazy"><figcaption>Tuolien keskellä laboratoriossa</figcaption></figure><figure><img src="img/a_02.jpg" alt="Robotti laboratorion oven edessä" loading="lazy"><figcaption>Laboratorio, 15.12.</figcaption></figure><figure><img src="img/d_nav_stop.jpg" alt="TRON Control 1.5.9:n Navigointi-välilehti ja laboratorion kustannuskartta RVizissä" loading="lazy"><figcaption>11.58–12.04: robotti löysi itsensä kartalta ja liike sallittiin. Ensimmäinen itsenäinen matka tuli muutamaa minuuttia myöhemmin.</figcaption></figure><figure><img src="img/d_nav_v3.jpg" alt="RViz: käännetty V3-laboratoriokartta, robotin ympärillä punainen merkki" loading="lazy"><figcaption>16.52, TRON Control 1.6.1: V3-laboratoriokartta RVizissä</figcaption></figure></div>
+   </div>
+
+   <div class="step">
+    <div class="d">16.–18.12.<small>Campus Heart</small></div>
+    <div><h3><span class="tag plan">suunn.</span>Campus Heart -kokeilu ja luovutus</h3>
+     <ul><li>Campus Heartin oikean kartan tallennus robotilla, lasipinnat kieltoalueina.</li><li>Ensimmäinen itsenäinen A→B-matka Campus Heartissa samalla ohjelmalla kuin laboratoriossa.</li><li>Luovutus: dokumentaatio ja esittely. Sopimukseni päättyy 18. joulukuuta.</li></ul></div>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<section class="band" id="rendszer" style="background:var(--panel)">
+ <div class="in">
+  <h2>Miten järjestelmä on rakennettu</h2>
+  <p class="lead">Kolme konetta toimii yhdessä. Kehitys tapahtuu Windows-MSI:llä, Dell-kannettava on ”ohjauspöytä”, ja robotti havainnoi ja liikkuu kahdella omalla tietokoneellaan.</p>
+  <div class="diag">
+   <svg viewBox="0 0 1000 430" role="img" aria-label="Järjestelmäkaavio: MSI-kehityskone kaapelilla Dell-kannettavaan, Dell Wi-Fillä robotin sisäiseen tietokoneeseen, joka puhuu WebSocketilla robotin liikeohjaimelle">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+     <rect x="20" y="40" width="250" height="150" rx="12"/>
+     <rect x="370" y="40" width="260" height="150" rx="12"/>
+     <rect x="720" y="20" width="262" height="390" rx="14" stroke-dasharray="6 5"/>
+     <rect x="740" y="50" width="222" height="160" rx="10"/>
+     <rect x="740" y="270" width="222" height="120" rx="10" stroke="#e2321f" stroke-width="2"/>
+     <rect x="20" y="300" width="250" height="90" rx="12"/>
+    </g>
+    <g fill="currentColor" font-size="13">
+     <text x="36" y="70" font-size="17" font-weight="700">MSI B7UCX · Windows 11</text>
+     <text x="36" y="96">kehitys, Python-koodi</text><text x="36" y="116">testit, versionhallinta</text><text x="36" y="136">videot, dokumentaatio</text>
+     <text x="386" y="70" font-size="17" font-weight="700">Dell Precision 3520</text>
+     <text x="386" y="96">Ubuntu 20.04 · ROS 1 (Noetic)</text><text x="386" y="116">TRON Control (käyttöliittymä)</text><text x="386" y="136">RViz, Gazebo, lokit, ”musta laatikko”</text><text x="386" y="156">karttojen teko</text>
+     <text x="736" y="42" font-size="13" font-weight="700">TRON1-robotti</text>
+     <text x="756" y="78" font-size="16" font-weight="700">Sisäinen kone (Jetson)</text>
+     <text x="756" y="100">ROS master</text>
+     <text x="756" y="122">Livox MID-360 LiDAR, IMU</text><text x="756" y="142">FAST-LIO-odometria</text><text x="756" y="162">paikannus, reitinsuunnittelu</text><text x="756" y="182">estevahti + turvasilta</text>
+     <text x="756" y="298" font-size="16" font-weight="700">Liikeohjain</text>
+     <text x="756" y="320">WebSocket · 30 Hz</text><text x="756" y="342">valmis tasapaino- ja pyöräsäätö</text><text x="756" y="362">ottaa vastaan WebSocket-komentoja</text>
+     <text x="36" y="330" font-size="16" font-weight="700">GitHub</text>
+     <text x="36" y="352">Morganaa-01/Tron-Control</text><text x="36" y="372">jokainen versio omassa haarassa</text>
+    </g>
+    <g stroke="currentColor" stroke-width="1.8" marker-end="url(#ar)" marker-start="url(#ar)">
+     <line x1="272" y1="115" x2="366" y2="115"/>
+     <line x1="632" y1="115" x2="736" y2="115"/>
+    </g>
+    <line x1="145" y1="192" x2="145" y2="296" stroke="currentColor" stroke-width="1.8" marker-end="url(#ar)"/>
+    <line x1="851" y1="212" x2="851" y2="266" stroke="#e2321f" stroke-width="2.4" marker-end="url(#ar)" color="#e2321f"/>
+    <g fill="currentColor" font-size="12.5">
+     <text x="319" y="106" text-anchor="middle">verkkokaapeli</text><text x="319" y="136" text-anchor="middle">ssh</text>
+     <text x="684" y="106" text-anchor="middle">robotin Wi-Fi</text><text x="684" y="136" text-anchor="middle">ssh + ROS</text>
+     <text x="155" y="250">git push</text>
+     <text x="862" y="236" fill="#e2321f" font-weight="700">nopeuskomento</text><text x="862" y="252" fill="#e2321f">30× sekunnissa</text>
+    </g>
+   </svg>
+  </div>
+  <p class="cap" style="margin-top:10px">Robottiin saa yhteyden vain, kun Dell on liitetty robotin omaan Wi-Fi-verkkoon (jossa ei ole internetiä). Etänä Delliin pääsee myös Tailscalen kautta.</p>
+
+  <h3 style="margin-top:36px">Datan reitti: laserpisteistä pyöriin</h3>
+  <p class="mute">Jokainen laatikko on erillinen ohjelma robotissa. Punaisella kehystetyt ovat turvakerroksia: mikä tahansa niistä voi pysäyttää robotin.</p>
+  <div class="diag">
+   <svg viewBox="0 0 1000 250" role="img" aria-label="Datavirta: LiDAR, odometria, vaakaleike, paikannus kartalla, reitinsuunnittelu, estevahti, turvasilta, liikeohjain">
+    <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+     <rect x="10" y="20" width="110" height="64" rx="8"/><rect x="150" y="20" width="120" height="64" rx="8"/><rect x="300" y="20" width="130" height="64" rx="8"/>
+     <rect x="300" y="150" width="130" height="64" rx="8"/><rect x="460" y="150" width="140" height="64" rx="8"/>
+     <rect x="630" y="150" width="110" height="64" rx="8" stroke="#e2321f" stroke-width="2.2"/><rect x="770" y="150" width="100" height="64" rx="8" stroke="#e2321f" stroke-width="2.2"/>
+     <rect x="895" y="150" width="95" height="64" rx="8"/>
+     <rect x="460" y="20" width="140" height="64" rx="8" stroke-dasharray="5 4"/>
+    </g>
+    <g fill="currentColor" font-size="13" text-anchor="middle">
+     <text x="65" y="48" font-weight="700">LiDAR + IMU</text><text x="65" y="68">10 Hz / 200 Hz</text>
+     <text x="210" y="48" font-weight="700">FAST-LIO</text><text x="210" y="68">paljonko olen liikkunut?</text>
+     <text x="365" y="48" font-weight="700">vaakaleike</text><text x="365" y="68">seinät, esteet</text>
+     <text x="530" y="48" font-weight="700">kartta</text><text x="530" y="68">laboratorio / kampus</text>
+     <text x="365" y="178" font-weight="700">paikannin</text><text x="365" y="198">missä olen kartalla?</text>
+     <text x="530" y="178" font-weight="700">reitinsuunnittelu</text><text x="530" y="198">move_base, max 0,3 m/s</text>
+     <text x="685" y="178" font-weight="700">estevahti</text><text x="685" y="198">tron_guard</text>
+     <text x="820" y="178" font-weight="700">turvasilta</text><text x="820" y="198">vahtikoira, aita</text>
+     <text x="942" y="178" font-weight="700">pyörät</text><text x="942" y="198">valmis ohjain</text>
+    </g>
+    <g stroke="currentColor" stroke-width="1.6" marker-end="url(#ar2)" fill="none">
+     <line x1="122" y1="52" x2="146" y2="52"/><line x1="272" y1="52" x2="296" y2="52"/>
+     <line x1="365" y1="86" x2="365" y2="146"/><line x1="530" y1="86" x2="530" y2="146"/><path d="M500 86 Q450 120 420 146"/>
+     <line x1="432" y1="182" x2="456" y2="182"/><line x1="602" y1="182" x2="626" y2="182"/><line x1="742" y1="182" x2="766" y2="182"/><line x1="872" y1="182" x2="891" y2="182"/>
+     <path d="M430 60 Q660 60 685 146"/>
+    </g>
+    <g fill="currentColor" font-size="12" text-anchor="middle"><text x="600" y="112">estepisteet suoraan</text><text x="530" y="240">nopeustavoite</text><text x="760" y="240" fill="#e2321f">vain tarkistettu komento menee eteenpäin</text></g>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="algoritmusok">
+ <div class="in">
+  <h2>Algoritmit: mikä tekee mitäkin</h2>
+  <p class="lead">Jokaisen vaiheen laserpisteestä pyörään tekee jokin algoritmi. Kun valmisratkaisut eivät toimineet robotillamme, kirjoitin omani, ja alla näkyy myös miksi.</p>
+  <div class="algg"><h3>Kartan teko</h3><div class="algs">
+   <div class="alg"><div class="t">Pistepilvestä 2D-kartaksi</div><code>map_from_pcd.py</code><div class="w">Teen FAST-LIOn tallentamasta 3D-pistepilvestä navigointiruudukon.</div><div class="h"><b>Miten:</b> Etsin lattiatason ja käännän pilven niin, että lattia on vaakasuorassa. Sitten heijastan sen ylhäältä 5 cm:n soluihin: missä lattian yläpuolella tietyllä korkeusvälillä on tarpeeksi pisteitä, se on seinä (musta); missä LiDAR mittasi vain lattiaa, se on vapaa (valkoinen); loput ovat tuntemattomia (harmaa).</div><div class="n"><b>Luvut:</b> 5 cm/solu · kartan (0,0) on tallennuksen alkupiste</div></div>
+   <div class="alg"><div class="t">Tallenteiden vertailu (ICP)</div><code>Iterative Closest Point</code><div class="w">Tarkistan, miten eri päivinä tallennetut pistepilvet osuvat päällekkäin.</div><div class="h"><b>Miten:</b> ICP etsii jokaiselle pisteelle lähimmän parin toisesta pilvestä, laskee kierron ja siirron, joka minimoi parien etäisyydet, ja toistaa, kunnes tulos ei enää parane.</div><div class="n"><b>Luvut:</b> 3 tallennetta · mediaaniero ~32 → 16 cm · siirto ~14–18 cm, kierto 1,5–2°</div></div>
+   <div class="alg"><div class="t">Suunnittelukartta virtuaaliseinillä</div><code>make_nav_map.py</code><div class="w">Pilkullisesta vapaasta alueesta tulee yhtenäinen, turvallinen suunnittelukartta.</div><div class="h"><b>Miten:</b> Mitatun lattian 15 cm:n säteellä olevat aukot tulkitaan vapaiksi. Sitten piirrän virtuaaliseinät: sallitun alueen monikulmion, ovet ja kieltoalueet (esim. lasi). Paikannin käyttää alkuperäistä karttaa; vain reitinsuunnittelija saa seinillä täydennetyn version.</div><div class="n"><b>Luvut:</b> 10 cm paksut virtuaaliseinät · oma keepout.yaml joka paikalle</div></div>
+  </div></div>
+  <div class="algg"><h3>Missä olen?</h3><div class="algs">
+   <div class="alg"><div class="t">LiDAR-inertiaodometria</div><code>FAST-LIO</code><div class="w">Kertoo senttimetrin tarkkuudella, paljonko robotti on liikkunut alusta.</div><div class="h"><b>Miten:</b> Iteroitu virhetila-Kalman-suodin: IMU ennustaa liikkeen 200 Hz:n taajuudella, ja 10 Hz:n LiDAR-pisteet korjaavat arviota sovittamalla pisteet jatkuvasti kasvavaan paikalliseen 3D-karttaan.</div><div class="n"><b>Luvut:</b> IMU 200 Hz · LiDAR 10 Hz · erittäin tarkka metrien matkalla, mutta ajautuu hitaasti</div></div>
+   <div class="alg"><div class="t">Ylösalainen LiDAR + vaaitettu leike</div><code>tron_scan_odom.py</code><div class="w">Tekee 3D-pistepilvestä vaakasuoran 2D-”laserleikkeen” esteitä varten.</div><div class="h"><b>Miten:</b> Käännän ylösalaisin asennetun anturin datan 180° takaisin (kuten valmistajan koodi). Jokainen skannaus vaaitetaan robotin kallistuksella, ja lattiataso sovitetaan joka skannaukselle uudelleen, joten lattiasta ei koskaan tule seinää, vaikka robotti kallistuisi muutaman asteen.</div><div class="n"><b>Luvut:</b> esteet: 6 cm – 1,40 m lattian yläpuolella · paikannukseen 12 cm:stä</div></div>
+   <div class="alg"><div class="t">Oma paikannin</div><code>tron_localizer.py</code><div class="w">Kertoo, missä robotti on kartalla.</div><div class="h"><b>Miten:</b> Lasken kartasta ”todennäköisyyskentän”: solun arvo on sitä suurempi, mitä lähempänä seinää se on (Gaussin käyrä). Asetan laserleikkeen pisteet eri siirroilla ja kierroilla ja valitsen asennon, jossa eniten pisteitä osuu seiniin (korrelatiivinen haku). Alussa haku tehdään isossa ikkunassa, sen jälkeen puolen sekunnin välein korjataan vain FAST-LIOn ajautuma.</div><div class="n"><b>Luvut:</b> alku: ±0,7 m, ±25° · seuranta 0,5 s välein: ±0,15 m, ±4° · koko kartan haku napista</div></div>
+  </div></div>
+  <div class="algg"><h3>Minne menen?</h3><div class="algs">
+   <div class="alg"><div class="t">Globaali reitinsuunnittelu</div><code>move_base · GlobalPlanner</code><div class="w">Etsii lyhimmän turvallisen reitin A:sta B:hen.</div><div class="h"><b>Miten:</b> Dijkstra-haku kustannuskartalla: seinien ympärillä oleva ”paisutettu” vyöhyke on kallis, joten reitti pysyy itsestään etäällä niistä. Se ei suunnittele tuntemattomalle alueelle ja suunnittelee uudelleen sekunnin välein, joten se kiertää myös uudet esteet.</div><div class="n"><b>Luvut:</b> robotin ääriviiva 0,64 × 0,56 m · paisutus 0,70 m · uudelleensuunnittelu 1 Hz</div></div>
+   <div class="alg"><div class="t">Paikallinen suunnittelija</div><code>move_base · DWA</code><div class="w">Päättää seuraavan hetken nopeuden ja kaaren.</div><div class="h"><b>Miten:</b> Dynaaminen ikkuna: se kokeilee monta (eteen-, kääntö-) nopeusparia, simuloi kutakin 2 sekuntia eteenpäin ja pisteyttää ne reitin seuraamisen, kohteen lähestymisen ja esteistä etäällä pysymisen mukaan. Paras lähetetään eteenpäin.</div><div class="n"><b>Luvut:</b> max 0,3 m/s, vain eteenpäin · 2 s ennakointi · 7 nopeusnäytettä</div></div>
+  </div></div>
+  <div class="algg"><h3>Turvallisuus</h3><div class="algs">
+   <div class="alg g3"><div class="t">Estevahti</div><code>tron_guard.py</code><div class="w">Viimeinen suodin suunnittelijan ja pyörien välissä.</div><div class="h"><b>Miten:</b> ”Vedän” robotin ääriviivan (+4 cm) sitä kaarta pitkin, jota komento ajaisi. Jos mikä tahansa estepiste osuu sisään matkalla, eteenpäinliike nollataan. Jos skannaus on yli 0,5 s vanha, kaikki nollataan. Pysähdyksen jälkeen se lähtee vasta, kun tie on ollut vapaana hetken. Jos suunniteltu reitti on yli 60° robotin takana, se kääntää robotin paikallaan.</div><div class="n"><b>Luvut:</b> sivuvara 4 cm · 0,8 m:n etukaista · vanha data: 0,5 s</div></div>
+   <div class="alg g3"><div class="t">Katvealueen muisti</div><code>tron_scan_memory.py</code><div class="w">Muistaa esineet, joita LiDAR ei enää näe läheltä.</div><div class="h"><b>Miten:</b> Anturi on sokea 45 cm:n sisällä. Tallennan 1,2 m:n sisällä nähdyt estepisteet robotin omaan koordinaatistoon. Jos sellainen piste siirtyy katvealueelle, se lasketaan yhä esteeksi. Jos robotti seisoo sen paikalla, se poistetaan (esine ei ole enää siellä).</div><div class="n"><b>Luvut:</b> katvealue 0,45 m · muisti 1,2 m:n sisällä</div></div>
+   <div class="alg g3"><div class="t">Turvasilta</div><code>tron_cmd_bridge.py</code><div class="w">Ainoa tie, jota pitkin robotti voi liikkua.</div><div class="h"><b>Miten:</b> Se lähettää nopeuskomennon WebSocketilla 30 kertaa sekunnissa. Jos tuoretta komentoa ei tule 0,3 sekuntiin, se lähettää nollan. Se rajoittaa nopeutta, nostaa liian pienen komennon liikkeellelähtörajaan tai nollaa sen, ja lukittuu, jos robotti etääntyy yli 3 m lähtöpisteestä. Liike sallitaan vain WALK-tilassa ja tunnetulla sijainnilla.</div><div class="n"><b>Luvut:</b> 30 Hz · vahtikoira 0,3 s · 3 m:n aita · max 0,3 m/s</div></div>
+  </div></div>
+  <div class="guard"><svg viewBox="0 0 520 230" role="img" aria-label="suunniteltu kaari, robotin ääriviiva + 4 cm, estepiste → eteenpäin 0">
+<path d="M90 190 Q230 180 330 90" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/>
+<g fill="none" stroke="#1f56d1" stroke-width="1.6" opacity=".35"><rect x="150" y="140" width="64" height="56" rx="6" transform="rotate(-12 182 168)"/><rect x="215" y="112" width="64" height="56" rx="6" transform="rotate(-28 247 140)"/></g>
+<rect x="60" y="162" width="64" height="56" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/>
+<rect x="280" y="62" width="64" height="56" rx="6" fill="none" stroke="#1f56d1" stroke-width="2" transform="rotate(-42 312 90)"/>
+<circle cx="318" cy="78" r="7" fill="#e2321f"/>
+<g fill="currentColor" font-size="13" font-family="Red Hat Text,sans-serif"><text x="140" y="214">suunniteltu kaari</text><text x="330" y="150">robotin ääriviiva + 4 cm</text><text x="336" y="64" fill="#e2321f" font-weight="700">estepiste → eteenpäin 0</text></g>
+</svg></div>
+  <div class="algg"><h3>Testaus</h3><div class="algs">
+   <div class="alg"><div class="t">Simulaattori ja automaattitestit</div><code>tron_sim.py · make_campus_map.py</code><div class="w">Voin kokeilla navigointia ilman robottia.</div><div class="h"><b>Miten:</b> Kotona toimiva 2D-simulaattori: lasken kartalle virtuaalisen LiDAR-kuvan säteenseurannalla (ray casting) ja liikutan robottia sillan nopeussäännöillä. Valmiiksi kirjoitetut tapaukset (tuoli työnnetään eteen, kapea rako, kielletty kohde) ajetaan automaattisesti JSON-raportin kanssa. Kampuksen kartta luodaan Gazebo-maailman törmäyslaatikoista, joten ne eivät voi erota toisistaan.</div><div class="n"><b>Luvut:</b> 8 testitapausta · 8/8 onnistui versiolla 1.6.2</div></div>
+  </div></div>
+ </div>
+</section>
+
+<section class="band" id="biztonsag">
+ <div class="in grid2">
+  <div>
+   <h2>Turvallisuus kerroksittain</h2>
+   <p class="lead">Robotti ei saa kulkea yli 0,3 m/s, ja se liikkuu vain, jos jokainen kerros sallii sen. Valmiilla komentovastaanottimella ei ollut aikakatkaisua, joten tehtiin oma silta.</p>
+   <div class="layers">
+    <div class="layer"><div><b>Ihminen kaukosäätimen kanssa</b><div class="w" style="width:100%"></div></div><div>Aina kädessä; molempien sauvojen painaminen on hätäjarru. Morgana hyväksyy jokaisen liikeaskeleen.</div></div>
+    <div class="layer"><div><b>■ SEIS-nappi</b><div class="w" style="width:88%"></div></div><div>Poistaa kohteen ja estää liikkeen TRON Controlissa.</div></div>
+    <div class="layer"><div><b>Turvasilta</b><div class="w" style="width:76%"></div></div><div>0,3 s:n vahtikoira, nopeusraja, vain WALK-tilassa ja vain kun robotti tietää, missä se on. Jokaiselle kohteelle oma ”aita”. Jos robotti liikkuu nopeammin kuin navigointi koskaan pyytäisi (&gt;0,4 m/s), se lukittuu.</div></div>
+    <div class="layer"><div><b>Estevahti</b><div class="w" style="width:64%"></div></div><div>Se ”vetää” robotin ääriviivan etukäteen suunniteltua kaarta pitkin eikä mene ~10 cm lähemmäs. Katvealueelle joutuneet esineet se muistaa 30 s.</div></div>
+    <div class="layer"><div><b>Kieltoalueet kartalla</b><div class="w" style="width:52%"></div></div><div>Lasiseinä, ovi, kartan ulkopuoli: niihin ei voi edes asettaa kohdetta.</div></div>
+   </div>
+  </div>
+  <figure><img src="img/nav_tab.jpg" alt="TRON Controlin Navigointi-välilehti numeroiduin napein ja punaisella SEIS-palkilla" loading="lazy"><figcaption>Navigointi-välilehti: esittely etenee kuudella numeroidulla napilla ilman komentoriviä.</figcaption>
+   <img src="img/buttons.jpg" alt="Nappien tilavärit: punainen virhe, vihreä käynnissä, keltainen kesken" loading="lazy" style="margin-top:14px"><figcaption>Napin väri kertoo tilan: keltainen kesken, vihreä valmis, punainen virhe.</figcaption></figure>
+ </div>
+</section>
+
+<section class="band" id="nehezsegek" style="background:var(--panel)">
+ <div class="in">
+  <h2>Haasteet ja mitä niistä opittiin</h2>
+  <p class="lead">Useimmat esteet eivät johtuneet algoritmeista vaan oikean robotin pienistä, dokumentoimattomista erikoisuuksista.</p>
+  <div class="probs">
+   <div class="prob"><div class="q">Robotti ei reagoinut komentoihin</div><div class="a">Se ei lähde liikkeelle alle 0,1 m/s:n nopeudella, ja ohjaimen kello on 234 s pielessä. Silta tahdistuu nyt ohjaimen kelloon ja nostaa pienet komennot 0,3 m/s:iin tai nollaa ne.</div><div class="when">14.12., onnistui viidennellä yrityksellä</div></div>
+   <div class="prob"><div class="q">Valmis paikannus ei löytänyt itseään kartalta</div><div class="a">Pieni kartta olisi vaatinut vähintään 30 avainkehystä. Tehtiin oma, yksinkertaisempi paikannin, joka tarkistettiin tallennetulla datalla.</div><div class="when">14.12.</div></div>
+   <div class="prob"><div class="q">Ylösalaisin asennettu LiDAR</div><div class="a">Selvisi, että se on tehdasratkaisu; ohjelmisto kääntää ja suoristaa pistepilven.</div><div class="when">14.12.</div></div>
+   <div class="prob"><div class="q">Vuoden 1970 kello jokaisen uudelleenkäynnistyksen jälkeen</div><div class="a">Kellon synkronointinappi TRON Controlissa; ohjelma tarkistaa kellon ennen LiDARin käynnistystä.</div><div class="when">12.12.</div></div>
+   <div class="prob"><div class="q">Tuoli ”katosi” katvealueelle</div><div class="a">LiDAR ei näe 45 cm:n sisäpuolelle. Estevahti muistaa kadonneet esineet ja odottaa 1 s vapaata tietä ennen kuin lähtee uudelleen.</div><div class="when">15.12., 13.29</div></div>
+   <div class="prob"><div class="q">Matalat tuolinjalat</div><div class="a">Pyörä osui kerran tuolinjalkaan. Valvottu kaista alkaa nyt 6 cm:stä 12 cm:n sijaan; lattian kohina mitattiin.</div><div class="when">15.12., ~17.01</div></div>
+   <div class="prob"><div class="q">”Olen kotona kaikkialla”</div><div class="a">Umpinaisina läikkinä piirretyt huonekalut saivat monet paikat näyttämään samanlaisilta. Uusi kartta käyttää vain ääriviivoja, ja robotti pitää viimeisen hyvän sijaintinsa.</div><div class="when">15.12. iltapäivällä</div></div>
+   <div class="prob"><div class="q">Tyhjenevä akku, katkeava Wi-Fi</div><div class="a">Alle 20 %:ssa robotti istuu alas ja yhteys katkeaa. Testaaminen kannattaa vain yli 50 %:ssa.</div><div class="when">15.12., 13.30</div></div>
+   <div class="prob"><div class="q">8 Gt:n roskatiedostot</div><div class="a">Navigointi tallensi lopettaessaan koko pistepilven. Poistettu käytöstä; vanhat arkistoitiin, ei poistettu.</div><div class="when">15.12.</div></div>
+   <div class="prob"><div class="q">Koneeseen ei saanut yhteyttä verkon kautta</div><div class="a">Yliopiston Wi-Fissä sekä SSH että ping jumittuivat. Myöhemmin työskentelin robotin omassa verkossa ja yhdistin Delliin etänä Tailscalella.</div><div class="when">3.11.</div></div>
+   <div class="prob"><div class="q">Kohinainen, reikäinen kartta pistepilvestä</div><div class="a">3D-skannauksen yläkuva oli pilkullinen ja aukkoinen. Käsin korjaus GIMPissä ja ”virtuaaliseinät”, jottei reitinsuunnittelija karkaa kartalta.</div><div class="when">16.–26.11.</div></div>
+   <div class="prob"><div class="q">Läpiajettavat seinät simulaatiossa</div><div class="a">Skannatulla katsomolla ja pylväillä oli vain ulkonäkö, ei fyysistä kappaletta, joten robotti ajoi niiden läpi. Ne saivat törmäysgeometrian.</div><div class="when">marraskuun loppu</div></div>
+   <div class="prob"><div class="q">Ylösalainen, siirtynyt rata</div><div class="a">Skannattu malli näkyi väärin päin ja väärällä korkeudella, katto roikkui lattiassa. Korjasimme suunnan, lattiatason ja vasemman–oikean (pianon paikan perusteella).</div><div class="when">26.10. jälkeen</div></div>
+   <div class="prob"><div class="q">Gazebon nollaus kaatui</div><div class="a">Koko maailman nollaus kaatoi Gazebon. Sen sijaan nollataan vain robottimalli, Stop-napin jälkeen.</div><div class="when">marraskuun loppu</div></div>
+   <div class="prob"><div class="q">Kuinka tarkka pistepilvi on?</div><div class="a">Pistepilvessä on vaikea mitata senttimetrin tarkkuudella. Mittasin Campus Heartissa etäisyydet pilarista, josta skannaus alkoi, ja vertasin niitä CloudComparessa mitattuihin arvoihin.</div><div class="when">3.–5.11., CloudCompare</div></div>
+   <div class="prob"><div class="q">Vino kartta</div><div class="a">Lattia oli tallenteessa noin 3° kallellaan. Suoristin pilven lattiatason avulla, joten myös Gazebo-maailma tuli vaakasuoraksi.</div><div class="when">5.11.</div></div>
+   <div class="prob"><div class="q">Turhat pisteet</div><div class="a">Skannaus toi pisteitä myös lasin takaa ja katosta. Leikkasin ne pois ennen kartan tekoa.</div><div class="when">3.–5.11.</div></div>
+   <div class="prob open"><div class="q">Ahdas laboratorio täynnä tuoleja</div><div class="a">~10 cm:n turvavälin takia robotti pysähtyy usein tai luopuu kohteesta. Se on turvallinen suunta, mutta esittelyssä kohteet kannattaa asettaa avoimelle alueelle.</div><div class="when">15.12. illalla, 4 kohdetta 7:stä keskeytyi</div></div>
+   <div class="prob open"><div class="q">Lasiseinät</div><div class="a">LiDAR näkee niiden läpi, joten ne on piirrettävä kartalle kieltoalueiksi.</div><div class="when">erityisen tärkeää kampuksella</div></div>
+   <div class="prob open"><div class="q">Simuloitu robottiohjain kaatuili</div><div class="a">Simuloitu ohjain (pointfoot_node) pysähtyi joskus SIGSEGV-virheeseen, ja kerran robotti vieri taaksepäin ja kaatui. Syytä ei saatu varmistettua.</div><div class="when">marraskuun loppu – joulukuun alku</div></div>
+   <div class="prob open"><div class="q">Kamera ei lähettänyt kuvaa</div><div class="a">RealSensen aiheet näkyivät, mutta kuvia ei tullut. Navigointi käyttää tällä hetkellä vain LiDARia.</div><div class="when">20.–21.10.</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="eszkozok">
+ <div class="in">
+  <h2>Mitä käytän</h2>
+  <p class="lead">Vain ilmaisia työkaluja. Dellin käyttöjärjestelmää ei tarkoituksella päivitetty, jotta ROS Noetic pysyy vakaana.</p>
+  <div class="tools" id="tools"></div>
+  <div class="grid2" style="margin-top:28px">
+   <figure><img src="img/cc_lab.jpg" alt="Laboratorion pistepilvi CloudComparessa" loading="lazy"><figcaption>CloudCompare: laboratorion 3D-pistepilvi</figcaption></figure>
+   <figure><img src="img/rviz_map.jpg" alt="Live-kartoitus RVizissä, värillinen pistepilvi" loading="lazy"><figcaption>RViz: live-kartoitus (27.10.)</figcaption></figure>
+   <figure><img src="img/m_tc154.jpg" alt="TRON Control 1.5.4:n pääikkuna numeroiduin vaihein" loading="lazy"><figcaption>TRON Control 1.5.4: kartoitus seitsemässä numeroidussa vaiheessa (1.12.)</figcaption></figure>
+   <figure><img src="img/m_vtitle.jpg" alt="Videon otsikkoruutu: TRON1 Autonomous A→B Navigation in Gazebo" loading="lazy"><figcaption>Gazebo-esittelyvideon otsikkoruutu (2.12.)</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="verziok" style="background:var(--panel)">
+ <div class="in">
+  <h2>TRON Controlin kehitys</h2>
+  <p class="lead">Jokainen uusi versio asentuu vanhan rinnalle, joten aina voi palata taaksepäin. Nykyinen versio: <b>1.6.2</b>.</p>
+  <div class="vers" id="vers"></div>
+ </div>
+</section>
+
+<section class="band dark" id="eredmenyek">
+ <div class="in">
+  <h2>Tulokset numeroina</h2>
+  <div class="res">
+   <div><b>~3 m</b><span>ensimmäinen itsenäinen matka, 10 sekunnissa (12.10)</span></div>
+   <div><b>4/4</b><span>peräkkäistä kohdetta keskipäivällä, paikallaan kääntyen</span></div>
+   <div><b>~7 m</b><span>pisin saavutettu kohde versiolla 1.6.2</span></div>
+   <div><b><em>0</em></b><span>törmäystä version 1.6.2 livetestissä; pysähtyi varovaisuuden vuoksi ~46 kertaa</span></div>
+  </div>
+  <h3>Simulaatiotestit versiolla 1.6.2 (laboratoriokartta, 8/8 onnistui)</h3>
+  <p class="mute">Palkki on pienin etäisyys robotin rungon ja lähimmän esteen välillä (täysi palkki = 25 cm). Keltainen: pysähtyy tarkoituksella.</p>
+  <div class="sims" id="sims"></div>
+ </div>
+</section>
+
+<section class="band" id="campus">
+ <div class="in campus">
+  <div>
+   <h2>Campus Heart: kaiken on toimittava myös siellä</h2>
+   <p class="lead">Laboratorio on vasta ensimmäinen pysäkki. Siksi ”laboratoriokikkoja” ei ole: lattiaan ei ole teipattu merkkejä, robotti löytää lähtösijaintinsa itse, ja tarkistan jokaisen korjauksen myös kampuskartalla.</p>
+   <ul>
+    <li>Ohjelma käsittelee ”paikkoja”: <b>Laboratorio</b> ja <b>Kampus</b>, kummallakin oma kartta, kieltoalueet ja lähtöpiste.</li>
+    <li>Kampus on tällä hetkellä Gazebo-kartta ja toimii vain simulaatiossa.</li>
+    <li>Oikea kampuskartta ja -testi tehdään 18.12. mennessä (15.12. robotti ei päässyt sinne juhlatilaisuuden vuoksi).</li>
+    <li>Suuressa avoimessa tilassa uusiksi haasteiksi odotetaan lasipintoja ja pidempiä etäisyyksiä.</li>
+   </ul>
+   <a class="vid" href="https://youtu.be/8qie8q1bnBw" target="_blank" rel="noopener"><img src="img/m_vtitle.jpg" alt="" loading="lazy"><span><b>▶ Video YouTubessa</b>TRON1:n itsenäinen A→B-navigointi Campus Heartin Gazebo-simulaatiossa</span></a>
+  </div>
+  <figure><img src="img/cc_top.jpg" alt="Kampuksen yläkuvapistepilvi CloudComparessa" loading="lazy"><figcaption>Campus Heart ylhäältä; simulaatiokartta tehtiin tästä</figcaption></figure>
+  <div class="cph"><figure><img src="img/p_ch_stage.jpg" alt="Robotti Campus Heartin lavan edessä, etualalla Dell-kannettava" loading="lazy"><figcaption>Robotti Campus Heartissa, Dellillä käynnissä TRON Control</figcaption></figure><figure><img src="img/p_ch_laptop.jpg" alt="Dell-kannettava ja TRON Control, taustalla robotti" loading="lazy"><figcaption>Kannettavan suunnasta</figcaption></figure><figure><img src="img/p_ch_col2.jpg" alt="Robotti Campus Heartin avoimessa tilassa" loading="lazy"><figcaption>Avoin tila, keskellä pilari</figcaption></figure><figure><img src="img/p_ch_col3.jpg" alt="Robotti pilarin vieressä" loading="lazy"><figcaption>Pilari, josta skannaus alkoi</figcaption></figure></div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+ <div class="in">
+  <h2>Kuvia laboratoriosta</h2>
+  <p class="mute">Kuvia robotista ja ruutuja 15. joulukuuta kuvatuista videoista. Iltavideolla Morgana ajaa robottia kaukosäätimellä tuolien välissä testin jälkeen.</p>
+  <div class="gal" id="gal">
+   <figure><img src="img/p_sensor.jpg" alt="Robotin pääosa kameralla, päällä LiDAR" loading="lazy"><figcaption>Robotin ”pää”: kamera ja sen yläpuolella LiDAR</figcaption></figure>
+   <figure><img src="img/p_body.jpg" alt="Robotin runko läheltä Savonia-tarralla" loading="lazy"><figcaption>Läheltä</figcaption></figure>
+   <figure><img src="img/b_06.jpg" alt="Robotti edestä" loading="lazy"><figcaption>Valmiina lähtöön</figcaption></figure>
+   <figure><img src="img/b_01.jpg" alt="Kannettava ja RViz" loading="lazy"><figcaption>RViz Dellillä: kartta ja robotti</figcaption></figure>
+   <figure><img src="img/a_02.jpg" alt="Robotti ovella" loading="lazy"><figcaption>Laboratorion ovella</figcaption></figure>
+   <figure><img src="img/a_05.jpg" alt="Robotti tuolin takana" loading="lazy"><figcaption>Tuoli robotin edessä</figcaption></figure>
+   <figure><img src="img/b_13.jpg" alt="Robotti pöytärivien välissä" loading="lazy"><figcaption>Pöytärivien välissä</figcaption></figure>
+   <figure><img src="img/b_15.jpg" alt="Robotti läheltä" loading="lazy"><figcaption>Läheltä: LiDAR robotin päällä</figcaption></figure>
+  </div>
+  <div class="galbtn"><button id="prev" aria-label="Edellinen kuva">‹ Edellinen</button><button id="next" aria-label="Seuraava kuva">Seuraava ›</button></div>
+ </div>
+</section>
+
+<section class="band" id="kovetkezo">
+ <div class="in">
+  <h2>Seuraavat askeleet</h2>
+  <ol class="next">
+   <li><div><b>Esittely laboratoriossa</b> avoimella alueella, <i>BEMUTATO_HU.txt</i>-tiedoston vaiheiden mukaan, ilman Claudea.</div></li>
+   <li><div><b>Ahtaiden paikkojen hallinta</b>: peruutus jumiutuneesta tilanteesta tai varovainen tila pienemmällä turvavälillä.</div></li>
+   <li><div><b>Luotettavampi automaattinen paikannus</b> täysissä tiloissa (viimeisen hyvän sijainnin muistaminen).</div></li>
+   <li><div><b>Oikea Campus Heart -kartta</b>: tallennus, kieltoalueiden (lasi) piirtäminen, ensimmäinen testi Campus Heartissa 18.12. mennessä.</div></li>
+  </ol>
+  <footer style="margin-top:36px">Lähde: GitHub, <a href="https://github.com/Morganaa-01/Tron-Control/tree/tron-control-1.6.2">Morganaa-01/Tron-Control</a>, haara <i>tron-control-1.6.2</i> (docs/HANDOFF.md, laboratoriomuistiinpanot, lokit). Kuvat: Dellin kuvakaappaukset (loka–joulukuu), TRON Control -kuvat, ruudut 15. joulukuuta kuvatuista videoista, aiemmat ChatGPT-työmuistiinpanot ja <a href="https://youtu.be/8qie8q1bnBw">Gazebo-esittelyvideo</a>.</footer>
+ </div>
+</section>
+
+<script>
+{
+const tools=[
+ ["LimX TRON1","pyöräjalkarobotti, valmis tasapainosäätö",1],
+ ["Livox MID-360","360°:n LiDAR, 10 Hz, sisäänrakennettu IMU",1],
+ ["Dell Precision 3520","kannettava, Ubuntu 20.04 + ROS 1 Noetic, esittelykone",1],
+ ["MSI B7UCX","15,6″:n kannettava, Windows 11: kehitys, GitHub, dokumentaatio",1],
+ ["ROS 1 (Noetic)","robottiohjelmien yhteinen ”hermosto”"],
+ ["Gazebo","3D-simulaatio, Campus Heart -maailma"],
+ ["RViz","kartan, robotin ja kohteen näyttö; kohteen valinta"],
+ ["FAST-LIO","LiDAR-pohjainen sijainnin seuranta ja 3D-kartoitus"],
+ ["move_base","reitin suunnittelu ja seuraaminen (ROS)"],
+ ["CloudCompare","pistepilvien rajaus ja suoristus, etäisyysmittaus, 2D-karttojen valmistelu"],
+ ["GIMP","kartan käsin korjaus, virtuaaliseinät"],
+ ["Python + Tkinter","TRON Control ja omat ROS-ohjelmat"],
+ ["WebSocket","liikekomentojen reitti robotin ohjaimelle"],
+ ["TRON Connect","oma käynnistin ROS-yhteydelle (21.10.)"],
+ ["Git + GitHub","versionhallinta, jokainen versio omassa haarassa"],
+ ["ssh, Tailscale","koneiden välinen yhteys, etätyö"],
+ ["Tekoälyavustajat","ChatGPT alkuasetuksissa, Claude kehityksessä ja analyysissä"]
+];
+document.getElementById('tools').innerHTML=tools.map(t=>`<div class="tool${t[2]?' hw':''}"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+
+const vers=[
+ ["1.2","26.10.","ensimmäinen graafinen käyttöliittymä: yhteys, LiDAR, kartoitus napeista"],
+ ["1.4.9","27.10.","Simulaatio-välilehti, englanti/unkari, GitHub-repositorio"],
+ ["1.4.11–1.4.14","marraskuun loppu","Campus Heart -rata: oikea suunta, törmäykset, lähtöpiste"],
+ ["1.5.0","joulukuun alku","ensimmäinen A→B-navigointi Gazebossa: tallennettu A-piste, B valitaan RVizissä"],
+ ["1.5.6","joulukuun alku","Campus Heart A→B -navigointi simulaatiossa, karttatyökalut"],
+ ["1.5.7","12.12.","kellon tarkistus, robotin kartoitus, 2D-kartta pistepilvestä"],
+ ["1.5.8–1.5.9","15.12. ap.","paikan valinta, Navigointi-välilehti, värilliset nappitilat; ensimmäinen oikea A→B"],
+ ["1.6.0","15.12. ip.","kohdekohtainen aita, ajautumisen valvonta, katvealueen muisti"],
+ ["1.6.1","15.12. ip.","Lähtösijainti-nappi, ”Mitä nyt tapahtuu?” -paneeli, siisti sammutus"],
+ ["1.6.2","15.12. illalla","turvavälin pito, matalat esteet, lukitus odottamattomasta liikkeestä, musta laatikko"]
+];
+document.getElementById('vers').innerHTML=vers.map((v,i)=>`<div class="ver${i==vers.length-1?' cur':''}"><b>${v[0]}</b><span class="dt">${v[1]}</span><span>${v[2]}</span></div>`).join('');
+
+const sims=[
+ ["Suoraan, 3 m",0.183,"saavutettu"],["Pitkä matka avoimelle alueelle",0.229,"saavutettu"],["Tuolinjalka reitin vieressä",0.154,"saavutettu"],
+ ["Takaisin kääntyminen",0.162,"saavutettu"],["Tuoli työnnetty 1 m eteen",null,"pysähtyy"],["Ihminen astuu eteen",null,"pysähtyy"],
+ ["Kapea rako",null,"pysähtyy"],["Kohde kieltoalueella",null,"hylätty"]
+];
+document.getElementById('sims').innerHTML=sims.map(s=>`<div class="sim"><span>${s[0]}</span><div class="bar"><i class="${s[1]?'':'stop'}" style="width:${s[1]?Math.min(100,s[1]/0.25*100):100}%"></i></div><span>${s[1]?(s[1]*100).toFixed(0).replace('.',',')+' cm':s[2]}</span></div>`).join('');
+
+const gal=document.getElementById('gal');
+const step=d=>{const f=gal.querySelector('figure');gal.scrollBy({left:d*(f.offsetWidth+12),behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+}
+</script>
+</body>
+</html>

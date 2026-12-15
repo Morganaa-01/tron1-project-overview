@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRON1 project overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="band hero">
+ <div class="in">
+  <div>
+   <nav class="lang" aria-label="Nyelv / Language / Kieli"><a href="index.html" lang="en" aria-current="page">English</a><a href="hu.html" lang="hu">Magyar</a><a href="fi.html" lang="fi">Suomi</a></nav>
+   <div class="who">Project overview · Morgana · 15 December 2026</div>
+   <h1>The TRON1 robot from simulation to the real lab: autonomous travel from point A to point B</h1>
+   <p style="margin-top:16px">A LimX TRON1 wheel-legged robot has to reach a chosen goal on its own, first in the robotics lab and later in the “Campus Heart” campus area. The work started in September by getting to know the robot and its documentation, continued in Gazebo simulation, and on 15 December the real robot completed its first autonomous A→B trip. The whole system starts from a custom graphical control program (TRON Control), so the demo needs no command line.</p>
+   <div class="kpis">
+    <div class="kpi"><b>15 Dec</b><span>first real autonomous A→B trip, about 3 m</span></div>
+    <div class="kpi"><b>~7 m</b><span>longest goal reached in the lab</span></div>
+    <div class="kpi"><b><em>0</em></b><span>collisions in the live 1.6.2 test</span></div>
+    <div class="kpi"><b>1.2→1.6.2</b><span>TRON Control versions since 26 Oct</span></div>
+   </div>
+  </div>
+  <div class="pics">
+   <figure><img src="img/b_06.jpg" alt="The TRON1 robot standing in the middle of the lab, seen from the front"></figure>
+   <figure><img src="img/b_01.jpg" alt="The Dell laptop showing RViz with the lab map, the lab behind it"></figure>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+ <a href="#ido">Timeline</a><a href="#rendszer">Architecture</a><a href="#algoritmusok">Algorithms</a><a href="#biztonsag">Safety</a><a href="#nehezsegek">Challenges</a><a href="#eszkozok">Tools</a><a href="#verziok">Versions</a><a href="#eredmenyek">Results</a><a href="#campus">Campus Heart</a><a href="#kovetkezo">Next steps</a>
+</nav>
+
+<section class="band" id="ido">
+ <div class="in">
+  <h2>How we got here</h2>
+  <p class="lead">September: getting to know the robot and first connection attempts. October: the ROS connection and my own control program. November: maps and simulation. December: the real, moving robot. My contract runs until 18 December, and by then we will try it in Campus Heart too. <span class="tag prep">preparation</span> <span class="tag sim">simulation</span> <span class="tag">real robot</span> <span class="tag plan">plan</span></p>
+  <div class="months"><div><b>September</b><span>getting to know it, documentation, first connection</span></div><div><b>October</b><span>ROS connection, Dell setup, TRON Control</span></div><div><b>November</b><span>maps, Campus Heart Gazebo world</span></div><div><b>1–15 December</b><span>real robot: motion, first autonomous A→B</span></div><div class="plan"><b>16–18 Dec</b><span>Campus Heart test, handover</span></div></div>
+  <div class="tl">
+   <div class="mon">September</div>
+   <div class="step">
+    <div class="d">September<small>getting to know it</small></div>
+    <div><h3><span class="tag prep">preparation</span>Getting to know the robot and its documentation</h3>
+     <ul><li>I read through the LimX TRON1 documentation: SDK, ROS interfaces, safety rules, remote control.</li><li>I got to know the robot: how it stands up and sits down, and how to handle it safely. I admit I was a little afraid of it at first.</li><li>I set the goal: mapping and autonomous A→B navigation, first in the lab, then in Campus Heart.</li></ul></div>
+   </div>
+
+   <div class="step">
+    <div class="d">Late Sept<small>first connection</small></div>
+    <div><h3><span class="tag ">real</span>First attempts to connect</h3>
+     <ul><li>I connected the laptop to the robot’s own Wi-Fi and started to work out the network addresses and ROS settings.</li><li>By 20 October this turned into the first working connection.</li></ul></div>
+   </div>
+
+
+   <div class="mon">October</div>
+   <div class="step">
+    <div class="d">20–21 Oct<small>first contact</small></div>
+    <div><h3><span class="tag">real</span>The laptop talks to the robot for the first time</h3>
+     <ul><li>The laptop joined the robot's own Wi-Fi and ROS connected to the robot's ROS Master: camera, point cloud, IMU and transform topics appeared.</li>
+     <li>The RealSense camera was reachable but was not sending frames at the time (“no new messages”). The cause could not be confirmed.</li>
+     <li>TRON Connect was made: a launcher installed from a USB stick that sets up the ROS connection to the robot in one click.</li></ul></div>
+   </div>
+
+   <div class="step">
+    <div class="d">22–23 Oct<small>foundations</small></div>
+    <div><h3><span class="tag sim">sim</span>Ubuntu 20.04 and ROS Noetic on the Dell</h3>
+     <ul><li>Setting up the development environment and trying the first ROS tools.</li>
+     <li>The first days were full of crashes (rqt, rostopic): package dependencies and display errors.</li>
+     <li>The first point cloud appeared in RViz.</li></ul></div>
+    <div class="ph two"><figure><img src="img/ros_crash.jpg" alt="Ubuntu desktop with crash report windows" loading="lazy"><figcaption>Crash reports after installation</figcaption></figure><figure><img src="img/rviz_first.jpg" alt="RViz window with a point cloud" loading="lazy"><figcaption>First point cloud in RViz</figcaption></figure></div>
+   </div>
+
+   <div class="step">
+    <div class="d">26–27 Oct<small>own program</small></div>
+    <div><h3><span class="tag sim">sim</span>TRON Control is born</h3>
+     <ul><li>A graphical interface (Python + Tkinter) so the robot connection, the LiDAR and mapping start with buttons.</li>
+     <li>Simulation tab: the robot can be launched in Gazebo.</li>
+     <li>On 27 Oct the GitHub repository was created (1.4.9); every version has been there since.</li></ul></div>
+    <div class="ph two"><figure><img src="img/tc12.jpg" alt="The TRON Control 1.2 window with buttons and a log" loading="lazy"><figcaption>TRON Control 1.2</figcaption></figure><figure><img src="img/tc148_sim.jpg" alt="The Simulation tab of TRON Control 1.4.8" loading="lazy"><figcaption>1.4.8: Simulation tab</figcaption></figure></div>
+   </div>
+
+   <div class="mon">November</div>
+   <div class="step">
+    <div class="d">3–5 Nov<small>maps</small></div>
+    <div><h3><span class="tag sim">sim</span>From point clouds to maps: lab and Campus Heart</h3>
+     <ul><li>I processed the 3D point clouds recorded earlier with the robot (lab, Campus Heart) in CloudCompare. First I had to cut away the unnecessary points: areas beyond glass and walls, the ceiling and scattered “ghost points”.</li><li>The map was tilted: the plane fitted to the floor leaned by about 3°. I straightened the cloud using the floor plane, otherwise the whole world would have been tilted in Gazebo.</li><li>It was hard to find out how accurate the data was, because measuring to the centimetre in a point cloud is almost impossible (walls are “thick” and noisy). So in Campus Heart I also measured the distances in reality from the column where I started the scan with the robot, and compared them with the values measured in CloudCompare (e.g. a 6.83 m stretch of wall).</li>
+     <li>Separating floor and walls, a top view, and from that a 2D navigation map.</li>
+     <li>This became the basis of the Campus Heart Gazebo world and its map.</li>
+     <li>I compared three recordings (164030, 164803, 165505): after ICP alignment the median distance between points dropped from about 32 cm to 16 cm.</li></ul></div>
+    <div class="ph two"><figure><img src="img/cc_campus.jpg" alt="Point cloud of the campus building in CloudCompare" loading="lazy"><figcaption>Campus Heart point cloud (CloudCompare)</figcaption></figure><figure><img src="img/cc_seg.jpg" alt="Top-view point cloud with the floor area selected" loading="lazy"><figcaption>Top view, cutting out the floor</figcaption></figure><figure><img src="img/m_scan.jpg" alt="Blue and green point cloud of a building in CloudCompare" loading="lazy"><figcaption>The first large scan opened (3 Nov, 18 million points)</figcaption></figure><figure><img src="img/m_ssh.jpg" alt="PowerShell window: SSH connection timed out" loading="lazy"><figcaption>Meanwhile: no SSH access to the machine from Windows (3 Nov)</figcaption></figure><figure><img src="img/p_ch_col.jpg" alt="The robot next to a white column in Campus Heart" loading="lazy"><figcaption>The scan started here, next to the column</figcaption></figure><figure><img src="img/p_cc_crop.jpg" alt="Cleaned building point cloud from above" loading="lazy"><figcaption>The point cloud after cutting away unneeded points</figcaption></figure><figure><img src="img/p_cc_dip.jpg" alt="CloudCompare: fitted floor plane, 3° dip" loading="lazy"><figcaption>The floor plane leaned 3°, which I straightened</figcaption></figure><figure><img src="img/p_cc_measure.jpg" alt="CloudCompare: measuring the distance between two points" loading="lazy"><figcaption>Measuring in the point cloud: 6.83 m</figcaption></figure></div>
+   </div>
+
+   <div class="step">
+    <div class="d">16–26 Nov<small>map editing</small></div>
+    <div><h3><span class="tag sim">sim</span>A clean navigation map from the point cloud</h3>
+     <ul><li>I cut a 2D top-view image out of the campus 3D point cloud (about 15.8 million points).</li>
+     <li>I fixed noisy spots and missing wall sections by hand in GIMP, and closed the walls as “virtual walls”.</li>
+     <li>The result is a closed, unambiguous map on which the planner can search for a path safely.</li></ul></div>
+    <div class="ph two"><figure><img src="img/m_map_raw.jpg" alt="Grey, speckled top-view map from the point cloud" loading="lazy"><figcaption>Raw top view from the point cloud (16 Nov)</figcaption></figure><figure><img src="img/m_map_clean.jpg" alt="The same map with less noise and closed walls" loading="lazy"><figcaption>Corrected version (26 Nov)</figcaption></figure></div>
+   </div>
+
+   <div class="step">
+    <div class="d">26 Nov – 2 Dec<small>Gazebo</small></div>
+    <div><h3><span class="tag sim">sim</span>A→B navigation in the Campus Heart simulation</h3>
+     <ul><li>In Gazebo the robot drives on its own to the chosen goal on the campus map.</li>
+     <li>The program rejects a goal placed on a wall or outside the map.</li>
+     <li>At first the robot drove straight through the green scanned grandstand: the model was only visual, with no physical body. It got collision geometry, and the upside-down, wrongly elevated level was rotated back into place.</li>
+     <li>This became the template for the real robot: the same logic, only with real sensors.</li></ul></div>
+    <div class="ph two"><figure><img src="img/m_gz_spawn.jpg" alt="The TRON1 robot model in an empty Gazebo world" loading="lazy"><figcaption>First try: the robot model in an empty world (26 Nov)</figcaption></figure><figure><img src="img/m_world3d.jpg" alt="3D walls raised from the 2D map in Gazebo" loading="lazy"><figcaption>The 3D world built from the map (1 Dec)</figcaption></figure><figure><img src="img/m_gz_robot.jpg" alt="The robot between the walls of the campus world" loading="lazy"><figcaption>The robot in the virtual copy of Campus Heart</figcaption></figure><figure><img src="img/m_nav.jpg" alt="RViz map with a planned path on the left, Gazebo with the robot on the right" loading="lazy"><figcaption>RViz (plan) and Gazebo (world) together (2 Dec)</figcaption></figure><figure><img src="img/m_ball.jpg" alt="A large sphere obstacle in front of the robot" loading="lazy"><figcaption>Unexpected obstacle: a sphere in the way</figcaption></figure><figure><img src="img/m_obst.jpg" alt="A wall of boxes in the robot's path" loading="lazy"><figcaption>Box wall: the robot has to go around it</figcaption></figure></div>
+    <div class="ph" style="margin-top:10px"><figure><img src="img/campus_map.jpg" alt="The 2D navigation map of Campus Heart with a metre scale" loading="lazy"><figcaption>The Campus Heart navigation map (about 27 × 16 m)</figcaption></figure></div>
+   </div>
+
+   <div class="mon">December</div>
+   <div class="step">
+    <div class="d">12 Dec<small>back on the robot</small></div>
+    <div><h3><span class="tag">real</span>First careful steps with the real robot</h3>
+     <ul><li>A read-only survey: what data the robot provides (LiDAR, IMU, odometry).</li>
+     <li>It turned out that the robot's clock resets to 1970 at every boot, so the program got a clock-sync button (1.5.7).</li></ul></div>
+    <div class="ph"><figure><img src="img/map_1214b.jpg" alt="The first 2D map of the lab from the robot's own recording" loading="lazy"><figcaption>The first 2D lab map from the robot's LiDAR (14 Dec)</figcaption></figure></div>
+   </div>
+
+   <div class="step">
+    <div class="d">14 Dec<small>motion</small></div>
+    <div><h3><span class="tag">real</span>We found out how to make the robot move</h3>
+     <ul><li>The robot's motion controller accepts commands over the network (WebSocket). This had to be discovered first.</li>
+     <li>For four attempts the robot did not move at all. On the fifth (0.3 m/s) it drove about 37 cm: it turned out that it does not start below 0.1 m/s, and the controller's clock is 234 s off.</li>
+     <li>A custom, safe “bridge” program was written, plus a custom localizer, because the stock one could not cope with the small lab map.</li>
+     <li>In the evening at home: a 2D simulator with automatic tests, 5/5 cases passed.</li></ul></div>
+    <div class="ph"><figure><img src="img/lab_1215.jpg" alt="2D map of the lab with a red mark at the robot's start position" loading="lazy"><figcaption>Full lab map (15 Dec): the black blobs are furniture</figcaption></figure></div>
+   </div>
+
+   <div class="step">
+    <div class="d">15 Dec<small>breakthrough</small></div>
+    <div><h3><span class="tag">real</span>The first autonomous trip, and many lessons in one day</h3>
+     <ul><li><b>12:10</b> first real autonomous A→B: about 3 m at 0.3 m/s, with steering. The 3 m safety fence stopped it exactly.</li>
+     <li><b>13:26–13:28</b> four goals in a row succeeded (3.6 / 2.2 / 5.9 / 6.2 m), with turning on the spot.</li>
+     <li><b>13:29</b> a chair pushed in front of it ended up in the LiDAR's 45 cm blind spot and “disappeared”; the robot drove towards it. This led to the obstacle memory.</li>
+     <li><b>Afternoon</b> a new lab map: the furniture appeared as solid blobs, so the robot “felt at home” in many places. The V3 map uses only the outlines.</li>
+     <li><b>17:54–18:13</b> live test of 1.6.2: 0 collisions, goals of 1.7 m and ~7 m reached; in tight spots it prefers to stop.</li></ul></div>
+    <div class="ph two"><figure><img src="img/a_05.jpg" alt="The robot behind an office chair in the lab" loading="lazy"><figcaption>Among chairs in the lab</figcaption></figure><figure><img src="img/a_02.jpg" alt="The robot in front of the lab door" loading="lazy"><figcaption>The lab, 15 Dec</figcaption></figure><figure><img src="img/d_nav_stop.jpg" alt="The TRON Control 1.5.9 Navigation tab and the RViz costmap of the lab" loading="lazy"><figcaption>11:58–12:04: the robot found itself on the map and motion was enabled. The first autonomous trip came a few minutes later.</figcaption></figure><figure><img src="img/d_nav_v3.jpg" alt="RViz: the rotated V3 lab map with a red marker around the robot" loading="lazy"><figcaption>16:52, TRON Control 1.6.1: the V3 lab map in RViz</figcaption></figure></div>
+   </div>
+
+   <div class="step">
+    <div class="d">16–18 Dec<small>Campus Heart</small></div>
+    <div><h3><span class="tag plan">plan</span>Campus Heart trial and handover</h3>
+     <ul><li>Recording a real Campus Heart map with the robot, with glass surfaces as keep-out zones.</li><li>The first autonomous A→B trip in Campus Heart, with the same program as in the lab.</li><li>Handover: documentation and demo. My contract ends on 18 December.</li></ul></div>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<section class="band" id="rendszer" style="background:var(--panel)">
+ <div class="in">
+  <h2>How the system is built</h2>
+  <p class="lead">Three machines work together. Development happens on the Windows MSI, the Dell laptop is the “control desk”, and the robot senses and moves with two computers of its own.</p>
+  <div class="diag">
+   <svg viewBox="0 0 1000 430" role="img" aria-label="System diagram: MSI development machine cabled to the Dell laptop, the Dell on Wi-Fi to the robot's onboard computer, which talks over WebSocket to the robot's motion controller">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+     <rect x="20" y="40" width="250" height="150" rx="12"/>
+     <rect x="370" y="40" width="260" height="150" rx="12"/>
+     <rect x="720" y="20" width="262" height="390" rx="14" stroke-dasharray="6 5"/>
+     <rect x="740" y="50" width="222" height="160" rx="10"/>
+     <rect x="740" y="270" width="222" height="120" rx="10" stroke="#e2321f" stroke-width="2"/>
+     <rect x="20" y="300" width="250" height="90" rx="12"/>
+    </g>
+    <g fill="currentColor" font-size="13">
+     <text x="36" y="70" font-size="17" font-weight="700">MSI B7UCX · Windows 11</text>
+     <text x="36" y="96">development, Python code</text><text x="36" y="116">tests, version control</text><text x="36" y="136">videos, documentation</text>
+     <text x="386" y="70" font-size="17" font-weight="700">Dell Precision 3520</text>
+     <text x="386" y="96">Ubuntu 20.04 · ROS 1 (Noetic)</text><text x="386" y="116">TRON Control (user interface)</text><text x="386" y="136">RViz, Gazebo, logs, “black box”</text><text x="386" y="156">map making</text>
+     <text x="736" y="42" font-size="13" font-weight="700">TRON1 robot</text>
+     <text x="756" y="78" font-size="16" font-weight="700">Onboard computer (Jetson)</text>
+     <text x="756" y="100">ROS master</text>
+     <text x="756" y="122">Livox MID-360 LiDAR, IMU</text><text x="756" y="142">FAST-LIO odometry</text><text x="756" y="162">localization, path planner</text><text x="756" y="182">obstacle guard + safety bridge</text>
+     <text x="756" y="298" font-size="16" font-weight="700">Motion controller</text>
+     <text x="756" y="320">WebSocket · 30 Hz</text><text x="756" y="342">stock balance and wheel control</text><text x="756" y="362">accepts WebSocket commands</text>
+     <text x="36" y="330" font-size="16" font-weight="700">GitHub</text>
+     <text x="36" y="352">Morganaa-01/Tron-Control</text><text x="36" y="372">each version on its own branch</text>
+    </g>
+    <g stroke="currentColor" stroke-width="1.8" marker-end="url(#ar)" marker-start="url(#ar)">
+     <line x1="272" y1="115" x2="366" y2="115"/>
+     <line x1="632" y1="115" x2="736" y2="115"/>
+    </g>
+    <line x1="145" y1="192" x2="145" y2="296" stroke="currentColor" stroke-width="1.8" marker-end="url(#ar)"/>
+    <line x1="851" y1="212" x2="851" y2="266" stroke="#e2321f" stroke-width="2.4" marker-end="url(#ar)" color="#e2321f"/>
+    <g fill="currentColor" font-size="12.5">
+     <text x="319" y="106" text-anchor="middle">Ethernet cable</text><text x="319" y="136" text-anchor="middle">ssh</text>
+     <text x="684" y="106" text-anchor="middle">robot Wi-Fi</text><text x="684" y="136" text-anchor="middle">ssh + ROS</text>
+     <text x="155" y="250">git push</text>
+     <text x="862" y="236" fill="#e2321f" font-weight="700">velocity command</text><text x="862" y="252" fill="#e2321f">30× per second</text>
+    </g>
+   </svg>
+  </div>
+  <p class="cap" style="margin-top:10px">The robot is reachable only when the Dell is connected to the robot's own Wi-Fi (which has no internet). Remotely, the Dell is also reachable through Tailscale.</p>
+
+  <h3 style="margin-top:36px">The data path: from laser points to the wheels</h3>
+  <p class="mute">Each box is a separate program on the robot. The red-framed ones are safety layers: any of them can stop the robot.</p>
+  <div class="diag">
+   <svg viewBox="0 0 1000 250" role="img" aria-label="Data flow: LiDAR, odometry, horizontal scan slice, localization on the map, path planner, obstacle guard, safety bridge, motion controller">
+    <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+     <rect x="10" y="20" width="110" height="64" rx="8"/><rect x="150" y="20" width="120" height="64" rx="8"/><rect x="300" y="20" width="130" height="64" rx="8"/>
+     <rect x="300" y="150" width="130" height="64" rx="8"/><rect x="460" y="150" width="140" height="64" rx="8"/>
+     <rect x="630" y="150" width="110" height="64" rx="8" stroke="#e2321f" stroke-width="2.2"/><rect x="770" y="150" width="100" height="64" rx="8" stroke="#e2321f" stroke-width="2.2"/>
+     <rect x="895" y="150" width="95" height="64" rx="8"/>
+     <rect x="460" y="20" width="140" height="64" rx="8" stroke-dasharray="5 4"/>
+    </g>
+    <g fill="currentColor" font-size="13" text-anchor="middle">
+     <text x="65" y="48" font-weight="700">LiDAR + IMU</text><text x="65" y="68">10 Hz / 200 Hz</text>
+     <text x="210" y="48" font-weight="700">FAST-LIO</text><text x="210" y="68">how far have I moved?</text>
+     <text x="365" y="48" font-weight="700">horizontal slice</text><text x="365" y="68">walls, obstacles</text>
+     <text x="530" y="48" font-weight="700">map</text><text x="530" y="68">lab / campus</text>
+     <text x="365" y="178" font-weight="700">localizer</text><text x="365" y="198">where am I on the map?</text>
+     <text x="530" y="178" font-weight="700">path planner</text><text x="530" y="198">move_base, max 0.3 m/s</text>
+     <text x="685" y="178" font-weight="700">obstacle guard</text><text x="685" y="198">tron_guard</text>
+     <text x="820" y="178" font-weight="700">safety bridge</text><text x="820" y="198">watchdog, fence</text>
+     <text x="942" y="178" font-weight="700">wheels</text><text x="942" y="198">stock controller</text>
+    </g>
+    <g stroke="currentColor" stroke-width="1.6" marker-end="url(#ar2)" fill="none">
+     <line x1="122" y1="52" x2="146" y2="52"/><line x1="272" y1="52" x2="296" y2="52"/>
+     <line x1="365" y1="86" x2="365" y2="146"/><line x1="530" y1="86" x2="530" y2="146"/><path d="M500 86 Q450 120 420 146"/>
+     <line x1="432" y1="182" x2="456" y2="182"/><line x1="602" y1="182" x2="626" y2="182"/><line x1="742" y1="182" x2="766" y2="182"/><line x1="872" y1="182" x2="891" y2="182"/>
+     <path d="M430 60 Q660 60 685 146"/>
+    </g>
+    <g fill="currentColor" font-size="12" text-anchor="middle"><text x="600" y="112">obstacle points directly</text><text x="530" y="240">velocity target</text><text x="760" y="240" fill="#e2321f">only checked commands pass through</text></g>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="algoritmusok">
+ <div class="in">
+  <h2>Algorithms: what does what</h2>
+  <p class="lead">Every step from laser point to wheel is done by an algorithm. Where the stock solutions did not work on our robot, I wrote my own, and you can see why below.</p>
+  <div class="algg"><h3>Making the map</h3><div class="algs">
+   <div class="alg"><div class="t">From point cloud to 2D map</div><code>map_from_pcd.py</code><div class="w">I turn the 3D point cloud saved by FAST-LIO into a navigation grid.</div><div class="h"><b>How:</b> I find the floor plane and rotate the cloud so the floor is level. Then I project it from above onto 5 cm cells: where enough points lie in a height band above the floor, it is a wall (black); where the LiDAR only measured floor, it is free (white); the rest is unknown (grey).</div><div class="n"><b>Numbers:</b> 5 cm per cell · map (0,0) is the recording start point</div></div>
+   <div class="alg"><div class="t">Comparing recordings (ICP)</div><code>Iterative Closest Point</code><div class="w">I check how well point clouds recorded on different days overlap.</div><div class="h"><b>How:</b> ICP finds the nearest partner of every point in the other cloud, computes the rotation and translation that minimise the pair distances, and repeats until it stops improving.</div><div class="n"><b>Numbers:</b> 3 recordings · median gap ~32 → 16 cm · shift ~14–18 cm, rotation 1.5–2°</div></div>
+   <div class="alg"><div class="t">Planning map with virtual walls</div><code>make_nav_map.py</code><div class="w">The speckled free area becomes a connected, safe planning map.</div><div class="h"><b>How:</b> Holes within 15 cm of measured floor are treated as free. Then I draw the virtual walls: the allowed-area polygon, doors and keep-out zones (e.g. glass). The localizer keeps the original map; only the planner gets the version with walls.</div><div class="n"><b>Numbers:</b> 10 cm thick virtual walls · a keepout.yaml per site</div></div>
+  </div></div>
+  <div class="algg"><h3>Where am I?</h3><div class="algs">
+   <div class="alg"><div class="t">LiDAR-inertial odometry</div><code>FAST-LIO</code><div class="w">Tells how far the robot has moved since the start, to the centimetre.</div><div class="h"><b>How:</b> An iterated error-state Kalman filter: the IMU predicts the motion at 200 Hz, and the 10 Hz LiDAR points correct that estimate by being matched to a local 3D map that grows as it goes.</div><div class="n"><b>Numbers:</b> IMU 200 Hz · LiDAR 10 Hz · very accurate over metres, but drifts slowly</div></div>
+   <div class="alg"><div class="t">Upside-down LiDAR + levelled slice</div><code>tron_scan_odom.py</code><div class="w">Makes a horizontal 2D “laser slice” for obstacles from the 3D point cloud.</div><div class="h"><b>How:</b> I flip the upside-down sensor data back by 180° (the same as the stock code). Every scan is levelled with the robot’s tilt and the floor plane is fitted again for each scan, so the floor never turns into a wall, even when the robot leans a few degrees.</div><div class="n"><b>Numbers:</b> obstacles: 6 cm – 1.40 m above the floor · from 12 cm for localization</div></div>
+   <div class="alg"><div class="t">My own localizer</div><code>tron_localizer.py</code><div class="w">Tells where the robot is on the map.</div><div class="h"><b>How:</b> From the map I compute a “likelihood field”: each cell scores higher the closer it is to a wall (a Gaussian). I place the laser-slice points with different shifts and rotations and pick the pose where most points land on walls (correlative search). At start it searches a large window; after that, every half second it only corrects the FAST-LIO drift.</div><div class="n"><b>Numbers:</b> start: ±0.7 m, ±25° · tracking every 0.5 s: ±0.15 m, ±4° · whole-map search on a button</div></div>
+  </div></div>
+  <div class="algg"><h3>Where do I go?</h3><div class="algs">
+   <div class="alg"><div class="t">Global path planner</div><code>move_base · GlobalPlanner</code><div class="w">Finds the shortest safe path from A to B.</div><div class="h"><b>How:</b> Dijkstra search on a costmap: the “inflated” band around walls is expensive, so the path keeps its distance by itself. It does not plan into unknown space and replans every second, so it also avoids new obstacles.</div><div class="n"><b>Numbers:</b> robot outline 0.64 × 0.56 m · inflation 0.70 m · replanning 1 Hz</div></div>
+   <div class="alg"><div class="t">Local planner</div><code>move_base · DWA</code><div class="w">Decides the speed and arc for the next moment.</div><div class="h"><b>How:</b> Dynamic Window Approach: it tries many (forward, turn) speed pairs, simulates each 2 seconds ahead and scores them on following the path, approaching the goal and keeping away from obstacles. The best one is passed on.</div><div class="n"><b>Numbers:</b> max 0.3 m/s, forward only · 2 s look-ahead · 7 speed samples</div></div>
+  </div></div>
+  <div class="algg"><h3>Safety</h3><div class="algs">
+   <div class="alg g3"><div class="t">Obstacle guard</div><code>tron_guard.py</code><div class="w">The last filter between the planner and the wheels.</div><div class="h"><b>How:</b> I sweep the robot’s outline (+4 cm) along the arc the command would drive. If any obstacle point falls inside on the way, forward motion is set to zero. If the scan is older than 0.5 s, everything is zeroed. After a stop it starts again only once the way has been clear for a while. If the planned path lies more than 60° behind it, it turns the robot on the spot.</div><div class="n"><b>Numbers:</b> side margin 4 cm · 0.8 m front band · stale data: 0.5 s</div></div>
+   <div class="alg g3"><div class="t">Blind-spot memory</div><code>tron_scan_memory.py</code><div class="w">Remembers objects the LiDAR can no longer see up close.</div><div class="h"><b>How:</b> The sensor is blind within 45 cm. I store obstacle points seen within 1.2 m in the robot’s own frame. If such a point moves into the blind spot, it still counts as an obstacle. If the robot stands on its spot, it is dropped (the object is no longer there).</div><div class="n"><b>Numbers:</b> blind spot 0.45 m · memory within 1.2 m</div></div>
+   <div class="alg g3"><div class="t">Safety bridge</div><code>tron_cmd_bridge.py</code><div class="w">The only way the robot can move.</div><div class="h"><b>How:</b> It sends the velocity command over WebSocket 30 times a second. If no fresh command arrives for 0.3 s, it sends zero. It limits speed, raises a too-small command to the start threshold or zeroes it, and locks if the robot gets more than 3 m from its start. Motion is allowed only in WALK mode with a known pose.</div><div class="n"><b>Numbers:</b> 30 Hz · 0.3 s watchdog · 3 m fence · max 0.3 m/s</div></div>
+  </div></div>
+  <div class="guard"><svg viewBox="0 0 520 230" role="img" aria-label="planned arc, robot outline + 4 cm, obstacle point → forward 0">
+<path d="M90 190 Q230 180 330 90" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/>
+<g fill="none" stroke="#1f56d1" stroke-width="1.6" opacity=".35"><rect x="150" y="140" width="64" height="56" rx="6" transform="rotate(-12 182 168)"/><rect x="215" y="112" width="64" height="56" rx="6" transform="rotate(-28 247 140)"/></g>
+<rect x="60" y="162" width="64" height="56" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/>
+<rect x="280" y="62" width="64" height="56" rx="6" fill="none" stroke="#1f56d1" stroke-width="2" transform="rotate(-42 312 90)"/>
+<circle cx="318" cy="78" r="7" fill="#e2321f"/>
+<g fill="currentColor" font-size="13" font-family="Red Hat Text,sans-serif"><text x="140" y="214">planned arc</text><text x="330" y="150">robot outline + 4 cm</text><text x="336" y="64" fill="#e2321f" font-weight="700">obstacle point → forward 0</text></g>
+</svg></div>
+  <div class="algg"><h3>Testing</h3><div class="algs">
+   <div class="alg"><div class="t">Simulator and automatic tests</div><code>tron_sim.py · make_campus_map.py</code><div class="w">I can try navigation without the robot.</div><div class="h"><b>How:</b> A 2D home simulator: I compute a virtual LiDAR image on the map by ray casting and move the robot with the bridge’s speed rules. Pre-written cases (chair pushed in, narrow gap, forbidden goal) run automatically with a JSON report. The Campus map is generated from the collision boxes of the Gazebo world, so the two cannot drift apart.</div><div class="n"><b>Numbers:</b> 8 test cases · 8/8 passed with 1.6.2</div></div>
+  </div></div>
+ </div>
+</section>
+
+<section class="band" id="biztonsag">
+ <div class="in grid2">
+  <div>
+   <h2>Safety in layers</h2>
+   <p class="lead">The robot may not go faster than 0.3 m/s, and it moves only if every layer allows it. The stock command receiver had no timeout, so a custom bridge was built.</p>
+   <div class="layers">
+    <div class="layer"><div><b>A person with the remote</b><div class="w" style="width:100%"></div></div><div>Always in hand; pressing both sticks is an emergency brake. Morgana approves every motion step.</div></div>
+    <div class="layer"><div><b>■ STOP button</b><div class="w" style="width:88%"></div></div><div>Clears the goal and disables motion in TRON Control.</div></div>
+    <div class="layer"><div><b>Safety bridge</b><div class="w" style="width:76%"></div></div><div>0.3 s watchdog, speed limit, only in WALK mode and only when the robot knows where it is. A “fence” per goal. If the robot moves faster than navigation would ever ask (&gt;0.4 m/s), it locks.</div></div>
+    <div class="layer"><div><b>Obstacle guard</b><div class="w" style="width:64%"></div></div><div>It sweeps the robot's outline ahead along the planned arc and does not get closer than ~10 cm. It remembers objects that drop into the blind spot for 30 s.</div></div>
+    <div class="layer"><div><b>Keep-out zones on the map</b><div class="w" style="width:52%"></div></div><div>Glass wall, door, areas outside the map: no goal can be set there.</div></div>
+   </div>
+  </div>
+  <figure><img src="img/nav_tab.jpg" alt="The TRON Control Navigation tab with numbered buttons and a red STOP bar" loading="lazy"><figcaption>The Navigation tab: the demo runs through six numbered buttons, without a command line.</figcaption>
+   <img src="img/buttons.jpg" alt="Button status colours: red error, green running, yellow in progress" loading="lazy" style="margin-top:14px"><figcaption>The button colour shows the state: yellow in progress, green done, red error.</figcaption></figure>
+ </div>
+</section>
+
+<section class="band" id="nehezsegek" style="background:var(--panel)">
+ <div class="in">
+  <h2>The challenges, and what we learned from them</h2>
+  <p class="lead">Most obstacles were not caused by the algorithms, but by small, undocumented quirks of the real robot.</p>
+  <div class="probs">
+   <div class="prob"><div class="q">The robot did not react to commands</div><div class="a">It does not start below 0.1 m/s, and the controller's clock is 234 s off. The bridge now aligns to the controller's clock and raises small commands to 0.3 m/s or sets them to zero.</div><div class="when">14 Dec, worked on the fifth try</div></div>
+   <div class="prob"><div class="q">The stock localization could not find itself on the map</div><div class="a">A small map would have needed at least 30 keyframes. A custom, simpler localizer was written and checked on recorded data.</div><div class="when">14 Dec</div></div>
+   <div class="prob"><div class="q">LiDAR mounted upside down</div><div class="a">It turned out to be the factory design; the software rotates and levels the point cloud.</div><div class="when">14 Dec</div></div>
+   <div class="prob"><div class="q">A 1970 clock after every reboot</div><div class="a">A clock-sync button in TRON Control; the program checks the clock before starting the LiDAR.</div><div class="when">12 Dec</div></div>
+   <div class="prob"><div class="q">The chair “vanished” in the blind spot</div><div class="a">The LiDAR cannot see within 45 cm. The obstacle guard remembers vanishing objects and waits for 1 s of free path before moving again.</div><div class="when">15 Dec, 13:29</div></div>
+   <div class="prob"><div class="q">Low chair legs</div><div class="a">A wheel once touched a chair leg. The watched band now starts at 6 cm instead of 12 cm; we measured the floor noise.</div><div class="when">15 Dec, ~17:01</div></div>
+   <div class="prob"><div class="q">“I'm at home everywhere”</div><div class="a">Furniture drawn as solid blobs made many places look alike. The new map uses only outlines, and the robot keeps its last good pose.</div><div class="when">15 Dec, afternoon</div></div>
+   <div class="prob"><div class="q">Draining battery, dropping Wi-Fi</div><div class="a">Below 20% the robot sits down and the connection breaks. Testing is only worth it above 50%.</div><div class="when">15 Dec, 13:30</div></div>
+   <div class="prob"><div class="q">8 GB junk files</div><div class="a">Navigation saved a full point cloud on exit. Turned off; the old ones were archived, not deleted.</div><div class="when">15 Dec</div></div>
+   <div class="prob"><div class="q">The machine was unreachable over the network</div><div class="a">On the university Wi-Fi both SSH and ping got stuck. Later I worked on the robot's own network and reached the Dell remotely through Tailscale.</div><div class="when">3 Nov</div></div>
+   <div class="prob"><div class="q">Noisy map with holes from the point cloud</div><div class="a">The top view of the 3D scan was speckled and patchy. Manual fixes in GIMP and “virtual walls”, so the planner cannot escape the map.</div><div class="when">16–26 Nov</div></div>
+   <div class="prob"><div class="q">Walls you could drive through in simulation</div><div class="a">The scanned grandstand and pillars were only visual, with no physical body, so the robot passed through them. They got collision geometry.</div><div class="when">late Nov</div></div>
+   <div class="prob"><div class="q">An upside-down, shifted level</div><div class="a">The scanned model appeared flipped and at the wrong height, with the ceiling hanging into the floor. We fixed orientation, floor level and left–right (based on where the piano is).</div><div class="when">after 26 Oct</div></div>
+   <div class="prob"><div class="q">Gazebo reset crashed</div><div class="a">Resetting the whole world crashed Gazebo. Instead only the robot model is reset, after pressing Stop.</div><div class="when">late Nov</div></div>
+   <div class="prob"><div class="q">How accurate is the point cloud?</div><div class="a">Measuring to the centimetre in a point cloud is hard. In Campus Heart I measured the distances from the column where the scan started and compared them with the values measured in CloudCompare.</div><div class="when">3–5 Nov, CloudCompare</div></div>
+   <div class="prob"><div class="q">Tilted map</div><div class="a">The floor leaned about 3° in the recording. I straightened the cloud using the floor plane, so the Gazebo world became level too.</div><div class="when">5 Nov</div></div>
+   <div class="prob"><div class="q">Unneeded points</div><div class="a">The scan also picked up points beyond the glass and from the ceiling. I cut these away before making the map.</div><div class="when">3–5 Nov</div></div>
+   <div class="prob open"><div class="q">A tight lab full of chairs</div><div class="a">Because of the ~10 cm clearance the robot often stops or gives up the goal. That is the safe direction, but for the demo it is better to set goals in the open area.</div><div class="when">15 Dec evening, 4 of 7 goals aborted</div></div>
+   <div class="prob open"><div class="q">Glass walls</div><div class="a">The LiDAR sees through them, so they have to be drawn in as keep-out zones.</div><div class="when">especially important on campus</div></div>
+   <div class="prob open"><div class="q">Simulated robot controller crashing</div><div class="a">The simulated controller (pointfoot_node) sometimes stopped with a SIGSEGV error, and once the robot rolled back and fell over. The cause was not confirmed.</div><div class="when">late Nov – early Dec</div></div>
+   <div class="prob open"><div class="q">The camera sent no images</div><div class="a">The RealSense topics were visible but no frames arrived. Navigation currently uses only the LiDAR.</div><div class="when">20–21 Oct</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="eszkozok">
+ <div class="in">
+  <h2>What I use</h2>
+  <p class="lead">Free tools only. The Dell's operating system was deliberately not upgraded, so ROS Noetic stays stable.</p>
+  <div class="tools" id="tools"></div>
+  <div class="grid2" style="margin-top:28px">
+   <figure><img src="img/cc_lab.jpg" alt="The lab point cloud in CloudCompare" loading="lazy"><figcaption>CloudCompare: the 3D point cloud of the lab</figcaption></figure>
+   <figure><img src="img/rviz_map.jpg" alt="Live mapping in RViz, coloured point cloud" loading="lazy"><figcaption>RViz: live mapping (27 Oct)</figcaption></figure>
+   <figure><img src="img/m_tc154.jpg" alt="The TRON Control 1.5.4 main window with numbered steps" loading="lazy"><figcaption>TRON Control 1.5.4: mapping in seven numbered steps (1 Dec)</figcaption></figure>
+   <figure><img src="img/m_vtitle.jpg" alt="Video title frame: TRON1 Autonomous A→B Navigation in Gazebo" loading="lazy"><figcaption>Title frame of the Gazebo demo video (2 Dec)</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="verziok" style="background:var(--panel)">
+ <div class="in">
+  <h2>How TRON Control evolved</h2>
+  <p class="lead">Each new version installs next to the old one, so we can always roll back. Current version: <b>1.6.2</b>.</p>
+  <div class="vers" id="vers"></div>
+ </div>
+</section>
+
+<section class="band dark" id="eredmenyek">
+ <div class="in">
+  <h2>Results in numbers</h2>
+  <div class="res">
+   <div><b>~3 m</b><span>first autonomous trip, in 10 s (12:10)</span></div>
+   <div><b>4/4</b><span>goals in a row at midday, turning on the spot</span></div>
+   <div><b>~7 m</b><span>longest goal reached with 1.6.2</span></div>
+   <div><b><em>0</em></b><span>collisions in the live 1.6.2 test; stopped ~46 times out of caution</span></div>
+  </div>
+  <h3>Simulation tests with 1.6.2 (lab map, 8/8 passed)</h3>
+  <p class="mute">The bar is the smallest distance between the robot's body and the nearest obstacle (full bar = 25 cm). Yellow: stops on purpose.</p>
+  <div class="sims" id="sims"></div>
+ </div>
+</section>
+
+<section class="band" id="campus">
+ <div class="in campus">
+  <div>
+   <h2>Campus Heart: it has to work there too</h2>
+   <p class="lead">The lab is only the first stop. That is why there are no “lab tricks”: no markers taped to the floor, the robot finds its start pose by itself, and I check every fix on the campus map as well.</p>
+   <ul>
+    <li>The program handles “sites”: <b>Lab</b> and <b>Campus</b>, each with its own map, keep-out zones and start point.</li>
+    <li>Campus is currently a Gazebo map and runs only in simulation.</li>
+    <li>The real campus map and test will be done by 18 December (on 15 Dec the robot could not go there because of a celebration).</li>
+    <li>In the large open space, glass surfaces and longer distances are expected to be the new challenges.</li>
+   </ul>
+   <a class="vid" href="https://youtu.be/8qie8q1bnBw" target="_blank" rel="noopener"><img src="img/m_vtitle.jpg" alt="" loading="lazy"><span><b>▶ Video on YouTube</b>TRON1 autonomous A→B navigation in the Campus Heart Gazebo simulation</span></a>
+  </div>
+  <figure><img src="img/cc_top.jpg" alt="Top-view point cloud of the campus in CloudCompare" loading="lazy"><figcaption>Campus Heart from above; the simulation map was made from this</figcaption></figure>
+  <div class="cph"><figure><img src="img/p_ch_stage.jpg" alt="The robot in front of the Campus Heart stage, the Dell laptop in the foreground" loading="lazy"><figcaption>The robot in Campus Heart, TRON Control running on the Dell</figcaption></figure><figure><img src="img/p_ch_laptop.jpg" alt="The Dell laptop with TRON Control, the robot behind it" loading="lazy"><figcaption>From the laptop</figcaption></figure><figure><img src="img/p_ch_col2.jpg" alt="The robot in the open space of Campus Heart" loading="lazy"><figcaption>The open space, with the column in the middle</figcaption></figure><figure><img src="img/p_ch_col3.jpg" alt="The robot next to the column" loading="lazy"><figcaption>The column where the scan started</figcaption></figure></div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+ <div class="in">
+  <h2>Pictures from the lab</h2>
+  <p class="mute">Photos of the robot and frames from the 15 December recordings. In the evening video Morgana drives the robot between the chairs with the remote, after the test.</p>
+  <div class="gal" id="gal">
+   <figure><img src="img/p_sensor.jpg" alt="The robot’s head with a camera, the LiDAR on top" loading="lazy"><figcaption>The robot’s “head”: camera, with the LiDAR above</figcaption></figure>
+   <figure><img src="img/p_body.jpg" alt="Close-up of the robot body with a Savonia sticker" loading="lazy"><figcaption>Close up</figcaption></figure>
+   <figure><img src="img/b_06.jpg" alt="The robot from the front" loading="lazy"><figcaption>Ready to go</figcaption></figure>
+   <figure><img src="img/b_01.jpg" alt="Laptop with RViz" loading="lazy"><figcaption>RViz on the Dell: map and robot</figcaption></figure>
+   <figure><img src="img/a_02.jpg" alt="Robot at the door" loading="lazy"><figcaption>At the lab door</figcaption></figure>
+   <figure><img src="img/a_05.jpg" alt="Robot behind a chair" loading="lazy"><figcaption>A chair in front of the robot</figcaption></figure>
+   <figure><img src="img/b_13.jpg" alt="Robot between rows of desks" loading="lazy"><figcaption>Between rows of desks</figcaption></figure>
+   <figure><img src="img/b_15.jpg" alt="Robot close up" loading="lazy"><figcaption>Close up: the LiDAR on top of the robot</figcaption></figure>
+  </div>
+  <div class="galbtn"><button id="prev" aria-label="Previous picture">‹ Previous</button><button id="next" aria-label="Next picture">Next ›</button></div>
+ </div>
+</section>
+
+<section class="band" id="kovetkezo">
+ <div class="in">
+  <h2>Next steps</h2>
+  <ol class="next">
+   <li><div><b>Demo in the lab</b> in the open area, following the steps in <i>BEMUTATO_HU.txt</i>, without Claude.</div></li>
+   <li><div><b>Handling tight spaces</b>: backing out of a stuck position, or a careful mode with smaller clearance.</div></li>
+   <li><div><b>More reliable automatic localization</b> in cluttered places (remembering the last good pose).</div></li>
+   <li><div><b>A real Campus Heart map</b>: recording it, drawing keep-out zones (glass), first test in Campus Heart, by 18 December.</div></li>
+  </ol>
+  <footer style="margin-top:36px">Source: GitHub, <a href="https://github.com/Morganaa-01/Tron-Control/tree/tron-control-1.6.2">Morganaa-01/Tron-Control</a>, branch <i>tron-control-1.6.2</i> (docs/HANDOFF.md, lab notes, logs). Images: screenshots from the Dell (Oct–Dec), TRON Control images, frames from the 15 December videos, earlier ChatGPT work notes and the <a href="https://youtu.be/8qie8q1bnBw">Gazebo demo video</a>.</footer>
+ </div>
+</section>
+
+<script>
+{
+const tools=[
+ ["LimX TRON1","wheel-legged robot with stock balance control",1],
+ ["Livox MID-360","360° LiDAR, 10 Hz, built-in IMU",1],
+ ["Dell Precision 3520","laptop, Ubuntu 20.04 + ROS 1 Noetic, the demo machine",1],
+ ["MSI B7UCX","15.6″ laptop, Windows 11: development, GitHub, documentation",1],
+ ["ROS 1 (Noetic)","the shared “nervous system” of the robot programs"],
+ ["Gazebo","3D simulation, Campus Heart world"],
+ ["RViz","shows map, robot and goal; goal selection"],
+ ["FAST-LIO","LiDAR-based pose tracking and 3D mapping"],
+ ["move_base","path planning and following (ROS)"],
+ ["CloudCompare","cropping and levelling point clouds, measuring distances, preparing 2D maps"],
+ ["GIMP","manual map correction, virtual walls"],
+ ["Python + Tkinter","TRON Control and the custom ROS programs"],
+ ["WebSocket","how motion commands reach the robot's controller"],
+ ["TRON Connect","custom launcher for the ROS connection (21 Oct)"],
+ ["Git + GitHub","version control, each version on its own branch"],
+ ["ssh, Tailscale","access between machines, remote work"],
+ ["AI assistants","ChatGPT for the initial setup, Claude for development and analysis"]
+];
+document.getElementById('tools').innerHTML=tools.map(t=>`<div class="tool${t[2]?' hw':''}"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+
+const vers=[
+ ["1.2","26 Oct","first graphical interface: connection, LiDAR, mapping with buttons"],
+ ["1.4.9","27 Oct","Simulation tab, English/Hungarian language, GitHub repository"],
+ ["1.4.11–1.4.14","late Nov","Campus Heart level: correct orientation, collisions, start point"],
+ ["1.5.0","early Dec","first A→B navigation in Gazebo: saved point A, B chosen in RViz"],
+ ["1.5.6","early Dec","Campus Heart A→B navigation in simulation, map tools"],
+ ["1.5.7","12 Dec","clock check, robot survey, 2D map from point cloud"],
+ ["1.5.8–1.5.9","15 Dec a.m.","site selector, Navigation tab, coloured button states; first real A→B"],
+ ["1.6.0","15 Dec p.m.","per-goal fence, drift monitoring, blind-spot memory"],
+ ["1.6.1","15 Dec p.m.","Start-pose button, “What is happening now?” panel, clean shutdown"],
+ ["1.6.2","15 Dec evening","clearance keeping, low obstacles, lock on unexpected motion, black box"]
+];
+document.getElementById('vers').innerHTML=vers.map((v,i)=>`<div class="ver${i==vers.length-1?' cur':''}"><b>${v[0]}</b><span class="dt">${v[1]}</span><span>${v[2]}</span></div>`).join('');
+
+const sims=[
+ ["Straight, 3 m",0.183,"reached"],["Long way to the open area",0.229,"reached"],["Chair leg beside the path",0.154,"reached"],
+ ["Turning back",0.162,"reached"],["Chair pushed in 1 m ahead",null,"stops"],["Person steps in",null,"stops"],
+ ["Narrow gap",null,"stops"],["Goal in a keep-out zone",null,"rejected"]
+];
+document.getElementById('sims').innerHTML=sims.map(s=>`<div class="sim"><span>${s[0]}</span><div class="bar"><i class="${s[1]?'':'stop'}" style="width:${s[1]?Math.min(100,s[1]/0.25*100):100}%"></i></div><span>${s[1]?(s[1]*100).toFixed(0)+' cm':s[2]}</span></div>`).join('');
+
+const gal=document.getElementById('gal');
+const step=d=>{const f=gal.querySelector('figure');gal.scrollBy({left:d*(f.offsetWidth+12),behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+}
+</script>
+</body>
+</html>
