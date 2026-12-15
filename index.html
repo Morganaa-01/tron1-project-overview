@@ -16,9 +16,9 @@
    <nav class="lang" aria-label="Nyelv / Language / Kieli"><a href="index.html" lang="en" aria-current="page">English</a><a href="hu.html" lang="hu">Magyar</a><a href="fi.html" lang="fi">Suomi</a></nav>
    <div class="who">Project overview · Jennifer Molnár · 15 December 2026</div>
    <h1>The TRON1 robot from simulation to the real lab: autonomous travel from point A to point B</h1>
-   <p style="margin-top:16px">The goal of my project: a LimX TRON1 wheel-legged robot drives to a chosen point on its own. First in the robotics lab, later in the Campus Heart area. In September I started by learning about the robot and reading the documentation. Then I worked in Gazebo simulation. On 15 December the real robot made its first autonomous trip from A to B. Everything starts from my own control program (TRON Control), so the demo does not need the command line.</p>
+   <p style="margin-top:16px">The goal of my project: a LimX TRON1 wheel-legged robot drives to a chosen point on its own. First in the robotics lab, later in the Campus Heart area. In September I started by learning about the robot and reading the documentation. Then I worked in Gazebo simulation. On 6 December the real robot made its first autonomous trip from A to B. Everything starts from my own control program (TRON Control), so the demo does not need the command line.</p>
    <div class="kpis">
-    <div class="kpi"><b>15 Dec</b><span>first real autonomous A→B trip, about 3 m</span></div>
+    <div class="kpi"><b>6 Dec</b><span>first real autonomous A→B trip, about 3 m</span></div>
     <div class="kpi"><b>~7 m</b><span>longest goal reached in the lab</span></div>
     <div class="kpi"><b><em>0</em></b><span>collisions in the live 1.6.2 test</span></div>
     <div class="kpi"><b>1.2→1.6.2</b><span>TRON Control versions since 26 Oct</span></div>
@@ -147,13 +147,13 @@
 
    <div class="step">
     <div class="d">15 Dec<small>breakthrough</small></div>
-    <div><h3><span class="tag">real</span>The first autonomous trip, and a lot to learn in one day</h3>
-     <ul><li><b>12:10</b> first real autonomous A→B: about 3 m at 0.3 m/s, with steering. The 3 m safety fence stopped it exactly.</li>
+    <div><h3><span class="tag">real</span>Many autonomous trips, and a lot to learn in one day</h3>
+     <ul><li><b>12:10</b> first autonomous A→B of the day on the new map: about 3 m at 0.3 m/s, with steering. The 3 m safety fence stopped it exactly.</li>
      <li><b>13:26–13:28</b> four goals in a row worked (3.6 / 2.2 / 5.9 / 6.2 m), with turning on the spot.</li>
      <li><b>13:29</b> we pushed a chair in front of the robot. It was in the LiDAR's 45 cm blind spot, so it “disappeared”, and the robot drove towards it. Because of this I added the obstacle memory.</li>
      <li><b>Afternoon</b> a new lab map. The furniture was shown as solid blobs, so many places looked the same to the robot. The V3 map uses only the outlines.</li>
      <li><b>17:54–18:13</b> live test of 1.6.2: 0 collisions, it reached goals of 1.7 m and ~7 m. In tight places it stops instead.</li></ul></div>
-    <div class="ph two"><figure><img src="img/a_05.jpg" alt="The robot behind an office chair in the lab" loading="lazy"><figcaption>Among chairs in the lab</figcaption></figure><figure><img src="img/a_02.jpg" alt="The robot in front of the lab door" loading="lazy"><figcaption>The lab, 15 Dec</figcaption></figure><figure><img src="img/d_nav_stop.jpg" alt="The TRON Control 1.5.9 Navigation tab and the RViz costmap of the lab" loading="lazy"><figcaption>11:58–12:04: the robot found its position on the map and motion was turned on. A few minutes later came the first autonomous trip.</figcaption></figure><figure><img src="img/d_nav_v3.jpg" alt="RViz: the rotated V3 lab map with a red marker around the robot" loading="lazy"><figcaption>16:52, TRON Control 1.6.1: the V3 lab map in RViz</figcaption></figure></div>
+    <div class="ph two"><figure><img src="img/a_05.jpg" alt="The robot behind an office chair in the lab" loading="lazy"><figcaption>Among chairs in the lab</figcaption></figure><figure><img src="img/a_02.jpg" alt="The robot in front of the lab door" loading="lazy"><figcaption>The lab, 15 Dec</figcaption></figure><figure><img src="img/d_nav_stop.jpg" alt="The TRON Control 1.5.9 Navigation tab and the RViz costmap of the lab" loading="lazy"><figcaption>11:58–12:04: the robot found its position on the map and motion was turned on. A few minutes later the robot drove on its own.</figcaption></figure><figure><img src="img/d_nav_v3.jpg" alt="RViz: the rotated V3 lab map with a red marker around the robot" loading="lazy"><figcaption>16:52, TRON Control 1.6.1: the V3 lab map in RViz</figcaption></figure></div>
    </div>
 
    <div class="step">
@@ -416,7 +416,7 @@
  <div class="in">
   <h2>Results in numbers</h2>
   <div class="res">
-   <div><b>~3 m</b><span>first autonomous trip, in 10 s (12:10)</span></div>
+   <div><b>~3 m</b><span>autonomous trip in 10 s (15 Dec, 12:10); the very first one was on 6 Dec</span></div>
    <div><b>4/4</b><span>goals in a row at midday, turning on the spot</span></div>
    <div><b>~7 m</b><span>longest goal reached with 1.6.2</span></div>
    <div><b><em>0</em></b><span>collisions in the live 1.6.2 test; stopped ~46 times out of caution</span></div>

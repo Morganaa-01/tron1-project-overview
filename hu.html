@@ -17,9 +17,9 @@
    <nav class="lang" aria-label="Nyelv / Language / Kieli"><a href="index.html" lang="en">English</a><a href="hu.html" lang="hu" aria-current="page">Magyar</a><a href="fi.html" lang="fi">Suomi</a></nav>
    <div class="who">Projekt-áttekintő · Molnár Jennifer · 2026. december 15.</div>
    <h1>A TRON1 robot a szimulációból a valódi laborba: önálló út A pontból B pontba</h1>
-   <p style="margin-top:16px">Egy LimX TRON1 kerekes-lábas robotnak kell önállóan eljutnia egy kijelölt pontba, előbb a robotikai laborban, később a „Campus Heart” campusterületen. A munka szeptemberben a robot és a dokumentáció megismerésével indult, majd Gazebo-szimulációval folytatódott, és december 15-én a valódi robot először tett meg önállóan egy A→B utat. A rendszer egy saját grafikus vezérlőprogrammal (TRON Control) indítható, így a bemutatóhoz nincs szükség parancssorra.</p>
+   <p style="margin-top:16px">Egy LimX TRON1 kerekes-lábas robotnak kell önállóan eljutnia egy kijelölt pontba, előbb a robotikai laborban, később a „Campus Heart” campusterületen. A munka szeptemberben a robot és a dokumentáció megismerésével indult, majd Gazebo-szimulációval folytatódott, és december 6-án a valódi robot először tett meg önállóan egy A→B utat. A rendszer egy saját grafikus vezérlőprogrammal (TRON Control) indítható, így a bemutatóhoz nincs szükség parancssorra.</p>
    <div class="kpis">
-    <div class="kpi"><b>12.15.</b><span>első valódi önálló A→B út, kb. 3 m</span></div>
+    <div class="kpi"><b>12.06.</b><span>első valódi önálló A→B út, kb. 3 m</span></div>
     <div class="kpi"><b>~7 m</b><span>a leghosszabb elért cél a laborban</span></div>
     <div class="kpi"><b><em>0</em></b><span>ütközés az 1.6.2-es éles teszten</span></div>
     <div class="kpi"><b>1.2→1.6.2</b><span>a TRON Control verziói okt. 26. óta</span></div>
@@ -148,13 +148,13 @@
 
    <div class="step">
     <div class="d">Dec. 15<small>áttörés</small></div>
-    <div><h3><span class="tag">valódi</span>Az első önálló út, majd sok tanulság egy nap alatt</h3>
-     <ul><li><b>12:10</b> első valódi önálló A→B: kb. 3 m, 0,3 m/s, kormányozva. A 3 m-es biztonsági kerítés pontosan megállította.</li>
+    <div><h3><span class="tag">valódi</span>Sok önálló út és sok tanulság egy nap alatt</h3>
+     <ul><li><b>12:10</b> a nap első önálló A→B útja az új térképen: kb. 3 m, 0,3 m/s, kormányozva. A 3 m-es biztonsági kerítés pontosan megállította.</li>
      <li><b>13:26–13:28</b> négy egymás utáni cél sikerült (3,6 / 2,2 / 5,9 / 6,2 m), helyben fordulással.</li>
      <li><b>13:29</b> egy elé tolt szék a LiDAR 45 cm-es vakfoltjába került és „eltűnt”; a robot nekiindult. Ebből lett az akadály-memória.</li>
      <li><b>Délután</b> új labortérkép: a bútorok tömör foltként szerepeltek, ezért a robot sok helyen „otthon érezte magát”. A V3 térkép már csak a körvonalakat használja.</li>
      <li><b>17:54–18:13</b> az 1.6.2 éles tesztje: 0 ütközés, 1,7 m és ~7 m-es cél elérve; szűk helyen inkább megáll.</li></ul></div>
-    <div class="ph two"><figure><img src="img/a_05.jpg" alt="A robot egy irodai szék mögött a laborban" loading="lazy"><figcaption>Székek között a laborban</figcaption></figure><figure><img src="img/a_02.jpg" alt="A robot a labor ajtaja előtt" loading="lazy"><figcaption>A labor, dec. 15.</figcaption></figure><figure><img src="img/d_nav_stop.jpg" alt="A TRON Control 1.5.9 Navigáció füle és az RViz költségtérképe a laborról" loading="lazy"><figcaption>11:58–12:04: a robot megtalálta magát a térképen, a mozgás engedélyezve. Pár perccel később jött az első önálló út.</figcaption></figure><figure><img src="img/d_nav_v3.jpg" alt="RViz: a V3 labortérkép elforgatva, a robot körül piros jelölés" loading="lazy"><figcaption>16:52, TRON Control 1.6.1: a V3 labortérkép az RViz-ben</figcaption></figure></div>
+    <div class="ph two"><figure><img src="img/a_05.jpg" alt="A robot egy irodai szék mögött a laborban" loading="lazy"><figcaption>Székek között a laborban</figcaption></figure><figure><img src="img/a_02.jpg" alt="A robot a labor ajtaja előtt" loading="lazy"><figcaption>A labor, dec. 15.</figcaption></figure><figure><img src="img/d_nav_stop.jpg" alt="A TRON Control 1.5.9 Navigáció füle és az RViz költségtérképe a laborról" loading="lazy"><figcaption>11:58–12:04: a robot megtalálta magát a térképen, a mozgás engedélyezve. Pár perccel később a robot már önállóan haladt.</figcaption></figure><figure><img src="img/d_nav_v3.jpg" alt="RViz: a V3 labortérkép elforgatva, a robot körül piros jelölés" loading="lazy"><figcaption>16:52, TRON Control 1.6.1: a V3 labortérkép az RViz-ben</figcaption></figure></div>
    </div>
 
    <div class="step">
@@ -417,7 +417,7 @@
  <div class="in">
   <h2>Eredmények számokban</h2>
   <div class="res">
-   <div><b>~3 m</b><span>első önálló út, 10 s alatt (12:10)</span></div>
+   <div><b>~3 m</b><span>önálló út 10 s alatt (dec. 15., 12:10); a legelső december 6-án volt</span></div>
    <div><b>4/4</b><span>egymás utáni cél délben, helyben fordulással</span></div>
    <div><b>~7 m</b><span>leghosszabb elért cél az 1.6.2-vel</span></div>
    <div><b><em>0</em></b><span>ütközés az 1.6.2 éles tesztjén; ~46-szor állt meg óvatosságból</span></div>
