@@ -15,7 +15,7 @@
  <div class="in">
   <div>
    <nav class="lang" aria-label="Nyelv / Language / Kieli"><a href="index.html" lang="en">English</a><a href="hu.html" lang="hu" aria-current="page">Magyar</a><a href="fi.html" lang="fi">Suomi</a></nav>
-   <div class="who">Projekt-áttekintő · Morgana · 2026. december 15.</div>
+   <div class="who">Projekt-áttekintő · Molnár Jennifer · 2026. december 15.</div>
    <h1>A TRON1 robot a szimulációból a valódi laborba: önálló út A pontból B pontba</h1>
    <p style="margin-top:16px">Egy LimX TRON1 kerekes-lábas robotnak kell önállóan eljutnia egy kijelölt pontba, előbb a robotikai laborban, később a „Campus Heart” campusterületen. A munka szeptemberben a robot és a dokumentáció megismerésével indult, majd Gazebo-szimulációval folytatódott, és december 15-én a valódi robot először tett meg önállóan egy A→B utat. A rendszer egy saját grafikus vezérlőprogrammal (TRON Control) indítható, így a bemutatóhoz nincs szükség parancssorra.</p>
    <div class="kpis">
@@ -33,8 +33,18 @@
 </header>
 
 <nav class="scroll" aria-label="Fejezetek">
- <a href="#ido">Idővonal</a><a href="#rendszer">Felépítés</a><a href="#algoritmusok">Algoritmusok</a><a href="#biztonsag">Biztonság</a><a href="#nehezsegek">Nehézségek</a><a href="#eszkozok">Eszközök</a><a href="#verziok">Verziók</a><a href="#eredmenyek">Eredmények</a><a href="#campus">Campus Heart</a><a href="#kovetkezo">Következő lépések</a>
+ <a href="#rolam">Magamról</a><a href="#ido">Idővonal</a><a href="#rendszer">Felépítés</a><a href="#algoritmusok">Algoritmusok</a><a href="#biztonsag">Biztonság</a><a href="#nehezsegek">Nehézségek</a><a href="#eszkozok">Eszközök</a><a href="#verziok">Verziók</a><a href="#eredmenyek">Eredmények</a><a href="#campus">Campus Heart</a><a href="#kovetkezo">Következő lépések</a>
 </nav>
+
+<section class="band" id="rolam">
+ <div class="in about">
+  <div>
+   <h2>Magamról és a projektről</h2>
+   <p><b>Molnár Jennifer</b> vagyok, a kecskeméti <b>Neumann János Egyetem</b> végzős <b>mérnökinformatikus</b> hallgatója, <b>mobil- és webalkalmazás-fejlesztő</b> specializáción.</p><p>A <b>Pannónia Ösztöndíjprogram</b> keretében két félévet tanultam cserediákként a finnországi <b>Savonia Egyetemen</b> (Savonia University of Applied Sciences). Most a harmadik félévemet is itt töltöm: <b>szakmai gyakorlaton</b> (internship) dolgozom a TRON1 robottal.</p><p>A gyakorlat célja, hogy a LimX TRON1 kerekes-lábas robot <b>önállóan eljusson A pontból B pontba</b>, előbb a robotikai laborban, aztán a Campus Heartban. Ehhez csatlakoznom kellett a robothoz, térképeket kellett készítenem, ki kellett választanom és meg kellett írnom a helymeghatározás, az útvonaltervezés és a biztonság algoritmusait. Készítettem egy egyszerű vezérlőprogramot is (TRON Control), hogy a bemutatót bárki elindíthassa néhány gombbal.</p>
+  </div>
+  <dl class="facts"><div><dt>Anyaegyetem</dt><dd>Neumann János Egyetem, Kecskemét</dd></div><div><dt>Szak</dt><dd>mérnökinformatikus, végzős · mobil- és webalkalmazás-fejlesztő specializáció</dd></div><div><dt>Csere</dt><dd>Savonia Egyetem (Finnország), 2 félév, Pannónia Ösztöndíjprogram</dd></div><div><dt>Szakmai gyakorlat</dt><dd>3. félév a Savonián · 2026. szeptember – december 18. · TRON1 robot</dd></div><div><dt>Cél</dt><dd>önálló A→B navigáció: labor, majd Campus Heart</dd></div></dl>
+ </div>
+</section>
 
 <section class="band" id="ido">
  <div class="in">
@@ -282,7 +292,7 @@
    <h2>Biztonság rétegekben</h2>
    <p class="lead">A robot 0,3 m/s-nál gyorsabban nem mehet, és csak akkor mozdul, ha minden réteg engedi. A gyári parancsfogadónak nem volt időkorlátja, ezért készült saját híd.</p>
    <div class="layers">
-    <div class="layer"><div><b>Ember a távirányítóval</b><div class="w" style="width:100%"></div></div><div>Végig kézben van; a két kar benyomása vészfék. Minden mozgásos lépést Morgana hagy jóvá.</div></div>
+    <div class="layer"><div><b>Ember a távirányítóval</b><div class="w" style="width:100%"></div></div><div>Végig kézben van; a két kar benyomása vészfék. Minden mozgásos lépést én hagyok jóvá.</div></div>
     <div class="layer"><div><b>■ ÁLLJ gomb</b><div class="w" style="width:88%"></div></div><div>Törli a célt és letiltja a mozgást a TRON Controlban.</div></div>
     <div class="layer"><div><b>Biztonsági híd</b><div class="w" style="width:76%"></div></div><div>0,3 s-os watchdog, sebességkorlát, csak WALK módban és csak ha a robot tudja, hol van. Célonkénti „kerítés”. Ha a robot gyorsabb, mint amit a navigáció valaha kér (&gt;0,4 m/s), lezár.</div></div>
     <div class="layer"><div><b>Akadályfigyelő</b><div class="w" style="width:64%"></div></div><div>A robot körvonalát előre „végighúzza” a tervezett íven; ~10 cm-nél közelebb nem megy. A vakfoltba került tárgyakat 30 s-ig megjegyzi.</div></div>
@@ -386,7 +396,7 @@
   <p class="mute">A többi diák arca elmosva. A videók hang nélkül vannak.</p>
   <div class="vids"><figure><video controls preload="none" playsinline poster="vid/lab_1215_chair.jpg" src="vid/lab_1215_chair.mp4"></video><figcaption>Dec. 15., 13:39: széket tolunk a robot elé</figcaption></figure><figure><video controls preload="none" playsinline poster="vid/lab_1215_evening.jpg" src="vid/lab_1215_evening.mp4"></video><figcaption>Dec. 15., 18:11: esti teszt a laborban (TRON Control 1.6.2)</figcaption></figure></div>
   <h2 style="margin-top:36px">Képek a laborból</h2>
-  <p class="mute">Fotók a robotról és kockák a december 15-i felvételekből. Az esti videón Morgana a távirányítóval vezeti a robotot a székek között, a teszt után.</p>
+  <p class="mute">Fotók a robotról és kockák a december 15-i felvételekből. Az esti videón én vezetem a távirányítóval a robotot a székek között, a teszt után.</p>
   <div class="gal" id="gal">
    <figure><img src="img/p_sensor.jpg" alt="A robot fejrésze kamerával, felül a LiDAR" loading="lazy"><figcaption>A robot „feje”: kamera, felette a LiDAR</figcaption></figure>
    <figure><img src="img/p_body.jpg" alt="A robot teste közelről Savonia-matricával" loading="lazy"><figcaption>Közelről</figcaption></figure>

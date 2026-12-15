@@ -14,7 +14,7 @@
  <div class="in">
   <div>
    <nav class="lang" aria-label="Nyelv / Language / Kieli"><a href="index.html" lang="en">English</a><a href="hu.html" lang="hu">Magyar</a><a href="fi.html" lang="fi" aria-current="page">Suomi</a></nav>
-   <div class="who">Projektin yleiskatsaus · Morgana · 15.12.2026</div>
+   <div class="who">Projektin yleiskatsaus · Jennifer Molnár · 15.12.2026</div>
    <h1>TRON1-robotti simulaatiosta oikeaan laboratorioon: itsenäinen matka pisteestä A pisteeseen B</h1>
    <p style="margin-top:16px">LimX TRON1 -pyöräjalkarobotin pitää päästä itsenäisesti valittuun kohteeseen, ensin robotiikkalaboratoriossa ja myöhemmin Campus Heart -kampusalueella. Työ alkoi syyskuussa robottiin ja dokumentaatioon tutustumisella, jatkui Gazebo-simulaatiolla, ja 15. joulukuuta oikea robotti teki ensimmäisen itsenäisen A→B-matkansa. Koko järjestelmä käynnistyy omasta graafisesta ohjausohjelmasta (TRON Control), joten esittely ei vaadi komentoriviä.</p>
    <div class="kpis">
@@ -32,8 +32,18 @@
 </header>
 
 <nav class="scroll" aria-label="Osiot">
- <a href="#ido">Aikajana</a><a href="#rendszer">Rakenne</a><a href="#algoritmusok">Algoritmit</a><a href="#biztonsag">Turvallisuus</a><a href="#nehezsegek">Haasteet</a><a href="#eszkozok">Työkalut</a><a href="#verziok">Versiot</a><a href="#eredmenyek">Tulokset</a><a href="#campus">Campus Heart</a><a href="#kovetkezo">Seuraavat askeleet</a>
+ <a href="#rolam">Minusta</a><a href="#ido">Aikajana</a><a href="#rendszer">Rakenne</a><a href="#algoritmusok">Algoritmit</a><a href="#biztonsag">Turvallisuus</a><a href="#nehezsegek">Haasteet</a><a href="#eszkozok">Työkalut</a><a href="#verziok">Versiot</a><a href="#eredmenyek">Tulokset</a><a href="#campus">Campus Heart</a><a href="#kovetkezo">Seuraavat askeleet</a>
 </nav>
+
+<section class="band" id="rolam">
+ <div class="in about">
+  <div>
+   <h2>Minusta ja projektista</h2>
+   <p>Olen <b>Jennifer Molnár</b>, viimeisen vuoden <b>tietotekniikan insinööriopiskelija</b> <b>John von Neumann -yliopistosta</b> Kecskemétistä, Unkarista. Erikoistumiseni on <b>mobiili- ja verkkosovelluskehitys</b>.</p><p>Opiskelin kaksi lukukautta vaihto-opiskelijana <b>Savonia-ammattikorkeakoulussa</b> <b>Pannónia-stipendiohjelman</b> kautta. Nyt kolmannella lukukaudellani Savoniassa teen <b>harjoittelua</b> TRON1-robotin parissa.</p><p>Harjoittelun tavoite: LimX TRON1 -pyöräjalkarobotti ajaa <b>itsenäisesti pisteestä A pisteeseen B</b>, ensin robotiikkalaboratoriossa ja sitten Campus Heartissa. Tätä varten minun piti yhdistää robottiin, tehdä karttoja, valita ja kirjoittaa paikannuksen, reitinsuunnittelun ja turvallisuuden algoritmit sekä rakentaa yksinkertainen ohjausohjelma (TRON Control), jotta kuka tahansa voi käynnistää esittelyn muutamalla napilla.</p>
+  </div>
+  <dl class="facts"><div><dt>Kotiyliopisto</dt><dd>John von Neumann -yliopisto, Kecskemét (Unkari)</dd></div><div><dt>Opinnot</dt><dd>tietotekniikan insinööri, viimeinen vuosi · mobiili- ja verkkosovelluskehitys</dd></div><div><dt>Vaihto</dt><dd>Savonia-ammattikorkeakoulu, 2 lukukautta, Pannónia-stipendiohjelma</dd></div><div><dt>Harjoittelu</dt><dd>3. lukukausi Savoniassa · syyskuu – 18.12.2026 · TRON1-robotti</dd></div><div><dt>Tavoite</dt><dd>itsenäinen A→B-navigointi: laboratorio, sitten Campus Heart</dd></div></dl>
+ </div>
+</section>
 
 <section class="band" id="ido">
  <div class="in">
@@ -281,7 +291,7 @@
    <h2>Turvallisuus kerroksittain</h2>
    <p class="lead">Robotti ei saa kulkea yli 0,3 m/s, ja se liikkuu vain, jos jokainen kerros sallii sen. Valmiilla komentovastaanottimella ei ollut aikakatkaisua, joten tehtiin oma silta.</p>
    <div class="layers">
-    <div class="layer"><div><b>Ihminen kaukosäätimen kanssa</b><div class="w" style="width:100%"></div></div><div>Aina kädessä; molempien sauvojen painaminen on hätäjarru. Morgana hyväksyy jokaisen liikeaskeleen.</div></div>
+    <div class="layer"><div><b>Ihminen kaukosäätimen kanssa</b><div class="w" style="width:100%"></div></div><div>Aina kädessä; molempien sauvojen painaminen on hätäjarru. Hyväksyn itse jokaisen liikeaskeleen.</div></div>
     <div class="layer"><div><b>■ SEIS-nappi</b><div class="w" style="width:88%"></div></div><div>Poistaa kohteen ja estää liikkeen TRON Controlissa.</div></div>
     <div class="layer"><div><b>Turvasilta</b><div class="w" style="width:76%"></div></div><div>0,3 s:n vahtikoira, nopeusraja, vain WALK-tilassa ja vain kun robotti tietää, missä se on. Jokaiselle kohteelle oma ”aita”. Jos robotti liikkuu nopeammin kuin navigointi koskaan pyytäisi (&gt;0,4 m/s), se lukittuu.</div></div>
     <div class="layer"><div><b>Estevahti</b><div class="w" style="width:64%"></div></div><div>Se ”vetää” robotin ääriviivan etukäteen suunniteltua kaarta pitkin eikä mene ~10 cm lähemmäs. Katvealueelle joutuneet esineet se muistaa 30 s.</div></div>
@@ -385,7 +395,7 @@
   <p class="mute">Muiden opiskelijoiden kasvot on sumennettu. Videoissa ei ole ääntä.</p>
   <div class="vids"><figure><video controls preload="none" playsinline poster="vid/lab_1215_chair.jpg" src="vid/lab_1215_chair.mp4"></video><figcaption>15.12. klo 13.39: työnnämme tuolin robotin eteen</figcaption></figure><figure><video controls preload="none" playsinline poster="vid/lab_1215_evening.jpg" src="vid/lab_1215_evening.mp4"></video><figcaption>15.12. klo 18.11: iltatesti laboratoriossa (TRON Control 1.6.2)</figcaption></figure></div>
   <h2 style="margin-top:36px">Kuvia laboratoriosta</h2>
-  <p class="mute">Kuvia robotista ja ruutuja 15. joulukuuta kuvatuista videoista. Iltavideolla Morgana ajaa robottia kaukosäätimellä tuolien välissä testin jälkeen.</p>
+  <p class="mute">Kuvia robotista ja ruutuja 15. joulukuuta kuvatuista videoista. Iltavideolla ajan robottia kaukosäätimellä tuolien välissä testin jälkeen.</p>
   <div class="gal" id="gal">
    <figure><img src="img/p_sensor.jpg" alt="Robotin pääosa kameralla, päällä LiDAR" loading="lazy"><figcaption>Robotin ”pää”: kamera ja sen yläpuolella LiDAR</figcaption></figure>
    <figure><img src="img/p_body.jpg" alt="Robotin runko läheltä Savonia-tarralla" loading="lazy"><figcaption>Läheltä</figcaption></figure>
