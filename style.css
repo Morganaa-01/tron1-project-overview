@@ -165,3 +165,7 @@ footer{font-size:14px;color:var(--mute)}
 .flow .t1{font-weight:800;font-size:15px;text-anchor:middle;fill:currentColor}.flow .t2{font-size:12.5px;text-anchor:middle;fill:currentColor;opacity:.75}
 .flow .rl{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;fill:currentColor;opacity:.6}
 .flow .fa{fill:none;stroke:currentColor;stroke-width:1.8}.flow .fa.d{stroke-dasharray:5 4;opacity:.7}
+
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,320px));gap:16px;margin:12px 0 8px}
+.vids video{width:100%;aspect-ratio:9/16;background:#000;border-radius:12px;display:block}
+.vids figcaption{font-size:14px;color:var(--mute);margin-top:6px}
