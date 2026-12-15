@@ -320,3 +320,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .statem .s1{font-weight:800;font-size:16px;text-anchor:middle;fill:currentColor}.statem .s2{font-size:12.5px;text-anchor:middle;fill:currentColor;opacity:.75}
 .statem .s3{font-size:12.5px;fill:currentColor}.statem .s3.rr{fill:var(--red)}.statem .s3.ok{fill:#2fbf71;font-weight:800;font-size:16px}
 .statem .sa{fill:none;stroke:currentColor;stroke-width:1.7}.statem .sa.r{stroke:var(--red)}.statem .sa.b{stroke-dasharray:5 4;opacity:.7}
+
+.tcshots{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}
+.tcshots figure{margin:0}.tcshots img{width:100%;border-radius:8px;border:1px solid var(--line)}
+.tcshots figcaption{font-size:13.5px;color:var(--mute);margin-top:4px}
+.tcshots figure:first-child{grid-column:1/-1}
+@media(max-width:700px){.tcshots{grid-template-columns:1fr}}
