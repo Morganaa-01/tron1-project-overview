@@ -32,7 +32,7 @@
 </header>
 
 <nav class="scroll" aria-label="Sections">
- <a href="#rolam">About</a><a href="#ido">Timeline</a><a href="#rendszer">Architecture</a><a href="#algoritmusok">Algorithms</a><a href="#biztonsag">Safety</a><a href="#nehezsegek">Challenges</a><a href="#eszkozok">Tools</a><a href="#verziok">Versions</a><a href="#eredmenyek">Results</a><a href="#campus">Campus Heart</a><a href="#kovetkezo">Next steps</a>
+ <a href="#rolam">About</a><a href="#ido">Timeline</a><a href="#rendszer">Architecture</a><a href="#algoritmusok">Algorithms</a><a href="#tron-control">TRON Control</a><a href="#biztonsag">Safety</a><a href="#nehezsegek">Challenges</a><a href="#eszkozok">Tools</a><a href="#verziok">Versions</a><a href="#eredmenyek">Results</a><a href="#campus">Campus Heart</a><a href="#kovetkezo">Next steps</a>
 </nav>
 
 <section class="band" id="rolam">
@@ -282,6 +282,19 @@
   <div class="algg"><h3>Testing</h3><div class="algs">
    <div class="alg"><div class="t">Simulator and automatic tests</div><code>tron_sim.py · make_campus_map.py</code><div class="w">I can try navigation without the robot.</div><div class="h"><b>How:</b> A 2D simulator that I use at home. It calculates a virtual LiDAR image on the map with ray casting and moves the robot with the same speed rules as the bridge. Test cases (chair pushed in, narrow gap, forbidden goal) run automatically and write a JSON report. I make the Campus map from the collision boxes of the Gazebo world, so the two maps are always the same.</div><div class="n"><b>Numbers:</b> 8 test cases · 8/8 passed with 1.6.2</div></div>
   </div></div>
+ </div>
+</section>
+
+<section class="band" id="tron-control" style="background:var(--panel)">
+ <div class="in">
+  <h2>How TRON Control works</h2>
+  <p class="lead">TRON Control is my own desktop program (Python + Tkinter) on the Dell. It hides the command line: every step is a numbered button. In the background it starts and stops the ROS programs on the robot over SSH.</p>
+  <h3 style="margin-top:24px">The demo in 8 buttons</h3>
+  <ol class="tcsteps"><li><b>① Connection</b><span>check the robot, sync the clock</span></li><li><b>② ROS master</b><span>start ROS on the robot</span></li><li><b>③ LiDAR</b><span>start the sensor</span></li><li><b>Start navigation</b><span>choose site and mode (~20 s, the robot does not move)</span></li><li><b>Point A</b><span>in RViz: 2D Pose Estimate, the robot finds its exact position</span></li><li><b>⑤ Enable motion</b><span>safety question, then max 0.3 m/s</span></li><li><b>Point B</b><span>in RViz: 2D Nav Goal, the robot drives</span></li><li><b>⑥ Stop</b><span>stops everything the program started</span></li></ol>
+  <div class="grid2" style="margin-top:28px">
+   <div><h3>The tabs</h3><div class="tools tcTabs"><div class="tool"><b>Robot • mapping</b><span>connection check, clock sync, ROS master, LiDAR, mapping with FAST-LIO</span></div><div class="tool"><b>Navigation • A→B</b><span>site (Lab / Campus), real robot or simulation, localization, enable motion, ■ STOP</span></div><div class="tool"><b>Data • checks</b><span>robot survey, point cloud → 2D map converter, tests</span></div><div class="tool"><b>Simulation • Gazebo</b><span>starts the robot in Gazebo, Campus Heart world</span></div><div class="tool"><b>Live proximity monitor</b><span>shows live how close the nearest obstacles are</span></div></div></div>
+   <div><h3>Under the hood</h3><ul><li>Button colours show the state: yellow in progress, green done, red error.</li><li>The “What is happening now?” panel shows every layer in plain words: odometry, localization, path, motion, obstacle guard, bridge.</li><li>Every step is logged, and during navigation a “black box” recording is saved (max 500 MB) for finding errors later.</li><li>When I close the window, the program stops everything it started.</li><li>Every version installs next to the old one, so I can always go back. The interface is in English and Hungarian.</li></ul></div>
+  </div>
  </div>
 </section>
 

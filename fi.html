@@ -32,7 +32,7 @@
 </header>
 
 <nav class="scroll" aria-label="Osiot">
- <a href="#rolam">Minusta</a><a href="#ido">Aikajana</a><a href="#rendszer">Rakenne</a><a href="#algoritmusok">Algoritmit</a><a href="#biztonsag">Turvallisuus</a><a href="#nehezsegek">Haasteet</a><a href="#eszkozok">Työkalut</a><a href="#verziok">Versiot</a><a href="#eredmenyek">Tulokset</a><a href="#campus">Campus Heart</a><a href="#kovetkezo">Seuraavat askeleet</a>
+ <a href="#rolam">Minusta</a><a href="#ido">Aikajana</a><a href="#rendszer">Rakenne</a><a href="#algoritmusok">Algoritmit</a><a href="#tron-control">TRON Control</a><a href="#biztonsag">Turvallisuus</a><a href="#nehezsegek">Haasteet</a><a href="#eszkozok">Työkalut</a><a href="#verziok">Versiot</a><a href="#eredmenyek">Tulokset</a><a href="#campus">Campus Heart</a><a href="#kovetkezo">Seuraavat askeleet</a>
 </nav>
 
 <section class="band" id="rolam">
@@ -282,6 +282,19 @@
   <div class="algg"><h3>Testaus</h3><div class="algs">
    <div class="alg"><div class="t">Simulaattori ja automaattitestit</div><code>tron_sim.py · make_campus_map.py</code><div class="w">Voin kokeilla navigointia ilman robottia.</div><div class="h"><b>Miten:</b> Kotona toimiva 2D-simulaattori: lasken kartalle virtuaalisen LiDAR-kuvan säteenseurannalla (ray casting) ja liikutan robottia sillan nopeussäännöillä. Valmiiksi kirjoitetut tapaukset (tuoli työnnetään eteen, kapea rako, kielletty kohde) ajetaan automaattisesti JSON-raportin kanssa. Kampuksen kartta luodaan Gazebo-maailman törmäyslaatikoista, joten ne eivät voi erota toisistaan.</div><div class="n"><b>Luvut:</b> 8 testitapausta · 8/8 onnistui versiolla 1.6.2</div></div>
   </div></div>
+ </div>
+</section>
+
+<section class="band" id="tron-control" style="background:var(--panel)">
+ <div class="in">
+  <h2>Miten TRON Control toimii</h2>
+  <p class="lead">TRON Control on oma työpöytäohjelmani (Python + Tkinter) Dellillä. Se piilottaa komentorivin: jokainen vaihe on numeroitu painike. Taustalla se käynnistää ja pysäyttää robotin ROS-ohjelmat SSH:n kautta.</p>
+  <h3 style="margin-top:24px">Esittely 8 painalluksella</h3>
+  <ol class="tcsteps"><li><b>① Yhteys</b><span>robotin tarkistus, kellon synkronointi</span></li><li><b>② ROS master</b><span>ROSin käynnistys robotissa</span></li><li><b>③ LiDAR</b><span>anturin käynnistys</span></li><li><b>Navigoinnin käynnistys</b><span>paikka ja tila (~20 s, robotti ei liiku)</span></li><li><b>Piste A</b><span>RViz: 2D Pose Estimate, robotti löytää tarkan sijaintinsa</span></li><li><b>⑤ Liikkeen salliminen</b><span>turvakysymys, sitten max 0,3 m/s</span></li><li><b>Piste B</b><span>RViz: 2D Nav Goal, robotti lähtee liikkeelle</span></li><li><b>⑥ Pysäytys</b><span>pysäyttää kaiken, minkä ohjelma käynnisti</span></li></ol>
+  <div class="grid2" style="margin-top:28px">
+   <div><h3>Välilehdet</h3><div class="tools tcTabs"><div class="tool"><b>Robotti • kartoitus</b><span>yhteyden tarkistus, kellon synkronointi, ROS master, LiDAR, kartoitus FAST-LIOlla</span></div><div class="tool"><b>Navigointi • A→B</b><span>paikka (Laboratorio / Kampus), oikea robotti tai simulaatio, paikannus, liikkeen salliminen, ■ SEIS</span></div><div class="tool"><b>Data • tarkistukset</b><span>robotin tietojen kartoitus, pistepilvi → 2D-kartta -muunnin, testit</span></div><div class="tool"><b>Simulaatio • Gazebo</b><span>käynnistää robotin Gazebossa, Campus Heart -maailma</span></div><div class="tool"><b>Läheisyysnäkymä</b><span>näyttää reaaliajassa, kuinka lähellä lähimmät esteet ovat</span></div></div></div>
+   <div><h3>Taustalla</h3><ul><li>Painikkeen väri näyttää tilan: keltainen käynnissä, vihreä valmis, punainen virhe.</li><li>”Mitä nyt tapahtuu?” -paneeli näyttää jokaisen kerroksen selkokielellä: odometria, paikannus, reitti, liike, estevahti, silta.</li><li>Jokainen vaihe kirjataan lokiin, ja navigoinnin aikana tallentuu ”musta laatikko” (max 500 Mt) virheiden etsimistä varten.</li><li>Kun suljen ikkunan, ohjelma pysäyttää kaiken, minkä se käynnisti.</li><li>Jokainen versio asentuu vanhan viereen, joten voin aina palata takaisin. Käyttöliittymä on englanniksi ja unkariksi.</li></ul></div>
+  </div>
  </div>
 </section>
 

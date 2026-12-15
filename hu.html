@@ -33,7 +33,7 @@
 </header>
 
 <nav class="scroll" aria-label="Fejezetek">
- <a href="#rolam">Magamról</a><a href="#ido">Idővonal</a><a href="#rendszer">Felépítés</a><a href="#algoritmusok">Algoritmusok</a><a href="#biztonsag">Biztonság</a><a href="#nehezsegek">Nehézségek</a><a href="#eszkozok">Eszközök</a><a href="#verziok">Verziók</a><a href="#eredmenyek">Eredmények</a><a href="#campus">Campus Heart</a><a href="#kovetkezo">Következő lépések</a>
+ <a href="#rolam">Magamról</a><a href="#ido">Idővonal</a><a href="#rendszer">Felépítés</a><a href="#algoritmusok">Algoritmusok</a><a href="#tron-control">TRON Control</a><a href="#biztonsag">Biztonság</a><a href="#nehezsegek">Nehézségek</a><a href="#eszkozok">Eszközök</a><a href="#verziok">Verziók</a><a href="#eredmenyek">Eredmények</a><a href="#campus">Campus Heart</a><a href="#kovetkezo">Következő lépések</a>
 </nav>
 
 <section class="band" id="rolam">
@@ -283,6 +283,19 @@
   <div class="algg"><h3>Tesztelés</h3><div class="algs">
    <div class="alg"><div class="t">Szimulátor és automatikus tesztek</div><code>tron_sim.py · make_campus_map.py</code><div class="w">Robot nélkül is kipróbálom a navigációt.</div><div class="h"><b>Hogyan:</b> Otthoni 2D szimulátor: sugárkövetéssel (ray casting) számolok egy virtuális LiDAR-képet a térképen, és a robotot a híd sebességszabályaival mozgatom. Előre megírt esetek (szék elé tolva, szűk rés, tiltott cél) futnak le automatikusan, JSON-jelentéssel. A Campus térképét a Gazebo-világ ütközési dobozaiból generálom, így a kettő nem térhet el.</div><div class="n"><b>Számok:</b> 8 teszteset · 8/8 sikeres az 1.6.2-vel</div></div>
   </div></div>
+ </div>
+</section>
+
+<section class="band" id="tron-control" style="background:var(--panel)">
+ <div class="in">
+  <h2>Hogyan működik a TRON Control</h2>
+  <p class="lead">A TRON Control a saját asztali programom (Python + Tkinter) a Dellen. Elrejti a parancssort: minden lépés egy számozott gomb. A háttérben SSH-n keresztül indítja és állítja le a ROS-programokat a roboton.</p>
+  <h3 style="margin-top:24px">A bemutató 8 gombnyomásban</h3>
+  <ol class="tcsteps"><li><b>① Kapcsolat</b><span>a robot ellenőrzése, óraszinkron</span></li><li><b>② ROS-központ</b><span>a ROS indítása a roboton</span></li><li><b>③ LiDAR</b><span>a szenzor indítása</span></li><li><b>Navigáció indítása</b><span>helyszín és üzemmód (~20 s, a robot nem mozdul)</span></li><li><b>A pont</b><span>RViz: 2D Pose Estimate, a robot megkeresi a pontos helyét</span></li><li><b>⑤ Mozgás engedélyezése</b><span>biztonsági kérdés, utána max 0,3 m/s</span></li><li><b>B pont</b><span>RViz: 2D Nav Goal, a robot elindul</span></li><li><b>⑥ Leállítás</b><span>mindent leállít, amit a program indított</span></li></ol>
+  <div class="grid2" style="margin-top:28px">
+   <div><h3>A fülek</h3><div class="tools tcTabs"><div class="tool"><b>Robot • térképezés</b><span>kapcsolat ellenőrzése, óraszinkron, ROS-központ, LiDAR, térképezés FAST-LIO-val</span></div><div class="tool"><b>Navigáció • A→B</b><span>helyszín (Labor / Campus), valódi robot vagy szimuláció, helymeghatározás, mozgás engedélyezése, ■ ÁLLJ</span></div><div class="tool"><b>Adatok • ellenőrzés</b><span>a robot adatainak felmérése, pontfelhő → 2D térkép átalakító, tesztek</span></div><div class="tool"><b>Szimuláció • Gazebo</b><span>a robot indítása Gazebóban, Campus Heart világ</span></div><div class="tool"><b>Élő közelségfigyelő</b><span>élőben mutatja, milyen közel vannak a legközelebbi akadályok</span></div></div></div>
+   <div><h3>A háttérben</h3><ul><li>A gombok színe mutatja az állapotot: sárga folyamatban, zöld kész, piros hiba.</li><li>A „Mi történik most?” panel minden réteget egyszerű szavakkal mutat: odometria, helymeghatározás, útvonal, haladás, akadályfigyelő, híd.</li><li>Minden lépés naplózódik, navigáció közben pedig „fekete doboz” felvétel készül (max. 500 MB), hogy a hibákat utólag is meg lehessen keresni.</li><li>Az ablak bezárásakor a program mindent leállít, amit ő indított.</li><li>Minden verzió a régi mellé települ, így mindig vissza lehet lépni. A felület angolul és magyarul is elérhető.</li></ul></div>
+  </div>
  </div>
 </section>
 

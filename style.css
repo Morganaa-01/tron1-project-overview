@@ -177,3 +177,13 @@ footer{font-size:14px;color:var(--mute)}
 .facts dt{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:700}
 .facts dd{margin:2px 0 0;font-weight:500}
 @media(max-width:820px){.about{grid-template-columns:1fr}}
+
+.tcsteps{list-style:none;counter-reset:s;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tcsteps li{counter-increment:s;background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:10px;padding:10px 12px 12px;position:relative}
+.tcsteps li::before{content:counter(s);position:absolute;top:8px;right:10px;font:800 22px "Red Hat Display",sans-serif;color:var(--line)}
+.tcsteps li:nth-child(6){border-top-color:var(--red)}
+.tcsteps b{display:block;font:800 16px "Red Hat Display",sans-serif;padding-right:22px}.tcsteps span{font-size:14px;color:var(--mute)}
+.tcTabs{grid-template-columns:1fr !important}
+@media(max-width:820px){.tcsteps{grid-template-columns:1fr 1fr}}
+.tcTabs .tool{background:var(--bg)}.tool b{display:block}
+.tcsteps li::before{content:none}
