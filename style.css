@@ -332,3 +332,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .about .facts{margin-top:18px}
 .about .aside{position:sticky;top:70px}
 @media(max-width:820px){.about .aside{position:static;max-width:420px}}
+.sees{margin-top:18px;padding:14px 18px;border:1px solid var(--line,#ddd);border-radius:12px;background:rgba(127,127,127,.06)}
+.sees h3{margin:0 0 8px;font-size:1.02rem}.sees ul{margin:0;padding-left:18px}.sees li{margin:4px 0;line-height:1.45}
+.sense3d svg{min-width:720px}
