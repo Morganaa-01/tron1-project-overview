@@ -326,3 +326,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .tcshots figcaption{font-size:13.5px;color:var(--mute);margin-top:4px}
 .tcshots figure:first-child{grid-column:1/-1}
 @media(max-width:700px){.tcshots{grid-template-columns:1fr}}
+
+.about .me{margin:0 0 16px}.about .me img{width:100%;max-height:520px;object-fit:cover;object-position:center 30%;border-radius:12px}
+.about .me figcaption{font-size:13.5px;color:var(--mute);margin-top:4px}
