@@ -140,20 +140,45 @@
     <div><h3><span class="tag">real</span>How to make the robot move</h3>
      <ul><li>The robot's motion controller gets commands over the network (WebSocket). First I had to find this out.</li>
      <li>Four times the robot did not move at all. On the fifth try (0.3 m/s) it drove about 37 cm. The reason: it does not start below 0.1 m/s, and the controller's clock is 234 s wrong.</li>
-     <li>I wrote a safe “bridge” program and my own localizer, because the stock one did not work with the small lab map.</li>
-     <li>In the evening at home I made a 2D simulator with automatic tests: 5/5 cases passed.</li></ul></div>
+     <li>I wrote a safe “bridge” program and my own localizer, because the stock one did not work with the small lab map.</li></ul></div>
     <div class="ph"><figure><img src="img/lab_1215.jpg" alt="2D map of the lab with a red mark at the robot's start position" loading="lazy"><figcaption>Full lab map (15 Dec): the black blobs are furniture</figcaption></figure></div>
    </div>
 
    <div class="step">
-    <div class="d">15 Dec<small>breakthrough</small></div>
-    <div><h3><span class="tag">real</span>Many autonomous trips, and a lot to learn in one day</h3>
+    <div class="d">14 Dec, evening<small>at home</small></div>
+    <div><h3><span class="tag sim">simulation</span>Simulator, obstacle guard and planning map</h3>
+     <ul><li>A 2D simulator with automatic tests: 5/5 cases passed.</li>
+     <li>The scan decoder reads the Livox data itself, so it is faster and needs no extra package.</li>
+     <li>A planning map with virtual walls, and the first version of the obstacle guard between the planner and the bridge.</li></ul></div>
+    <div class="ph"></div>
+   </div>
+
+   <div class="step">
+    <div class="d">15 Dec, midday<small>first runs</small></div>
+    <div><h3><span class="tag">real</span>Autonomous runs on the lab map</h3>
      <ul><li><b>12:10</b> first autonomous A→B of the day on the new map: about 3 m at 0.3 m/s, with steering. The 3 m safety fence stopped it exactly.</li>
      <li><b>13:26–13:28</b> four goals in a row worked (3.6 / 2.2 / 5.9 / 6.2 m), with turning on the spot.</li>
-     <li><b>13:29</b> we pushed a chair in front of the robot. It was in the LiDAR's 45 cm blind spot, so it “disappeared”, and the robot drove towards it. Because of this I added the obstacle memory.</li>
-     <li><b>Afternoon</b> a new lab map. The furniture was shown as solid blobs, so many places looked the same to the robot. The V3 map uses only the outlines.</li>
+     <li><b>13:29</b> we pushed a chair in front of the robot. It was in the LiDAR's 45 cm blind spot, so it “disappeared”, and the robot drove towards it. Because of this I added the obstacle memory.</li></ul></div>
+    <div class="ph two"><figure><img src="img/d_nav_stop.jpg" alt="The TRON Control 1.5.9 Navigation tab and the RViz costmap of the lab" loading="lazy"><figcaption>11:58–12:04: the robot found its position on the map and motion was turned on. A few minutes later the robot drove on its own.</figcaption></figure><figure><img src="img/a_05.jpg" alt="The robot behind an office chair in the lab" loading="lazy"><figcaption>Among chairs in the lab</figcaption></figure></div>
+   </div>
+
+   <div class="step">
+    <div class="d">15 Dec, afternoon<small>new maps</small></div>
+    <div><h3><span class="tag">real</span>Three new lab maps, until one was good enough</h3>
+     <ul><li><b>13:53</b> a full-room map (8.8 million points). The furniture was shown as solid blobs, so many places looked the same to the robot.</li>
+     <li><b>15:33</b> map V2: a person walking next to the robot during mapping ended up in the map, so there was almost no free path.</li>
+     <li><b>15:57</b> map V3 with nobody near the robot and the chairs pushed in: 10.6 m² reachable. The localizer now uses only the outlines.</li>
+     <li><b>16:08–16:12</b> a goal was rejected because a virtual wall was too close to the start. I moved it 0.3 m out onto the real wall.</li></ul></div>
+    <div class="ph"><figure><img src="img/a_02.jpg" alt="The robot in front of the lab door" loading="lazy"><figcaption>The lab, 15 Dec</figcaption></figure></div>
+   </div>
+
+   <div class="step">
+    <div class="d">15 Dec, evening<small>live tests</small></div>
+    <div><h3><span class="tag">real</span>Live tests of versions 1.6.1 and 1.6.2</h3>
+     <ul><li><b>17:00–17:02</b> 1.6.1: 3 of 4 goals reached. A wheel touched a chair leg that was in the LiDAR blind spot, so I made the obstacle memory stronger.</li>
+     <li>After a fast drive with the remote, version 1.6.2 now locks motion above 0.4 m/s.</li>
      <li><b>17:54–18:13</b> live test of 1.6.2: 0 collisions, it reached goals of 1.7 m and ~7 m. In tight places it stops instead.</li></ul></div>
-    <div class="ph two"><figure><img src="img/a_05.jpg" alt="The robot behind an office chair in the lab" loading="lazy"><figcaption>Among chairs in the lab</figcaption></figure><figure><img src="img/a_02.jpg" alt="The robot in front of the lab door" loading="lazy"><figcaption>The lab, 15 Dec</figcaption></figure><figure><img src="img/d_nav_stop.jpg" alt="The TRON Control 1.5.9 Navigation tab and the RViz costmap of the lab" loading="lazy"><figcaption>11:58–12:04: the robot found its position on the map and motion was turned on. A few minutes later the robot drove on its own.</figcaption></figure><figure><img src="img/d_nav_v3.jpg" alt="RViz: the rotated V3 lab map with a red marker around the robot" loading="lazy"><figcaption>16:52, TRON Control 1.6.1: the V3 lab map in RViz</figcaption></figure></div>
+    <div class="ph"><figure><img src="img/d_nav_v3.jpg" alt="RViz: the rotated V3 lab map with a red marker around the robot" loading="lazy"><figcaption>16:52, TRON Control 1.6.1: the V3 lab map in RViz</figcaption></figure></div>
    </div>
 
    <div class="step">

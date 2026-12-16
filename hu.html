@@ -141,20 +141,45 @@
     <div><h3><span class="tag">valódi</span>Megvan, hogyan lehet a robotot mozgatni</h3>
      <ul><li>A robot mozgásvezérlője hálózaton fogad parancsokat (WebSocket). Ezt meg kellett találni.</li>
      <li>Négy próbálkozásra a robot meg sem mozdult. Az ötödiknél (0,3 m/s) ment kb. 37 cm-t: kiderült, hogy 0,1 m/s alatt el sem indul, és a vezérlő órája 234 s-mal el van csúszva.</li>
-     <li>Saját, biztonságos „híd” program készült, és saját helymeghatározó, mert a gyári nem boldogult a kis labortérképpel.</li>
-     <li>Este otthon: 2D szimulátor automatikus tesztekkel, 5/5 eset sikeres.</li></ul></div>
+     <li>Saját, biztonságos „híd” program készült, és saját helymeghatározó, mert a gyári nem boldogult a kis labortérképpel.</li></ul></div>
     <div class="ph"><figure><img src="img/lab_1215.jpg" alt="A labor 2D térképe, piros jellel a robot kezdőhelyén" loading="lazy"><figcaption>Teljes labortérkép (dec. 15.): a fekete foltok bútorok</figcaption></figure></div>
    </div>
 
    <div class="step">
-    <div class="d">Dec. 15<small>áttörés</small></div>
-    <div><h3><span class="tag">valódi</span>Sok önálló út és sok tanulság egy nap alatt</h3>
+    <div class="d">Dec. 14., este<small>otthon</small></div>
+    <div><h3><span class="tag sim">szimuláció</span>Szimulátor, akadályfigyelő és tervezőtérkép</h3>
+     <ul><li>2D szimulátor automatikus tesztekkel: 5/5 eset sikeres.</li>
+     <li>A szkennelés-dekóder maga olvassa a Livox-adatot, így gyorsabb, és nem kell hozzá külön csomag.</li>
+     <li>Tervezőtérkép virtuális falakkal, és az akadályfigyelő első változata a tervező és a híd között.</li></ul></div>
+    <div class="ph"></div>
+   </div>
+
+   <div class="step">
+    <div class="d">Dec. 15., délben<small>első menetek</small></div>
+    <div><h3><span class="tag">valódi</span>Önálló menetek a labortérképen</h3>
      <ul><li><b>12:10</b> a nap első önálló A→B útja az új térképen: kb. 3 m, 0,3 m/s, kormányozva. A 3 m-es biztonsági kerítés pontosan megállította.</li>
      <li><b>13:26–13:28</b> négy egymás utáni cél sikerült (3,6 / 2,2 / 5,9 / 6,2 m), helyben fordulással.</li>
-     <li><b>13:29</b> egy elé tolt szék a LiDAR 45 cm-es vakfoltjába került és „eltűnt”; a robot nekiindult. Ebből lett az akadály-memória.</li>
-     <li><b>Délután</b> új labortérkép: a bútorok tömör foltként szerepeltek, ezért a robot sok helyen „otthon érezte magát”. A V3 térkép már csak a körvonalakat használja.</li>
+     <li><b>13:29</b> egy elé tolt szék a LiDAR 45 cm-es vakfoltjába került és „eltűnt”; a robot nekiindult. Ebből lett az akadály-memória.</li></ul></div>
+    <div class="ph two"><figure><img src="img/d_nav_stop.jpg" alt="A TRON Control 1.5.9 Navigáció füle és az RViz költségtérképe a laborról" loading="lazy"><figcaption>11:58–12:04: a robot megtalálta magát a térképen, a mozgás engedélyezve. Pár perccel később a robot már önállóan haladt.</figcaption></figure><figure><img src="img/a_05.jpg" alt="A robot egy irodai szék mögött a laborban" loading="lazy"><figcaption>Székek között a laborban</figcaption></figure></div>
+   </div>
+
+   <div class="step">
+    <div class="d">Dec. 15., délután<small>új térképek</small></div>
+    <div><h3><span class="tag">valódi</span>Három új labortérkép, amíg egy elég jó lett</h3>
+     <ul><li><b>13:53</b> teljes termet lefedő térkép (8,8 millió pont). A bútorok tömör foltként szerepeltek, ezért sok hely egyformának tűnt a robotnak.</li>
+     <li><b>15:33</b> V2 térkép: a térképezés alatt a robot mellett sétáló ember bekerült a térképbe, így alig maradt szabad útvonal.</li>
+     <li><b>15:57</b> V3 térkép úgy, hogy senki nem állt a robot közelében, és a székeket betoltuk: 10,6 m² elérhető. A helymeghatározó már csak a körvonalakat használja.</li>
+     <li><b>16:08–16:12</b> a rendszer elutasított egy célt, mert egy virtuális fal túl közel volt a kezdőponthoz. 0,3 m-rel kijjebb toltam, a valódi falra.</li></ul></div>
+    <div class="ph"><figure><img src="img/a_02.jpg" alt="A robot a labor ajtaja előtt" loading="lazy"><figcaption>A labor, dec. 15.</figcaption></figure></div>
+   </div>
+
+   <div class="step">
+    <div class="d">Dec. 15., este<small>éles tesztek</small></div>
+    <div><h3><span class="tag">valódi</span>Az 1.6.1 és az 1.6.2 éles tesztje</h3>
+     <ul><li><b>17:00–17:02</b> 1.6.1: 4 célból 3 sikerült. Egy kerék hozzáért egy székláb­hoz, amely a LiDAR vakfoltjában volt, ezért megerősítettem az akadály-memóriát.</li>
+     <li>Egy távirányítós gyors menet után az 1.6.2 már 0,4 m/s felett lezárja a mozgást.</li>
      <li><b>17:54–18:13</b> az 1.6.2 éles tesztje: 0 ütközés, 1,7 m és ~7 m-es cél elérve; szűk helyen inkább megáll.</li></ul></div>
-    <div class="ph two"><figure><img src="img/a_05.jpg" alt="A robot egy irodai szék mögött a laborban" loading="lazy"><figcaption>Székek között a laborban</figcaption></figure><figure><img src="img/a_02.jpg" alt="A robot a labor ajtaja előtt" loading="lazy"><figcaption>A labor, dec. 15.</figcaption></figure><figure><img src="img/d_nav_stop.jpg" alt="A TRON Control 1.5.9 Navigáció füle és az RViz költségtérképe a laborról" loading="lazy"><figcaption>11:58–12:04: a robot megtalálta magát a térképen, a mozgás engedélyezve. Pár perccel később a robot már önállóan haladt.</figcaption></figure><figure><img src="img/d_nav_v3.jpg" alt="RViz: a V3 labortérkép elforgatva, a robot körül piros jelölés" loading="lazy"><figcaption>16:52, TRON Control 1.6.1: a V3 labortérkép az RViz-ben</figcaption></figure></div>
+    <div class="ph"><figure><img src="img/d_nav_v3.jpg" alt="RViz: a V3 labortérkép elforgatva, a robot körül piros jelölés" loading="lazy"><figcaption>16:52, TRON Control 1.6.1: a V3 labortérkép az RViz-ben</figcaption></figure></div>
    </div>
 
    <div class="step">
