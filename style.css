@@ -329,3 +329,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 .about .me{margin:0 0 16px}.about .me img{width:100%;height:auto;border-radius:12px}
 .about .me figcaption{font-size:13.5px;color:var(--mute);margin-top:4px}
+.about .facts{margin-top:18px}
+.about .aside{position:sticky;top:70px}
+@media(max-width:820px){.about .aside{position:static;max-width:420px}}
