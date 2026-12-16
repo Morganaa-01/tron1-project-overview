@@ -21,7 +21,7 @@
     <div class="kpi"><b>6 Dec</b><span>first real autonomous A→B trip, about 3 m</span></div>
     <div class="kpi"><b>~7 m</b><span>longest goal reached in the lab</span></div>
     <div class="kpi"><b><em>0</em></b><span>collisions in the live 1.6.2 test</span></div>
-    <div class="kpi"><b>1.2→1.6.2</b><span>TRON Control versions since 26 Oct</span></div>
+    <div class="kpi"><b>1.2→1.6.4</b><span>TRON Control versions since 26 Oct</span></div>
    </div>
   </div>
   <div class="pics">
@@ -183,9 +183,24 @@
    </div>
 
    <div class="step">
-    <div class="d">16–18 Dec<small>Campus Heart</small></div>
+    <div class="d">16 Dec<small>lab, 1.6.3–1.6.4</small></div>
+    <div><h3><span class="tag">real</span>Narrow spaces and notifications: versions 1.6.3 and 1.6.4</h3>
+     <ul><li>Campus Heart was closed because of a graduation ceremony, so I tested in the lab again.</li>
+     <li><b>13:13–14:45</b> version 1.6.2: 13 goals reached, each 5–7 m away. But in the narrow lane between the lockers and the chairs the robot got stuck, and sometimes it could not turn.</li>
+     <li>So I made two navigation modes. <b>Normal</b> keeps at least 10 cm between the robot and an obstacle, <b>Narrow</b> about 8 cm and turns more slowly. One switch in TRON Control changes it.</li>
+     <li>If the robot can go neither forward nor turn for 3 s and the space behind it is free, it backs out about 25 cm and plans again.</li>
+     <li>Pop-up notifications with a sound, like a robot vacuum cleaner: goal reached, stuck, cannot turn, backing out, no path, position lost, low battery. Since 1.6.4 every text is in Hungarian and English.</li>
+     <li>Simulation of 1.6.3: 12 of 13 test cases passed. In a lane of about 85 cm between lockers and chairs, Normal mode stops safely and Narrow mode gets through. A slalom between 3 boxes in Narrow mode does not work yet. I will fix it in the next version.</li>
+     <li><b>15:39–15:53</b> 1.6.3 on the real robot: the “stuck” notification came at 15:40, as planned. In Narrow mode the robot reached 2 more goals.</li>
+     <li><b>16:03–16:19</b> 1.6.4, Narrow mode: 4 goals reached, there and back, about 7 m each. At 16:08 the real robot backed out by itself for the first time. Close to the lockers it sometimes hesitated.</li>
+     <li>In total the robot reached 20 goals in the lab today. Every drive is saved in the black box (rosbag).</li></ul></div>
+    <div class="ph"><figure><img src="img/p_popup_163.jpg" alt="TRON Control notification: the robot is stuck" loading="lazy"><figcaption>15:40, version 1.6.3: the robot has been standing for 8 s, so TRON Control tells me what to do. Since 1.6.4 the message is in both languages.</figcaption></figure></div>
+   </div>
+
+   <div class="step">
+    <div class="d">17–18 Dec<small>Campus Heart</small></div>
     <div><h3><span class="tag plan">plan</span>Campus Heart trial and handover</h3>
-     <ul><li>Testing the finished Campus Heart map with the real robot, with the glass surfaces as keep-out zones.</li><li>The first autonomous A→B trip in Campus Heart, with the same program as in the lab: on the evening of 16 December or on 17 December.</li><li>Handover: documentation and demo. My contract ends on 18 December.</li></ul></div>
+     <ul><li>Testing the finished Campus Heart map with the real robot, with the glass surfaces as keep-out zones.</li><li>The first autonomous A→B trip in Campus Heart, with the same program as in the lab: on 17 December (on 16 December there was a graduation ceremony there).</li><li>Handover: documentation and demo. My contract ends on 18 December.</li></ul></div>
    </div>
 
   </div>
@@ -435,7 +450,7 @@
 <section class="band" id="verziok" style="background:var(--panel)">
  <div class="in">
   <h2>How TRON Control evolved</h2>
-  <p class="lead">Each new version installs next to the old one, so I can always go back. Current version: <b>1.6.2</b>.</p>
+  <p class="lead">Each new version installs next to the old one, so I can always go back. Current version: <b>1.6.4</b>.</p>
   <div class="vers" id="vers"></div>
  </div>
 </section>
@@ -467,7 +482,7 @@
    <ul>
     <li>The program has “sites”: <b>Lab</b> and <b>Campus</b>, each with its own map, keep-out zones and start point.</li>
     <li>The Campus Heart map is done: a 2D map edited from the point cloud, with virtual walls. The Gazebo simulation is built on it too.</li>
-    <li>The autonomous tests with the real robot in Campus Heart will be on the evening of 16 December or on 17 December. Until now there was no free time slot: when I could test, the lab was always busy or the university was already closed (and on 15 Dec there was a celebration in Campus Heart).</li>
+    <li>The autonomous tests with the real robot in Campus Heart will be on 17 December. Until now there was no free time slot: when I could test, the lab was always busy or the university was already closed (on 15 Dec there was a celebration and on 16 Dec a graduation ceremony in Campus Heart).</li>
     <li>In the large open space, I expect glass surfaces and longer distances to be the new challenges.</li>
    </ul>
    <a class="vid" href="https://youtu.be/8qie8q1bnBw" target="_blank" rel="noopener"><img src="img/m_vtitle.jpg" alt="" loading="lazy"><span><b>▶ Video on YouTube</b>TRON1 autonomous A→B navigation in the Campus Heart Gazebo simulation</span></a>
@@ -504,7 +519,7 @@
   <ol class="next">
    <li><div><b>Tight spaces</b>: drive backwards when the robot is stuck, or a careful mode with smaller clearance.</div></li>
    <li><div><b>Better automatic localization</b> in crowded places (remember the last good position).</div></li>
-   <li><div><b>Campus Heart test with the real robot</b>: loading the finished map, checking keep-out zones (glass), first autonomous trip, on 16 December (evening) or 17 December.</div></li>
+   <li><div><b>Campus Heart test with the real robot</b>: loading the finished map, checking keep-out zones (glass), first autonomous trip, on 17 December.</div></li>
   </ol>
   <footer style="margin-top:36px">Source: GitHub, <a href="https://github.com/Morganaa-01/Tron-Control/tree/tron-control-1.6.2">Morganaa-01/Tron-Control</a>, branch <i>tron-control-1.6.2</i> (docs/HANDOFF.md, lab notes, logs). Images: screenshots from the Dell (Oct–Dec), TRON Control images, frames from the 15 December videos, earlier ChatGPT work notes and the <a href="https://youtu.be/8qie8q1bnBw">Gazebo demo video</a>.</footer>
  </div>
@@ -543,7 +558,9 @@ const vers=[
  ["1.5.8–1.5.9","15 Dec a.m.","site selector, Navigation tab, coloured button states; first real A→B"],
  ["1.6.0","15 Dec p.m.","per-goal fence, drift monitoring, blind-spot memory"],
  ["1.6.1","15 Dec p.m.","Start-pose button, “What is happening now?” panel, clean shutdown"],
- ["1.6.2","15 Dec evening","clearance keeping, low obstacles, lock on unexpected motion, black box"]
+ ["1.6.2","15 Dec evening","clearance keeping, low obstacles, lock on unexpected motion, black box"],
+["1.6.3","16 Dec p.m.","Normal / Narrow mode, backing out, pop-up notifications with sound"],
+["1.6.4","16 Dec p.m.","every text in Hungarian and English"]
 ];
 document.getElementById('vers').innerHTML=vers.map((v,i)=>`<div class="ver${i==vers.length-1?' cur':''}"><b>${v[0]}</b><span class="dt">${v[1]}</span><span>${v[2]}</span></div>`).join('');
 

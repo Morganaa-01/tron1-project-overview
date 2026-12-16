@@ -21,7 +21,7 @@
     <div class="kpi"><b>6.12.</b><span>ensimmäinen oikea itsenäinen A→B-matka, noin 3 m</span></div>
     <div class="kpi"><b>~7 m</b><span>pisin saavutettu kohde laboratoriossa</span></div>
     <div class="kpi"><b><em>0</em></b><span>törmäystä version 1.6.2 livetestissä</span></div>
-    <div class="kpi"><b>1.2→1.6.2</b><span>TRON Controlin versiot 26.10. lähtien</span></div>
+    <div class="kpi"><b>1.2→1.6.4</b><span>TRON Controlin versiot 26.10. lähtien</span></div>
    </div>
   </div>
   <div class="pics">
@@ -183,9 +183,24 @@
    </div>
 
    <div class="step">
-    <div class="d">16.–18.12.<small>Campus Heart</small></div>
+    <div class="d">16.12.<small>laboratorio, 1.6.3–1.6.4</small></div>
+    <div><h3><span class="tag">oikea</span>Ahtaat paikat ja ilmoitukset: versiot 1.6.3 ja 1.6.4</h3>
+     <ul><li>Campus Heart oli suljettu valmistujaisjuhlan takia, joten testasin taas laboratoriossa.</li>
+     <li><b>13:13–14:45</b> versio 1.6.2 saavutti 13 kohdetta, kukin 5–7 m:n päässä. Kaappien ja tuolien välisellä kapealla kaistalla robotti kuitenkin juuttui, eikä se aina pystynyt kääntymään.</li>
+     <li>Siksi tein kaksi navigointitilaa. <b>Normaali</b> jättää robotin ja esteen väliin vähintään 10 cm, <b>Ahdas</b> noin 8 cm ja kääntyy hitaammin. Tila vaihdetaan yhdellä kytkimellä TRON Controlissa.</li>
+     <li>Jos robotti ei 3 s:iin pääse eteenpäin eikä käänny ja sen takana on tilaa, se peruuttaa noin 25 cm ja suunnittelee reitin uudelleen.</li>
+     <li>Ponnahdusilmoitukset äänellä kuin robotti-imurissa: perillä, jumissa, ei voi kääntyä, peruuttaa, ei reittiä, sijainti kadonnut, akku vähissä. Versiosta 1.6.4 lähtien kaikki tekstit ovat unkariksi ja englanniksi.</li>
+     <li>Version 1.6.3 simulaatio: 13 testistä 12 onnistui. Noin 85 cm:n kaistalla kaappien ja tuolien välissä Normaali-tila pysähtyy turvallisesti ja Ahdas-tila pääsee läpi. Pujottelu 3 laatikon välissä Ahdas-tilassa ei vielä onnistu. Korjaan sen seuraavassa versiossa.</li>
+     <li><b>15:39–15:53</b> 1.6.3 oikealla robotilla: ”jumissa”-ilmoitus tuli klo 15.40, kuten pitikin. Ahdas-tilassa robotti saavutti vielä 2 kohdetta.</li>
+     <li><b>16:03–16:19</b> 1.6.4, Ahdas-tila: 4 kohdetta saavutettu edestakaisin, kukin noin 7 m. Klo 16.08 oikea robotti peruutti ensimmäistä kertaa itse. Kaappien lähellä se joskus epäröi.</li>
+     <li>Yhteensä robotti saavutti tänään laboratoriossa 20 kohdetta. Jokainen ajo on tallessa mustassa laatikossa (rosbag).</li></ul></div>
+    <div class="ph"><figure><img src="img/p_popup_163.jpg" alt="TRON Control -ilmoitus: robotti on jumissa" loading="lazy"><figcaption>Klo 15.40, versio 1.6.3: robotti on seissyt 8 s, joten TRON Control kertoo, mitä tehdä. Versiosta 1.6.4 lähtien viesti on kahdella kielellä.</figcaption></figure></div>
+   </div>
+
+   <div class="step">
+    <div class="d">17.–18.12.<small>Campus Heart</small></div>
     <div><h3><span class="tag plan">suunn.</span>Campus Heart -kokeilu ja luovutus</h3>
-     <ul><li>Valmiin Campus Heart -kartan kokeilu oikealla robotilla, lasipinnat kieltoalueina.</li><li>Ensimmäinen itsenäinen A→B-matka Campus Heartissa samalla ohjelmalla kuin laboratoriossa: 16.12. illalla tai 17.12.</li><li>Luovutus: dokumentaatio ja esittely. Sopimukseni päättyy 18. joulukuuta.</li></ul></div>
+     <ul><li>Valmiin Campus Heart -kartan kokeilu oikealla robotilla, lasipinnat kieltoalueina.</li><li>Ensimmäinen itsenäinen A→B-matka Campus Heartissa samalla ohjelmalla kuin laboratoriossa: 17.12. (16.12. siellä oli valmistujaisjuhla).</li><li>Luovutus: dokumentaatio ja esittely. Sopimukseni päättyy 18. joulukuuta.</li></ul></div>
    </div>
 
   </div>
@@ -435,7 +450,7 @@
 <section class="band" id="verziok" style="background:var(--panel)">
  <div class="in">
   <h2>TRON Controlin kehitys</h2>
-  <p class="lead">Jokainen uusi versio asentuu vanhan rinnalle, joten aina voi palata taaksepäin. Nykyinen versio: <b>1.6.2</b>.</p>
+  <p class="lead">Jokainen uusi versio asentuu vanhan rinnalle, joten aina voi palata taaksepäin. Nykyinen versio: <b>1.6.4</b>.</p>
   <div class="vers" id="vers"></div>
  </div>
 </section>
@@ -467,7 +482,7 @@
    <ul>
     <li>Ohjelma käsittelee ”paikkoja”: <b>Laboratorio</b> ja <b>Kampus</b>, kummallakin oma kartta, kieltoalueet ja lähtöpiste.</li>
     <li>Campus Heartin kartta on valmis: pistepilvestä muokattu 2D-kartta virtuaaliseinineen. Myös Gazebo-simulaatio perustuu siihen.</li>
-    <li>Itsenäiset testit oikealla robotilla Campus Heartissa tehdään 16.12. illalla tai 17.12. Tähän asti vapaata aikaa ei ollut: kun olisin voinut testata, laboratorio oli aina varattu tai yliopisto oli jo kiinni (ja 15.12. Campus Heartissa oli juhlatilaisuus).</li>
+    <li>Itsenäiset testit oikealla robotilla Campus Heartissa tehdään 17.12. Tähän asti vapaata aikaa ei ollut: kun olisin voinut testata, laboratorio oli aina varattu tai yliopisto oli jo kiinni (15.12. Campus Heartissa oli juhlatilaisuus ja 16.12. valmistujaisjuhla).</li>
     <li>Suuressa avoimessa tilassa uusiksi haasteiksi odotetaan lasipintoja ja pidempiä etäisyyksiä.</li>
    </ul>
    <a class="vid" href="https://youtu.be/8qie8q1bnBw" target="_blank" rel="noopener"><img src="img/m_vtitle.jpg" alt="" loading="lazy"><span><b>▶ Video YouTubessa</b>TRON1:n itsenäinen A→B-navigointi Campus Heartin Gazebo-simulaatiossa</span></a>
@@ -504,7 +519,7 @@
   <ol class="next">
    <li><div><b>Ahtaiden paikkojen hallinta</b>: peruutus jumiutuneesta tilanteesta tai varovainen tila pienemmällä turvavälillä.</div></li>
    <li><div><b>Luotettavampi automaattinen paikannus</b> täysissä tiloissa (viimeisen hyvän sijainnin muistaminen).</div></li>
-   <li><div><b>Campus Heart -testi oikealla robotilla</b>: valmiin kartan lataus, kieltoalueiden (lasi) tarkistus, ensimmäinen itsenäinen matka 16.12. illalla tai 17.12.</div></li>
+   <li><div><b>Campus Heart -testi oikealla robotilla</b>: valmiin kartan lataus, kieltoalueiden (lasi) tarkistus, ensimmäinen itsenäinen matka 17.12.</div></li>
   </ol>
   <footer style="margin-top:36px">Lähde: GitHub, <a href="https://github.com/Morganaa-01/Tron-Control/tree/tron-control-1.6.2">Morganaa-01/Tron-Control</a>, haara <i>tron-control-1.6.2</i> (docs/HANDOFF.md, laboratoriomuistiinpanot, lokit). Kuvat: Dellin kuvakaappaukset (loka–joulukuu), TRON Control -kuvat, ruudut 15. joulukuuta kuvatuista videoista, aiemmat ChatGPT-työmuistiinpanot ja <a href="https://youtu.be/8qie8q1bnBw">Gazebo-esittelyvideo</a>.</footer>
  </div>
@@ -543,7 +558,9 @@ const vers=[
  ["1.5.8–1.5.9","15.12. ap.","paikan valinta, Navigointi-välilehti, värilliset nappitilat; ensimmäinen oikea A→B"],
  ["1.6.0","15.12. ip.","kohdekohtainen aita, ajautumisen valvonta, katvealueen muisti"],
  ["1.6.1","15.12. ip.","Lähtösijainti-nappi, ”Mitä nyt tapahtuu?” -paneeli, siisti sammutus"],
- ["1.6.2","15.12. illalla","turvavälin pito, matalat esteet, lukitus odottamattomasta liikkeestä, musta laatikko"]
+ ["1.6.2","15.12. illalla","turvavälin pito, matalat esteet, lukitus odottamattomasta liikkeestä, musta laatikko"],
+["1.6.3","16.12. ip.","Normaali / Ahdas -tila, peruutus, ponnahdusilmoitukset äänellä"],
+["1.6.4","16.12. ip.","kaikki tekstit unkariksi ja englanniksi"]
 ];
 document.getElementById('vers').innerHTML=vers.map((v,i)=>`<div class="ver${i==vers.length-1?' cur':''}"><b>${v[0]}</b><span class="dt">${v[1]}</span><span>${v[2]}</span></div>`).join('');
 

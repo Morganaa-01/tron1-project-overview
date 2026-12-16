@@ -22,7 +22,7 @@
     <div class="kpi"><b>12.06.</b><span>első valódi önálló A→B út, kb. 3 m</span></div>
     <div class="kpi"><b>~7 m</b><span>a leghosszabb elért cél a laborban</span></div>
     <div class="kpi"><b><em>0</em></b><span>ütközés az 1.6.2-es éles teszten</span></div>
-    <div class="kpi"><b>1.2→1.6.2</b><span>a TRON Control verziói okt. 26. óta</span></div>
+    <div class="kpi"><b>1.2→1.6.4</b><span>a TRON Control verziói okt. 26. óta</span></div>
    </div>
   </div>
   <div class="pics">
@@ -184,9 +184,24 @@
    </div>
 
    <div class="step">
-    <div class="d">Dec. 16–18.<small>Campus Heart</small></div>
+    <div class="d">Dec. 16.<small>labor, 1.6.3–1.6.4</small></div>
+    <div><h3><span class="tag">valós</span>Szűk helyek és értesítések: 1.6.3 és 1.6.4</h3>
+     <ul><li>A Campus Heart egy diplomaosztó miatt zárva volt, ezért újra a laborban teszteltem.</li>
+     <li><b>13:13–14:45</b> az 1.6.2-es verzió 13 célt ért el, mindegyik 5–7 m-re volt. A szekrények és a székek közötti szűk sávban viszont elakadt, és néha nem tudott fordulni.</li>
+     <li>Ezért két navigációs módot készítettem. A <b>Normál</b> legalább 10 cm-t hagy a robot és az akadály között, a <b>Szűk</b> kb. 8 cm-t, és lassabban fordul. Egy kapcsolóval lehet váltani a TRON Controlban.</li>
+     <li>Ha a robot 3 mp-ig se előre menni, se fordulni nem tud, és mögötte szabad a hely, kb. 25 cm-t hátrál, és újratervez.</li>
+     <li>Felugró értesítések hanggal, mint egy robotporszívónál: célba ért, elakadt, nem tud fordulni, hátrál, nincs út, elveszett a helyzete, gyenge az akkumulátor. Az 1.6.4 óta minden szöveg magyarul és angolul is megjelenik.</li>
+     <li>Az 1.6.3 szimulációja: 13 tesztesetből 12 sikeres. A szekrények és székek közötti kb. 85 cm-es sávban a Normál mód biztonságosan megáll, a Szűk mód átjut. A szlalom 3 doboz között Szűk módban még nem működik, ezt a következő verzióban javítom.</li>
+     <li><b>15:39–15:53</b> 1.6.3 a valódi roboton: az „Elakadt” értesítés 15:40-kor rendben megjelent. Szűk módban a robot még 2 célt elért.</li>
+     <li><b>16:03–16:19</b> 1.6.4, Szűk mód: 4 cél elérve, oda-vissza, egyenként kb. 7 m. 16:08-kor a valódi robot először hátrált ki magától. A szekrények közelében néha tétovázott.</li>
+     <li>Összesen 20 célt ért el ma a robot a laborban. Minden utat elment a fekete doboz (rosbag).</li></ul></div>
+    <div class="ph"><figure><img src="img/p_popup_163.jpg" alt="TRON Control értesítés: a robot elakadt" loading="lazy"><figcaption>15:40, 1.6.3-as verzió: a robot 8 mp óta áll, ezért a TRON Control megmondja, mit tegyek. Az 1.6.4 óta az üzenet két nyelven jelenik meg.</figcaption></figure></div>
+   </div>
+
+   <div class="step">
+    <div class="d">Dec. 17–18.<small>Campus Heart</small></div>
     <div><h3><span class="tag plan">terv</span>Campus Heart próba és átadás</h3>
-     <ul><li>A kész Campus Heart térkép kipróbálása a valódi robottal, az üvegfelületek tiltott zónaként.</li><li>Az első önálló A→B út a Campus Heartban, ugyanazzal a programmal, mint a laborban: december 16-án este vagy december 17-én.</li><li>Átadás: dokumentáció és bemutató. A szerződésem december 18-án zárul.</li></ul></div>
+     <ul><li>A kész Campus Heart térkép kipróbálása a valódi robottal, az üvegfelületek tiltott zónaként.</li><li>Az első önálló A→B út a Campus Heartban, ugyanazzal a programmal, mint a laborban: december 17-én (december 16-án diplomaosztó volt ott).</li><li>Átadás: dokumentáció és bemutató. A szerződésem december 18-án zárul.</li></ul></div>
    </div>
 
   </div>
@@ -436,7 +451,7 @@
 <section class="band" id="verziok" style="background:var(--panel)">
  <div class="in">
   <h2>A TRON Control fejlődése</h2>
-  <p class="lead">Minden új verzió a régi mellé települ, így bármikor vissza lehet állni. A jelenlegi: <b>1.6.2</b>.</p>
+  <p class="lead">Minden új verzió a régi mellé települ, így bármikor vissza lehet állni. A jelenlegi: <b>1.6.4</b>.</p>
   <div class="vers" id="vers"></div>
  </div>
 </section>
@@ -468,7 +483,7 @@
    <ul>
     <li>A program „helyszíneket” kezel: <b>Labor</b> és <b>Campus</b>, mindegyiknek saját térképe, tiltott zónái és kezdőpontja van.</li>
     <li>A Campus Heart térképe elkészült: a pontfelhőből szerkesztett 2D térkép virtuális falakkal. Erre épül a Gazebo-szimuláció is.</li>
-    <li>Az önálló tesztek a valódi robottal a Campus Heartban december 16-án este vagy december 17-én lesznek. Eddig nem volt rá szabad idősáv: amikor tesztelhettem volna, a labor mindig foglalt volt, vagy az egyetem már zárva volt (dec. 15-én pedig ünnepség volt a Campus Heartban).</li>
+    <li>Az önálló tesztek a valódi robottal a Campus Heartban december 17-én lesznek. Eddig nem volt rá szabad idősáv: amikor tesztelhettem volna, a labor mindig foglalt volt, vagy az egyetem már zárva volt (dec. 15-én ünnepség, dec. 16-án diplomaosztó volt a Campus Heartban).</li>
     <li>A nagy, nyitott térben várhatóan az üvegfelületek és a nagyobb távolságok lesznek az új kihívás.</li>
    </ul>
    <a class="vid" href="https://youtu.be/8qie8q1bnBw" target="_blank" rel="noopener"><img src="img/m_vtitle.jpg" alt="" loading="lazy"><span><b>▶ Videó a YouTube-on</b>TRON1 önálló A→B navigáció a Campus Heart Gazebo-szimulációjában</span></a>
@@ -505,7 +520,7 @@
   <ol class="next">
    <li><div><b>Szűk helyek kezelése</b>: tolatás kiszorult helyzetből, vagy óvatos mód kisebb távolsággal.</div></li>
    <li><div><b>Megbízhatóbb automatikus helymeghatározás</b> zsúfolt helyen (az utolsó jó pozíció megjegyzése).</div></li>
-   <li><div><b>Campus Heart teszt a valódi robottal</b>: a kész térkép betöltése, a tiltott zónák (üveg) ellenőrzése, első önálló út, december 16-án este vagy 17-én.</div></li>
+   <li><div><b>Campus Heart teszt a valódi robottal</b>: a kész térkép betöltése, a tiltott zónák (üveg) ellenőrzése, első önálló út, december 17-én.</div></li>
   </ol>
   <footer style="margin-top:36px">Forrás: GitHub, <a href="https://github.com/Morganaa-01/Tron-Control/tree/tron-control-1.6.2">Morganaa-01/Tron-Control</a>, ág: <i>tron-control-1.6.2</i> (docs/HANDOFF.md, laborjegyzetek, naplók). Képek: a Dell képernyőképei (okt.–dec.), TRON Control-képek, a dec. 15-i videók kockái, a korábbi ChatGPT-s munkajegyzetek és a <a href="https://youtu.be/8qie8q1bnBw">Gazebo-bemutató videó</a>.</footer>
  </div>
@@ -544,7 +559,9 @@ const vers=[
  ["1.5.8–1.5.9","dec. 15. de.","helyszínválasztó, Navigáció fül, színes gombállapotok; első valódi A→B"],
  ["1.6.0","dec. 15. du.","célonkénti kerítés, sodródás-figyelés, vakfolt-memória"],
  ["1.6.1","dec. 15. du.","Kezdőpont gomb, „Mi történik most?” panel, tiszta leállítás"],
- ["1.6.2","dec. 15. este","távolságtartás, alacsony akadályok, idegen mozgás zárolása, fekete doboz"]
+ ["1.6.2","dec. 15. este","távolságtartás, alacsony akadályok, idegen mozgás zárolása, fekete doboz"],
+["1.6.3","dec. 16. du.","Normál / Szűk mód, hátrálás, felugró értesítések hanggal"],
+["1.6.4","dec. 16. du.","minden szöveg magyarul és angolul"]
 ];
 document.getElementById('vers').innerHTML=vers.map((v,i)=>`<div class="ver${i==vers.length-1?' cur':''}"><b>${v[0]}</b><span class="dt">${v[1]}</span><span>${v[2]}</span></div>`).join('');
 
