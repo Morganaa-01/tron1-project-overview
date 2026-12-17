@@ -140,7 +140,7 @@
     <div class="d">14 Dec<small>motion</small></div>
     <div><h3><span class="tag">real</span>How to make the robot move</h3>
      <ul><li>The robot's motion controller gets commands over the network (WebSocket). First I had to find this out.</li>
-     <li>Four times the robot did not move at all. On the fifth try (0.3 m/s) it drove about 37 cm. The reason: it does not start below 0.1 m/s, and the controller's clock is 234 s wrong.</li>
+     <li>With my new safety bridge, four times the robot did not move at all. On the fifth try (0.3 m/s) it drove about 37 cm. The reason: it does not start below 0.1 m/s, and the controller's clock is 234 s wrong.</li>
      <li>I wrote a safe “bridge” program and my own localizer, because the stock one did not work with the small lab map.</li></ul></div>
     <div class="ph"><figure><img src="img/lab_1215.jpg" alt="2D map of the lab with a red mark at the robot's start position" loading="lazy"><figcaption>Full lab map (15 Dec): the black blobs are furniture</figcaption></figure></div>
    </div>
@@ -459,7 +459,7 @@
  <div class="in">
   <h2>Results in numbers</h2>
   <div class="res">
-   <div><b>~3 m</b><span>autonomous trip in 10 s (15 Dec, 12:10); the very first one was on 6 Dec</span></div>
+   <div><b>~3 m</b><span>autonomous trip in 10 s (15 Dec, 12:10); the very first one was on 6 Dec, in earlier tests that I did not document in detail</span></div>
    <div><b>4/4</b><span>goals in a row (13:26–13:28), turning on the spot</span></div>
    <div><b>~7 m</b><span>longest goal reached with 1.6.2</span></div>
    <div><b><em>0</em></b><span>collisions in the live 1.6.2 test; stopped ~46 times out of caution</span></div>
