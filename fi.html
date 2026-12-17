@@ -21,7 +21,7 @@
     <div class="kpi"><b>6.12.</b><span>ensimmäinen oikea itsenäinen A→B-matka, noin 3 m</span></div>
     <div class="kpi"><b>~7 m</b><span>pisin saavutettu kohde laboratoriossa</span></div>
     <div class="kpi"><b><em>0</em></b><span>törmäystä version 1.6.2 livetestissä</span></div>
-    <div class="kpi"><b>1.2→1.6.4</b><span>TRON Controlin versiot 26.10. lähtien</span></div>
+    <div class="kpi"><b>1.2→1.6.5</b><span>TRON Controlin versiot 26.10. lähtien</span></div>
    </div>
   </div>
   <div class="pics">
@@ -200,7 +200,7 @@
    <div class="step">
     <div class="d">17.–18.12.<small>Campus Heart</small></div>
     <div><h3><span class="tag plan">suunn.</span>Campus Heart -kokeilu ja luovutus</h3>
-     <ul><li>Valmiin Campus Heart -kartan kokeilu oikealla robotilla, lasipinnat kieltoalueina.</li><li>Ensimmäinen itsenäinen A→B-matka Campus Heartissa samalla ohjelmalla kuin laboratoriossa: 17.12. (16.12. siellä oli valmistujaisjuhla).</li><li>Luovutus: dokumentaatio ja esittely. Sopimukseni päättyy 18. joulukuuta.</li></ul></div>
+     <ul><li>Valmiin Campus Heart -kartan kokeilu oikealla robotilla, lasipinnat kieltoalueina.</li><li>Ensimmäinen itsenäinen A→B-matka Campus Heartissa samalla ohjelmalla kuin laboratoriossa. Se oli suunniteltu 17.12., mutta salissa on yhä valmistujaisjuhlan tuoleja, joten testaan heti, kun ne on viety pois.</li><li>Luovutus: dokumentaatio ja esittely. Sopimukseni päättyy 18. joulukuuta.</li></ul></div>
    </div>
 
   </div>
@@ -450,7 +450,7 @@
 <section class="band" id="verziok" style="background:var(--panel)">
  <div class="in">
   <h2>TRON Controlin kehitys</h2>
-  <p class="lead">Jokainen uusi versio asentuu vanhan rinnalle, joten aina voi palata taaksepäin. Nykyinen versio: <b>1.6.4</b>.</p>
+  <p class="lead">Jokainen uusi versio asentuu vanhan rinnalle, joten aina voi palata taaksepäin. Nykyinen versio: <b>1.6.5</b>. <a href="https://github.com/Morganaa-01/Tron-Control/blob/tron-control-1.6.5/docs/CODE_GUIDE.md" target="_blank" rel="noopener">Koodiopas</a> (englanniksi) kertoo arkkitehtuurin, turvakerrokset ja jokaisen tiedoston.</p>
   <div class="vers" id="vers"></div>
  </div>
 </section>
@@ -482,7 +482,7 @@
    <ul>
     <li>Ohjelma käsittelee ”paikkoja”: <b>Laboratorio</b> ja <b>Kampus</b>, kummallakin oma kartta, kieltoalueet ja lähtöpiste.</li>
     <li>Campus Heartin kartta on valmis: pistepilvestä muokattu 2D-kartta virtuaaliseinineen. Myös Gazebo-simulaatio perustuu siihen.</li>
-    <li>Itsenäiset testit oikealla robotilla Campus Heartissa tehdään 17.12. Tähän asti vapaata aikaa ei ollut: kun olisin voinut testata, laboratorio oli aina varattu tai yliopisto oli jo kiinni (15.12. Campus Heartissa oli juhlatilaisuus ja 16.12. valmistujaisjuhla).</li>
+    <li>Itsenäiset testit oikealla robotilla Campus Heartissa oli suunniteltu 17.12., mutta salissa on yhä valmistujaisjuhlan tuoleja. Tähän asti vapaata aikaa ei ollut: kun olisin voinut testata, laboratorio oli aina varattu tai yliopisto oli jo kiinni (15.12. Campus Heartissa oli juhlatilaisuus ja 16.12. valmistujaisjuhla).</li>
     <li>Suuressa avoimessa tilassa uusiksi haasteiksi odotetaan lasipintoja ja pidempiä etäisyyksiä.</li>
    </ul>
    <a class="vid" href="https://youtu.be/8qie8q1bnBw" target="_blank" rel="noopener"><img src="img/m_vtitle.jpg" alt="" loading="lazy"><span><b>▶ Video YouTubessa</b>TRON1:n itsenäinen A→B-navigointi Campus Heartin Gazebo-simulaatiossa</span></a>
@@ -496,7 +496,7 @@
  <div class="in">
   <h2>Videot</h2>
   <p class="mute">Muiden opiskelijoiden kasvot on sumennettu. Videoissa ei ole ääntä.</p>
-  <div class="vids"><figure><video controls preload="none" playsinline poster="vid/lab_1215_chair.jpg" src="vid/lab_1215_chair.mp4"></video><figcaption>15.12. klo 13.39: työnnämme tuolin robotin eteen</figcaption></figure><figure><video controls preload="none" playsinline poster="vid/lab_1215_evening.jpg" src="vid/lab_1215_evening.mp4"></video><figcaption>15.12. klo 18.11: iltatesti laboratoriossa (TRON Control 1.6.2)</figcaption></figure><figure><video controls preload="none" playsinline poster="vid/lab_1216_backout.jpg" src="vid/lab_1216_backout.mp4"></video><figcaption>16.12. klo 16.08: kaappien vieressä robotti ei voi kääntyä, joten se peruuttaa itse (1.6.4)</figcaption></figure><figure><video controls preload="none" playsinline poster="vid/lab_1216_roundtrip.jpg" src="vid/lab_1216_roundtrip.mp4"></video><figcaption>16.12., TRON Control 1.6.4 Ahdas-tilassa: itsenäinen edestakainen matka laboratoriossa, teksteillä (1:48, äänellä)</figcaption></figure></div>
+  <div class="vids"><figure><video controls preload="none" playsinline poster="vid/lab_1215_chair.jpg" src="vid/lab_1215_chair.mp4"></video><figcaption>15.12. klo 13.39: työnnämme tuolin robotin eteen</figcaption></figure><figure><video controls preload="none" playsinline poster="vid/lab_1215_evening.jpg" src="vid/lab_1215_evening.mp4"></video><figcaption>15.12. klo 18.11: iltatesti laboratoriossa (TRON Control 1.6.2)</figcaption></figure><figure><video controls preload="none" playsinline poster="vid/lab_1216_backout.jpg" src="vid/lab_1216_backout.mp4"></video><figcaption>16.12. klo 16.08: kaappien vieressä robotti ei voi kääntyä, joten se peruuttaa itse (1.6.4)</figcaption></figure><figure><video controls preload="none" playsinline poster="vid/lab_1216_roundtrip.jpg" src="vid/lab_1216_roundtrip.mp4"></video><figcaption>16.12., TRON Control 1.6.4 Ahdas-tilassa: itsenäinen edestakainen matka laboratoriossa, teksteillä (1:48, äänellä). <a href="https://youtube.com/shorts/GWBXzvYi-qE" target="_blank" rel="noopener">Myös YouTubessa</a></figcaption></figure></div>
   <h2 style="margin-top:36px">Kuvia laboratoriosta</h2>
   <p class="mute">Kuvia robotista ja ruutuja 15. joulukuuta kuvatuista videoista. Iltavideolla ajan robottia kaukosäätimellä tuolien välissä testin jälkeen.</p>
   <div class="gal" id="gal">
@@ -519,7 +519,7 @@
   <ol class="next">
    <li><div><b>Ahtaiden paikkojen hallinta</b>: peruutus jumiutuneesta tilanteesta tai varovainen tila pienemmällä turvavälillä.</div></li>
    <li><div><b>Luotettavampi automaattinen paikannus</b> täysissä tiloissa (viimeisen hyvän sijainnin muistaminen).</div></li>
-   <li><div><b>Campus Heart -testi oikealla robotilla</b>: valmiin kartan lataus, kieltoalueiden (lasi) tarkistus, ensimmäinen itsenäinen matka 17.12.</div></li>
+   <li><div><b>Campus Heart -testi oikealla robotilla</b>: valmiin kartan lataus, kieltoalueiden (lasi) tarkistus, ensimmäinen itsenäinen matka heti, kun valmistujaistuolit on viety pois.</div></li>
   </ol>
   <footer style="margin-top:36px">Lähde: GitHub, <a href="https://github.com/Morganaa-01/Tron-Control/tree/tron-control-1.6.2">Morganaa-01/Tron-Control</a>, haara <i>tron-control-1.6.2</i> (docs/HANDOFF.md, laboratoriomuistiinpanot, lokit). Kuvat: Dellin kuvakaappaukset (loka–joulukuu), TRON Control -kuvat, ruudut 15. joulukuuta kuvatuista videoista, aiemmat ChatGPT-työmuistiinpanot ja <a href="https://youtu.be/8qie8q1bnBw">Gazebo-esittelyvideo</a>.</footer>
  </div>
@@ -560,7 +560,8 @@ const vers=[
  ["1.6.1","15.12. ip.","Lähtösijainti-nappi, ”Mitä nyt tapahtuu?” -paneeli, siisti sammutus"],
  ["1.6.2","15.12. illalla","turvavälin pito, matalat esteet, lukitus odottamattomasta liikkeestä, musta laatikko"],
 ["1.6.3","16.12. ip.","Normaali / Ahdas -tila, peruutus, ponnahdusilmoitukset äänellä"],
-["1.6.4","16.12. ip.","kaikki tekstit unkariksi ja englanniksi"]
+["1.6.4","16.12. ip.","kaikki tekstit unkariksi ja englanniksi"],
+["1.6.5","17.12.","siistitty ja englanniksi kommentoitu koodi, uusi koodiopas; robotti toimii samoin, 196 testiä läpi"]
 ];
 document.getElementById('vers').innerHTML=vers.map((v,i)=>`<div class="ver${i==vers.length-1?' cur':''}"><b>${v[0]}</b><span class="dt">${v[1]}</span><span>${v[2]}</span></div>`).join('');
 
