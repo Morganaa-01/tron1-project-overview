@@ -14,14 +14,14 @@
  <div class="in">
   <div>
    <nav class="lang" aria-label="Nyelv / Language / Kieli"><a href="index.html" lang="en">English</a><a href="hu.html" lang="hu">Magyar</a><a href="fi.html" lang="fi" aria-current="page">Suomi</a></nav>
-   <div class="who">Projektin yleiskatsaus · Jennifer Molnár · 17.12.2026</div>
-   <h1>TRON1-robotti simulaatiosta oikeaan laboratorioon: itsenäinen matka pisteestä A pisteeseen B</h1>
-   <p style="margin-top:16px">LimX TRON1 -pyöräjalkarobotin pitää päästä itsenäisesti valittuun kohteeseen, ensin robotiikkalaboratoriossa ja myöhemmin Campus Heart -kampusalueella. Työ alkoi syyskuussa robottiin ja dokumentaatioon tutustumisella, jatkui Gazebo-simulaatiolla, ja 6. joulukuuta oikea robotti teki ensimmäisen itsenäisen A→B-matkansa. Koko järjestelmä käynnistyy omasta graafisesta ohjausohjelmasta (TRON Control), joten esittely ei vaadi komentoriviä.</p>
+   <div class="who">Projektin yleiskatsaus · Jennifer Molnár · 19.12.2026</div>
+   <h1>TRON1-robotti simulaatiosta oikeaan laboratorioon ja Campus Heartiin: itsenäinen matka pisteestä A pisteeseen B</h1>
+   <p style="margin-top:16px">LimX TRON1 -pyöräjalkarobotin pitää päästä itsenäisesti valittuun kohteeseen, ensin robotiikkalaboratoriossa ja myöhemmin Campus Heart -kampusalueella. Työ alkoi syyskuussa robottiin ja dokumentaatioon tutustumisella, jatkui Gazebo-simulaatiolla, ja 6. joulukuuta oikea robotti teki ensimmäisen itsenäisen A→B-matkansa. Koko järjestelmä käynnistyy omasta graafisesta ohjausohjelmasta (TRON Control), joten esittely ei vaadi komentoriviä. <b>18. joulukuuta se onnistui myös Campus Heartissa: kartoitin hallin robotilla, ja samana iltapäivänä robotti saavutti itsenäisesti 18 kohdetta 18:sta, pisin 22,8 m.</b></p>
    <div class="kpis">
     <div class="kpi"><b>6.12.</b><span>ensimmäinen oikea itsenäinen A→B-matka, noin 3 m</span></div>
-    <div class="kpi"><b>~7 m</b><span>pisin saavutettu kohde laboratoriossa</span></div>
-    <div class="kpi"><b><em>0</em></b><span>törmäystä version 1.6.2 livetestissä</span></div>
-    <div class="kpi"><b>1.2→1.6.5</b><span>TRON Controlin versiot 26.10. lähtien</span></div>
+    <div class="kpi"><b>18/18</b><span>itsenäisesti saavutettua kohdetta Campus Heartissa 18.12.</span></div>
+    <div class="kpi"><b>22,8 m</b><span>pisin itsenäinen kohde (Campus Heart)</span></div>
+    <div class="kpi"><b>1.2→1.7.0</b><span>TRON Controlin versiot 26.10. lähtien</span></div>
    </div>
   </div>
   <div class="pics">
@@ -49,8 +49,8 @@
 <section class="band" id="ido">
  <div class="in">
   <h2>Miten tähän päästiin</h2>
-  <p class="lead">Syyskuussa tutustuminen ja ensimmäiset yhteyskokeilut, lokakuussa ROS-yhteys ja oma ohjausohjelma, marraskuussa kartat ja simulaatio, joulukuussa oikea, liikkuva robotti. Sopimukseni on voimassa 18. joulukuuta asti. Campus Heart -testi oikealla robotilla siirtyy ensi vuoteen, kun palaan. <span class="tag prep">valmistelu</span> <span class="tag sim">simulaatio</span> <span class="tag">oikea robotti</span> <span class="tag plan">suunnitelma</span></p>
-  <div class="months"><div><b>Syyskuu</b><span>tutustuminen, dokumentaatio, ensimmäinen yhteys</span></div><div><b>Lokakuu</b><span>ROS-yhteys, Dell-ympäristö, TRON Control</span></div><div><b>Marraskuu</b><span>kartat, Campus Heartin Gazebo-maailma</span></div><div><b>Joulukuu 1.–15.</b><span>oikea robotti: liike, ensimmäinen itsenäinen A→B</span></div><div class="plan"><b>16.–18.12.</b><span>luovutus; Campus Heart -testi ensi vuonna</span></div></div>
+  <p class="lead">Syyskuussa tutustuminen ja ensimmäiset yhteyskokeilut, lokakuussa ROS-yhteys ja oma ohjausohjelma, marraskuussa kartat ja simulaatio, joulukuussa oikea, liikkuva robotti. Sopimukseni päättyi 18. joulukuuta, ja sinä viimeisenä päivänä robotti ajoi itsenäisesti Campus Heartissa. <span class="tag prep">valmistelu</span> <span class="tag sim">simulaatio</span> <span class="tag">oikea robotti</span> <span class="tag plan">suunnitelma</span></p>
+  <div class="months"><div><b>Syyskuu</b><span>tutustuminen, dokumentaatio, ensimmäinen yhteys</span></div><div><b>Lokakuu</b><span>ROS-yhteys, Dell-ympäristö, TRON Control</span></div><div><b>Marraskuu</b><span>kartat, Campus Heartin Gazebo-maailma</span></div><div><b>Joulukuu 1.–15.</b><span>oikea robotti: liike, ensimmäinen itsenäinen A→B</span></div><div><b>17.–18.12.</b><span>Campus Heartin kartta ja itsenäiset ajot oikealla robotilla</span></div></div>
   <div class="tl">
    <div class="mon">Syyskuu</div>
    <div class="step">
@@ -198,9 +198,10 @@
    </div>
 
    <div class="step">
-    <div class="d">17.–18.12.<small>Campus Heart</small></div>
-    <div><h3><span class="tag plan">suunn.</span>Luovutus; Campus Heart -testi siirtyy ensi vuoteen</h3>
-     <ul><li>Suunnittelin ensimmäisen itsenäisen A→B-matkan Campus Heartissa 17.12., valmiilla kartalla ja lasipinnat kieltoalueina. Valmistujaisjuhlan jälkeen tuolit jäivät kuitenkin saliin, joten en voinut laskea robottia sinne.</li><li>Campus Heart -testi siirtyy ensi vuoteen, kun palaan. Ohjelma ja kartta ovat valmiina.</li><li>Luovutus: dokumentaatio ja esittely. Sopimukseni päättyy 18. joulukuuta.</li></ul></div>
+    <div class="d">18.12.<small>Campus Heart, 1.6.6–1.7.0</small></div>
+    <div><h3><span class="tag">oikea robotti</span>Campus Heart: kartoitus ja sitten itsenäinen A→B yhdellä komennolla</h3>
+     <ul><li><b>Aamupäivä, Gazebo (1.6.6):</b> professori pyysi vihreät virtuaaliseinät ja kävelevän ihmisen sylinterin tilalle. Molemmat ovat nyt simulaatiossa.</li><li><b>13.40–13.44:</b> kartoitin Campus Heartin robotilla (kartta ”V3”, 51 × 35 m, ei ajautumaa). Siitä tein navigointikartan: ihmisten jäljet poistettu, virtuaaliseinät ajettavan alueen ympärillä (noin 300 m²). Versio 1.6.7.</li><li><b>Iltapäivä (1.6.8 → 1.6.9):</b> ensimmäiset ajot pysähtyivät 8 metrin jälkeen kohdekohtaisen turva-aidan takia. Tein aidasta paikkakohtaisen: Campus Heartissa yhdellä kohteella voi ajaa koko hallin poikki (enintään 40 m). Jos reitti on tukossa, robotti etsii toisen (testattu simulaatiossa).</li><li><b>17.00–17.20:</b> lokeista löysin pitkien pysähdysten kaksi syytä: lähelle astuneet ja pois kävelleet ihmiset ”muistettiin” 30 sekuntia, ja turvaohjelma kaatui kolme kertaa. Molemmat korjattu versiossa 1.7.0; muisti on nyt 5 sekuntia.</li><li><b>18.24–19.10, versio 1.7.0:</b> <b>18 kohdetta 18:sta saavutettiin</b>, 0,9 metristä 22,8 metriin. Ei törmäyksiä, ei kaatumisia. Kun robotti juuttui, se peruutti itse ja jatkoi.</li><li>Jokainen ajo on tallennettu (rosbag ja lokit), ja tulokset ovat GitHubissa.</li></ul></div>
+    <div class="ph"><figure><img src="img/ch_v3_nav.jpg" alt="Campus Heartin navigointikartta (V3): sininen = ajettava, vihreä = virtuaaliseinä, oranssi = poistetut ihmisten jäljet" loading="lazy"><figcaption>Campus Heartin navigointikartta (V3): sininen = ajettava, vihreä = virtuaaliseinä, oranssi = poistetut ihmisten jäljet</figcaption></figure><figure><img src="img/gz_walker.jpg" alt="Gazebo: kävelevä ihminen sylinterin tilalla (1.6.6)" loading="lazy"><figcaption>Gazebo: kävelevä ihminen sylinterin tilalla (1.6.6)</figcaption></figure></div>
    </div>
 
   </div>
@@ -450,7 +451,7 @@
 <section class="band" id="verziok" style="background:var(--panel)">
  <div class="in">
   <h2>TRON Controlin kehitys</h2>
-  <p class="lead">Jokainen uusi versio asentuu vanhan rinnalle, joten aina voi palata taaksepäin. Nykyinen versio: <b>1.6.5</b>. <a href="https://github.com/Morganaa-01/Tron-Control/blob/tron-control-1.6.5/docs/CODE_GUIDE.md" target="_blank" rel="noopener">Koodiopas</a> (englanniksi) kertoo arkkitehtuurin, turvakerrokset ja jokaisen tiedoston.</p>
+  <p class="lead">Jokainen uusi versio asentuu vanhan rinnalle, joten aina voi palata taaksepäin. Nykyinen versio: <b>1.7.0</b>. <a href="https://github.com/Morganaa-01/Tron-Control/blob/tron-control-1.7.0/docs/CODE_GUIDE.md" target="_blank" rel="noopener">Koodiopas</a> (englanniksi) kertoo arkkitehtuurin, turvakerrokset ja jokaisen tiedoston.</p>
   <div class="vers" id="vers"></div>
  </div>
 </section>
@@ -458,6 +459,14 @@
 <section class="band dark" id="eredmenyek">
  <div class="in">
   <h2>Tulokset numeroina</h2>
+  <div class="res"><div><b>18/18</b><span>itsenäisesti saavutettua kohdetta Campus Heartissa (18.12., versio 1.7.0)</span></div><div><b>22,8 m</b><span>pisin kohde, hallin poikki</span></div><div><b><em>0</em></b><span>törmäystä Campus Heartissa</span></div><div><b>10/10</b><span>Campus Heartin simulaatiotestiä läpi, 208 yksikkötestiä läpi</span></div></div>
+  <h3>18. joulukuuta, Campus Heart, kohde kohteelta (versio 1.7.0)</h3>
+  <p class="mute">Jokainen palkki on yksi itsenäinen kohde järjestyksessä (18.24–19.10). Kaikki 18 saavutettiin. Aiemmin samana iltapäivänä versio 1.6.9 saavutti myös 5 kohdetta (12–25 m).</p>
+  <div class="sims"><div class="sim"><span>Kohde 1</span><div class="bar"><i style="width:69%"></i></div><span>15,8 m</span></div><div class="sim"><span>Kohde 2</span><div class="bar"><i style="width:89%"></i></div><span>20,3 m</span></div><div class="sim"><span>Kohde 3</span><div class="bar"><i style="width:100%"></i></div><span>22,8 m</span></div><div class="sim"><span>Kohde 4</span><div class="bar"><i style="width:26%"></i></div><span>6,0 m</span></div><div class="sim"><span>Kohde 5</span><div class="bar"><i style="width:15%"></i></div><span>3,5 m</span></div><div class="sim"><span>Kohde 6</span><div class="bar"><i style="width:4%"></i></div><span>0,9 m</span></div><div class="sim"><span>Kohde 7</span><div class="bar"><i style="width:12%"></i></div><span>2,8 m</span></div><div class="sim"><span>Kohde 8</span><div class="bar"><i style="width:50%"></i></div><span>11,3 m</span></div><div class="sim"><span>Kohde 9</span><div class="bar"><i style="width:69%"></i></div><span>15,7 m</span></div><div class="sim"><span>Kohde 10</span><div class="bar"><i style="width:65%"></i></div><span>14,8 m</span></div><div class="sim"><span>Kohde 11</span><div class="bar"><i style="width:60%"></i></div><span>13,7 m</span></div><div class="sim"><span>Kohde 12</span><div class="bar"><i style="width:68%"></i></div><span>15,4 m</span></div><div class="sim"><span>Kohde 13</span><div class="bar"><i style="width:66%"></i></div><span>15,0 m</span></div><div class="sim"><span>Kohde 14</span><div class="bar"><i style="width:70%"></i></div><span>16,0 m</span></div><div class="sim"><span>Kohde 15</span><div class="bar"><i style="width:65%"></i></div><span>14,8 m</span></div><div class="sim"><span>Kohde 16</span><div class="bar"><i style="width:57%"></i></div><span>13,0 m</span></div><div class="sim"><span>Kohde 17</span><div class="bar"><i style="width:36%"></i></div><span>8,1 m</span></div><div class="sim"><span>Kohde 18</span><div class="bar"><i style="width:30%"></i></div><span>6,9 m</span></div></div>
+  <h3 style="margin-top:32px">Version 1.7.0 testit (19.12.)</h3>
+  <p class="mute">Ennen kuin versio meni robottiin, se testattiin: yksikkötestit (208 läpi), turvasillan testit (kaikki läpi) ja simulaatio Campus Heartin kartalla (10/10). Palkki näyttää, kuinka kauan robotilta kesti päästä kohteeseen (täysi palkki = 130 s).</p>
+  <div class="sims"><div class="sim"><span>Suora kaista itään, 9,5 m</span><div class="bar"><i style="width:25%"></i></div><span>32 s</span></div><div class="sim"><span>Kauas itään, 24 m</span><div class="bar"><i style="width:62%"></i></div><span>80 s</span></div><div class="sim"><span>Katsomon ympäri</span><div class="bar"><i style="width:33%"></i></div><span>43 s</span></div><div class="sim"><span>Läntinen käytävä</span><div class="bar"><i style="width:20%"></i></div><span>26 s</span></div><div class="sim"><span>Kääntyminen takaisin</span><div class="bar"><i style="width:25%"></i></div><span>32 s</span></div><div class="sim"><span>Tuoli reitin vieressä</span><div class="bar"><i style="width:25%"></i></div><span>33 s</span></div><div class="sim"><span>Ihminen astuu eteen</span><div class="bar"><i style="width:28%"></i></div><span>36 s</span></div><div class="sim"><span>Kohde seinien ulkopuolella</span><div class="bar"><i class="stop" style="width:100%"></i></div><span>hylätty</span></div><div class="sim"><span>Reitti tukossa → kiertotie (36 m)</span><div class="bar"><i style="width:96%"></i></div><span>125 s</span></div><div class="sim"><span>Ihminen astuu eteen ja lähtee</span><div class="bar"><i style="width:29%"></i></div><span>38 s</span></div></div>
+  <h3 style="margin-top:36px">Aiemmin: laboratorio (15.12.)</h3>
   <div class="res">
    <div><b>~3 m</b><span>itsenäinen matka 10 sekunnissa (15.12. klo 12.10); aivan ensimmäinen oli 6.12. aiemmissa testeissä, joita en dokumentoinut tarkasti</span></div>
    <div><b>4/4</b><span>peräkkäistä kohdetta (13.26–13.28), paikallaan kääntyen</span></div>
@@ -478,16 +487,11 @@
  <div class="in campus">
   <div>
    <h2>Campus Heart: kaiken on toimittava myös siellä</h2>
-   <p class="lead">Laboratorio on vasta ensimmäinen pysäkki. Siksi ”laboratoriokikkoja” ei ole: lattiaan ei ole teipattu merkkejä, robotti löytää lähtösijaintinsa itse, ja tarkistan jokaisen korjauksen myös kampuskartalla.</p>
-   <ul>
-    <li>Ohjelma käsittelee ”paikkoja”: <b>Laboratorio</b> ja <b>Kampus</b>, kummallakin oma kartta, kieltoalueet ja lähtöpiste.</li>
-    <li>Campus Heartin kartta on valmis: pistepilvestä muokattu 2D-kartta virtuaaliseinineen. Myös Gazebo-simulaatio perustuu siihen.</li>
-    <li>Itsenäiset testit oikealla robotilla Campus Heartissa siirtyvät ensi vuoteen, kun palaan: valmistujaisjuhlan jälkeen tuolit jäivät saliin (17.12.), joten robotille ei ollut tilaa. Tähän asti vapaata aikaa ei ollut: kun olisin voinut testata, laboratorio oli aina varattu tai yliopisto oli jo kiinni (15.12. Campus Heartissa oli juhlatilaisuus ja 16.12. valmistujaisjuhla).</li>
-    <li>Suuressa avoimessa tilassa uusiksi haasteiksi odotetaan lasipintoja ja pidempiä etäisyyksiä.</li>
-   </ul>
+   <p class="lead">Laboratorio oli vasta ensimmäinen askel. En käyttänyt ”laboratoriotemppuja”: lattiassa ei ole merkkejä, ja robotti löytää aloituspaikkansa itse. 18. joulukuuta se toimi myös Campus Heartissa.</p>
+   <ul><li><b>18. joulukuuta:</b> kartoitin Campus Heartin robotilla ja tein siitä navigointikartan (ihmisten jäljet poistettu, virtuaaliseinät).</li><li>Samana päivänä robotti ajoi itsenäisesti: versiolla 1.7.0 se saavutti <b>18 kohdetta 18:sta</b>, pisin 22,8 m, ilman törmäyksiä.</li><li>Yksi komento riittää hallin ylitykseen, ja jos reitti on tukossa, robotti etsii toisen.</li><li>Parannettavaa: katsomon vieressä olevalla kaistalla oli esineitä, joita ei ole kartalla, ja robotti juuttui sinne viisi kertaa 0,5–2,5 minuutiksi ennen kuin löysi tien ulos.</li></ul>
    <a class="vid" href="https://youtu.be/8qie8q1bnBw" target="_blank" rel="noopener"><img src="img/m_vtitle.jpg" alt="" loading="lazy"><span><b>▶ Video YouTubessa</b>TRON1:n itsenäinen A→B-navigointi Campus Heartin Gazebo-simulaatiossa</span></a>
   </div>
-  <figure><img src="img/ch_chairs_1217.jpg" alt="Campus Heart täynnä tuoleja valmistujaisjuhlan jälkeen" loading="lazy"><figcaption>17.12.: valmistujaisjuhlan jälkeen tuolit jäivät saliin, joten robottitesti siirtyy ensi vuoteen</figcaption></figure><figure><img src="img/cc_top.jpg" alt="Kampuksen yläkuvapistepilvi CloudComparessa" loading="lazy"><figcaption>Campus Heart ylhäältä; simulaatiokartta tehtiin tästä</figcaption></figure>
+  <figure><img src="img/ch_chairs_1217.jpg" alt="Campus Heart täynnä tuoleja valmistujaisjuhlan jälkeen" loading="lazy"><figcaption>17.12.: valmistujaisten jälkeen tuolit jäivät halliin; 18.12. halli oli vapaa ja robotti pääsi ajamaan</figcaption></figure><figure><img src="img/cc_top.jpg" alt="Kampuksen yläkuvapistepilvi CloudComparessa" loading="lazy"><figcaption>Campus Heart ylhäältä; simulaatiokartta tehtiin tästä</figcaption></figure>
   <div class="cph"><figure><img src="img/p_ch_stage.jpg" alt="Robotti Campus Heartin lavan edessä, etualalla Dell-kannettava" loading="lazy"><figcaption>Robotti Campus Heartissa, Dellillä käynnissä TRON Control</figcaption></figure><figure><img src="img/p_ch_laptop.jpg" alt="Dell-kannettava ja TRON Control, taustalla robotti" loading="lazy"><figcaption>Kannettavan suunnasta</figcaption></figure><figure><img src="img/p_ch_col2.jpg" alt="Robotti Campus Heartin avoimessa tilassa" loading="lazy"><figcaption>Avoin tila, keskellä pilari</figcaption></figure><figure><img src="img/p_ch_col3.jpg" alt="Robotti pilarin vieressä" loading="lazy"><figcaption>Pilari, josta skannaus alkoi</figcaption></figure><figure><img src="img/p_ch_remote.jpg" alt="Ohjaan robottia kaukosäätimellä kartoituksen aikana" loading="lazy"><figcaption>Ohjaan robottia kaukosäätimellä kartoituksen aikana</figcaption></figure><figure><img src="img/p_ch_hall_laptop.jpg" alt="Robotti aulassa, kannettavalla TRON Control" loading="lazy"><figcaption>Robotti aulassa, kannettavalla TRON Control</figcaption></figure><figure><img src="img/p_ch_stage2.jpg" alt="Robotti lavan edessä" loading="lazy"><figcaption>Robotti lavan edessä</figcaption></figure><figure><img src="img/p_ch_livemap.jpg" alt="Live-pistepilvi Dellillä kartoituksen aikana" loading="lazy"><figcaption>Live-pistepilvi Dellillä kartoituksen aikana</figcaption></figure><figure><img src="img/p_ch_above.jpg" alt="Campus Heart yläkerrasta" loading="lazy"><figcaption>Campus Heart yläkerrasta</figcaption></figure><figure><img src="img/p_ch_hall.jpg" alt="Pitkä aula portaineen ja lavoineen" loading="lazy"><figcaption>Pitkä aula portaineen ja lavoineen</figcaption></figure><figure><img src="img/p_ch_open.jpg" alt="Avoin tila: suuri alue lasipintoineen ja kalusteineen" loading="lazy"><figcaption>Avoin tila: suuri alue lasipintoineen ja kalusteineen</figcaption></figure></div>
  </div>
 </section>
@@ -517,11 +521,11 @@
  <div class="in">
   <h2>Seuraavat askeleet</h2>
   <ol class="next">
-   <li><div><b>Pujottelu Ahdas-tilassa</b>: simulaattorissa robotti ei vielä pääse 3 laatikon välistä. Haluan korjata tämän seuraavassa versiossa.</div></li>
-   <li><div><b>Huonekalujen lähellä</b>: kaappien vieressä robotti joskus epäröi tai pysähtyy. Se on turvallista, mutta sen pitäisi päättää nopeammin.</div></li>
-   <li><div><b>Campus Heart -testi oikealla robotilla</b>: valmiin kartan lataus, kieltoalueiden (lasi) tarkistus, ensimmäinen itsenäinen matka. Ensi vuonna, kun palaan.</div></li>
+   <li><div><b>Juuttuminen ahtaaseen paikkaan</b>: jos robotti ei löydä reittiä 15–20 sekuntiin, sen pitää peruuttaa ja sitten luopua kohteesta selkeällä viestillä, eikä pyöriä paikallaan.</div></li>
+   <li><div><b>Kartan päivitys</b>: katsomon vieressä olevan kaistan esineet kartalle (tai virtuaaliseinä), jotta robotti kiertää ne etukäteen.</div></li>
+   <li><div><b>Mukavuus</b>: Campus Heart oletuspaikaksi ja akun varaus näkyviin TRON Controliin livenä.</div></li>
   </ol>
-  <footer style="margin-top:36px">Lähde: GitHub, <a href="https://github.com/Morganaa-01/Tron-Control/tree/tron-control-1.6.5">Morganaa-01/Tron-Control</a>, haara <i>tron-control-1.6.5</i> (docs/HANDOFF.md, docs/CODE_GUIDE.md, laboratoriomuistiinpanot, lokit). Kuvat: Dellin kuvakaappaukset (loka–joulukuu), TRON Control -kuvat, ruudut 15.–16. joulukuuta kuvatuista videoista, aiemmat ChatGPT-työmuistiinpanot ja <a href="https://youtu.be/8qie8q1bnBw">Gazebo-esittelyvideo</a>.</footer>
+  <footer style="margin-top:36px">Lähde: GitHub, <a href="https://github.com/Morganaa-01/Tron-Control/tree/tron-control-1.7.0">Morganaa-01/Tron-Control</a>, haara <i>tron-control-1.7.0</i> (docs/HANDOFF.md, docs/CODE_GUIDE.md, laboratoriomuistiinpanot, lokit). Kuvat: Dellin kuvakaappaukset (loka–joulukuu), TRON Control -kuvat, ruudut 15.–16. joulukuuta kuvatuista videoista, aiemmat ChatGPT-työmuistiinpanot ja <a href="https://youtu.be/8qie8q1bnBw">Gazebo-esittelyvideo</a>.</footer>
  </div>
 </section>
 
@@ -561,7 +565,12 @@ const vers=[
  ["1.6.2","15.12. illalla","turvavälin pito, matalat esteet, lukitus odottamattomasta liikkeestä, musta laatikko"],
 ["1.6.3","16.12. ip.","Normaali / Ahdas -tila, peruutus, piippaukset + ponnahdusviestit"],
 ["1.6.4","16.12. ip.","kaikki tekstit unkariksi ja englanniksi"],
-["1.6.5","17.12.","siistitty ja englanniksi kommentoitu koodi, uusi koodiopas; robotti toimii samoin, 196 testiä läpi"]
+["1.6.5","17.12.","siistitty ja englanniksi kommentoitu koodi, uusi koodiopas; robotti toimii samoin, 196 testiä läpi"],
+["1.6.6","18.12. ap.","Gazebo: vihreät virtuaaliseinät, kävelevä ihminen sylinterin tilalla"],
+["1.6.7","18.12.","oikea Campus Heart -kartta (V3) uutena paikkana, ihmisten jäljet poistettu"],
+["1.6.8","18.12. ip.","pehmeä saapuminen kohteeseen, ei väärää virhettä ”pysäytä kaikki” -toiminnossa"],
+["1.6.9","18.12. ip.","yksi kohde koko Campus Heartin poikki (aita enintään 40 m), kiertotie tukitulla reitillä"],
+["1.7.0","18.12. ilta","nopeampi Campus Heartissa: unohtaa pois kävelevät ihmiset, turvaohjelma ei voi kaatua; livenä 18/18 kohdetta"]
 ];
 document.getElementById('vers').innerHTML=vers.map((v,i)=>`<div class="ver${i==vers.length-1?' cur':''}"><b>${v[0]}</b><span class="dt">${v[1]}</span><span>${v[2]}</span></div>`).join('');
 

@@ -15,14 +15,14 @@
  <div class="in">
   <div>
    <nav class="lang" aria-label="Nyelv / Language / Kieli"><a href="index.html" lang="en">English</a><a href="hu.html" lang="hu" aria-current="page">Magyar</a><a href="fi.html" lang="fi">Suomi</a></nav>
-   <div class="who">Projekt-áttekintő · Molnár Jennifer · 2026. december 17.</div>
-   <h1>A TRON1 robot a szimulációból a valódi laborba: önálló út A pontból B pontba</h1>
-   <p style="margin-top:16px">Egy LimX TRON1 kerekes-lábas robotnak kell önállóan eljutnia egy kijelölt pontba, előbb a robotikai laborban, később a „Campus Heart” campusterületen. A munka szeptemberben a robot és a dokumentáció megismerésével indult, majd Gazebo-szimulációval folytatódott, és december 6-án a valódi robot először tett meg önállóan egy A→B utat. A rendszer egy saját grafikus vezérlőprogrammal (TRON Control) indítható, így a bemutatóhoz nincs szükség parancssorra.</p>
+   <div class="who">Projekt-áttekintő · Molnár Jennifer · 2026. december 19.</div>
+   <h1>A TRON1 robot a szimulációból a valódi laborba és a Campus Heartba: önálló út A pontból B pontba</h1>
+   <p style="margin-top:16px">Egy LimX TRON1 kerekes-lábas robotnak kell önállóan eljutnia egy kijelölt pontba, előbb a robotikai laborban, később a „Campus Heart” campusterületen. A munka szeptemberben a robot és a dokumentáció megismerésével indult, majd Gazebo-szimulációval folytatódott, és december 6-án a valódi robot először tett meg önállóan egy A→B utat. A rendszer egy saját grafikus vezérlőprogrammal (TRON Control) indítható, így a bemutatóhoz nincs szükség parancssorra. <b>December 18-án a Campus Heartban is sikerült: a robottal feltérképeztem a csarnokot, és még aznap délután 18 célból 18-at önállóan elért, a leghosszabb 22,8 m volt.</b></p>
    <div class="kpis">
     <div class="kpi"><b>12.06.</b><span>első valódi önálló A→B út, kb. 3 m</span></div>
-    <div class="kpi"><b>~7 m</b><span>a leghosszabb elért cél a laborban</span></div>
-    <div class="kpi"><b><em>0</em></b><span>ütközés az 1.6.2-es éles teszten</span></div>
-    <div class="kpi"><b>1.2→1.6.5</b><span>a TRON Control verziói okt. 26. óta</span></div>
+    <div class="kpi"><b>18/18</b><span>önállóan elért cél a Campus Heartban, dec. 18.</span></div>
+    <div class="kpi"><b>22,8 m</b><span>a leghosszabb önálló cél (Campus Heart)</span></div>
+    <div class="kpi"><b>1.2→1.7.0</b><span>a TRON Control verziói okt. 26. óta</span></div>
    </div>
   </div>
   <div class="pics">
@@ -50,8 +50,8 @@
 <section class="band" id="ido">
  <div class="in">
   <h2>Hogyan jutottunk el idáig</h2>
-  <p class="lead">Szeptemberben ismerkedés és első csatlakozás, októberben a ROS-kapcsolat és a saját vezérlőprogram, novemberben térképek és szimuláció, decemberben a valódi, mozgó robot. A szerződésem december 18-ig tart. A Campus Heart teszt a valódi robottal jövőre lesz, amikor visszajövök. <span class="tag prep">előkészítés</span> <span class="tag sim">szimuláció</span> <span class="tag">valódi robot</span> <span class="tag plan">terv</span></p>
-  <div class="months"><div><b>Szeptember</b><span>ismerkedés, dokumentáció, első csatlakozás</span></div><div><b>Október</b><span>ROS-kapcsolat, Dell-környezet, TRON Control</span></div><div><b>November</b><span>térképek, Campus Heart Gazebo-világ</span></div><div><b>December 1–15.</b><span>valódi robot: mozgás, első önálló A→B</span></div><div class="plan"><b>Dec. 16–18.</b><span>átadás; a Campus Heart teszt jövőre</span></div></div>
+  <p class="lead">Szeptemberben ismerkedés és első csatlakozás, októberben a ROS-kapcsolat és a saját vezérlőprogram, novemberben térképek és szimuláció, decemberben a valódi, mozgó robot. A szerződésem december 18-án lejárt, és ezen az utolsó napon a robot önállóan közlekedett a Campus Heartban. <span class="tag prep">előkészítés</span> <span class="tag sim">szimuláció</span> <span class="tag">valódi robot</span> <span class="tag plan">terv</span></p>
+  <div class="months"><div><b>Szeptember</b><span>ismerkedés, dokumentáció, első csatlakozás</span></div><div><b>Október</b><span>ROS-kapcsolat, Dell-környezet, TRON Control</span></div><div><b>November</b><span>térképek, Campus Heart Gazebo-világ</span></div><div><b>December 1–15.</b><span>valódi robot: mozgás, első önálló A→B</span></div><div><b>dec. 17–18.</b><span>Campus Heart térkép és önálló utak a valódi robottal</span></div></div>
   <div class="tl">
    <div class="mon">Szeptember</div>
    <div class="step">
@@ -199,9 +199,10 @@
    </div>
 
    <div class="step">
-    <div class="d">Dec. 17–18.<small>Campus Heart</small></div>
-    <div><h3><span class="tag plan">terv</span>Átadás; a Campus Heart teszt jövőre lesz</h3>
-     <ul><li>Az első önálló A→B utat a Campus Heartban december 17-re terveztem, a kész térképpel és az üvegfelületekkel tiltott zónaként. A diplomaosztó után azonban a székek a teremben maradtak, így nem tudtam letenni a robotot.</li><li>A Campus Heart teszt jövőre lesz, amikor visszajövök. A program és a térkép készen áll rá.</li><li>Átadás: dokumentáció és bemutató. A szerződésem december 18-án zárul.</li></ul></div>
+    <div class="d">12.18.<small>Campus Heart, 1.6.6–1.7.0</small></div>
+    <div><h3><span class="tag">valódi robot</span>Campus Heart: térképezés, aztán önálló A→B egyetlen paranccsal</h3>
+     <ul><li><b>Délelőtt, Gazebo (1.6.6):</b> a professzor kérésére a virtuális falak zöldek lettek, és a henger helyett egy sétáló ember van a szimulációban.</li><li><b>13:40–13:44:</b> a robottal feltérképeztem a Campus Heartot („V3” térkép, 51 × 35 m, elcsúszás nélkül). Ebből készült a navigációs térkép: kitöröltem az emberek nyomait, és virtuális falakat tettem a bejárható rész köré (kb. 300 m²). Ez az 1.6.7.</li><li><b>Délután (1.6.8 → 1.6.9):</b> az első utak 8 m után megálltak a célonkénti biztonsági kerítés miatt. A kerítést helyszínenként állíthatóvá tettem: a Campus Heartban egy céllal végig lehet menni a csarnokon (max. 40 m). Ha egy út el van zárva, a robot másikat keres (szimulációban tesztelve).</li><li><b>17:00–17:20:</b> a naplókból kiderült a hosszú megállások két oka: aki közel lépett és elment, arra a robot 30 másodpercig „emlékezett”, és a biztonsági program háromszor lefagyott. Mindkettőt javítottam az 1.7.0-ban, az emlékezés most 5 másodperc.</li><li><b>18:24–19:10, 1.7.0-s verzió:</b> <b>18 célból 18 sikerült</b>, 0,9 m-től 22,8 m-ig. Ütközés és lefagyás nem volt. Amikor beszorult, magától hátrált, és továbbment.</li><li>Minden út el van mentve (rosbag és naplók), az eredmények fent vannak a GitHubon.</li></ul></div>
+    <div class="ph"><figure><img src="img/ch_v3_nav.jpg" alt="A Campus Heart navigációs térképe (V3): kék = bejárható, zöld = virtuális fal, narancs = kitörölt emberi nyomok" loading="lazy"><figcaption>A Campus Heart navigációs térképe (V3): kék = bejárható, zöld = virtuális fal, narancs = kitörölt emberi nyomok</figcaption></figure><figure><img src="img/gz_walker.jpg" alt="Gazebo: a sétáló ember a henger helyett (1.6.6)" loading="lazy"><figcaption>Gazebo: a sétáló ember a henger helyett (1.6.6)</figcaption></figure></div>
    </div>
 
   </div>
@@ -451,7 +452,7 @@
 <section class="band" id="verziok" style="background:var(--panel)">
  <div class="in">
   <h2>A TRON Control fejlődése</h2>
-  <p class="lead">Minden új verzió a régi mellé települ, így bármikor vissza lehet állni. A jelenlegi: <b>1.6.5</b>. A <a href="https://github.com/Morganaa-01/Tron-Control/blob/tron-control-1.6.5/docs/CODE_GUIDE.md" target="_blank" rel="noopener">kódleírás</a> (angolul) bemutatja a felépítést, a biztonsági rétegeket és minden fájlt.</p>
+  <p class="lead">Minden új verzió a régi mellé települ, így bármikor vissza lehet állni. A jelenlegi: <b>1.7.0</b>. A <a href="https://github.com/Morganaa-01/Tron-Control/blob/tron-control-1.7.0/docs/CODE_GUIDE.md" target="_blank" rel="noopener">kódleírás</a> (angolul) bemutatja a felépítést, a biztonsági rétegeket és minden fájlt.</p>
   <div class="vers" id="vers"></div>
  </div>
 </section>
@@ -459,6 +460,14 @@
 <section class="band dark" id="eredmenyek">
  <div class="in">
   <h2>Eredmények számokban</h2>
+  <div class="res"><div><b>18/18</b><span>önállóan elért cél a Campus Heartban (dec. 18., 1.7.0)</span></div><div><b>22,8 m</b><span>a leghosszabb cél, át a csarnokon</span></div><div><b><em>0</em></b><span>ütközés a Campus Heartban</span></div><div><b>10/10</b><span>Campus Heart szimulációs teszt sikeres, 208 egységteszt sikeres</span></div></div>
+  <h3>December 18., Campus Heart, célról célra (1.7.0)</h3>
+  <p class="mute">Minden sáv egy önálló cél, sorrendben (18:24–19:10). Mind a 18 sikerült. Aznap délután korábban az 1.6.9-es verzió is elért 5 célt (12–25 m).</p>
+  <div class="sims"><div class="sim"><span>Cél 1</span><div class="bar"><i style="width:69%"></i></div><span>15,8 m</span></div><div class="sim"><span>Cél 2</span><div class="bar"><i style="width:89%"></i></div><span>20,3 m</span></div><div class="sim"><span>Cél 3</span><div class="bar"><i style="width:100%"></i></div><span>22,8 m</span></div><div class="sim"><span>Cél 4</span><div class="bar"><i style="width:26%"></i></div><span>6,0 m</span></div><div class="sim"><span>Cél 5</span><div class="bar"><i style="width:15%"></i></div><span>3,5 m</span></div><div class="sim"><span>Cél 6</span><div class="bar"><i style="width:4%"></i></div><span>0,9 m</span></div><div class="sim"><span>Cél 7</span><div class="bar"><i style="width:12%"></i></div><span>2,8 m</span></div><div class="sim"><span>Cél 8</span><div class="bar"><i style="width:50%"></i></div><span>11,3 m</span></div><div class="sim"><span>Cél 9</span><div class="bar"><i style="width:69%"></i></div><span>15,7 m</span></div><div class="sim"><span>Cél 10</span><div class="bar"><i style="width:65%"></i></div><span>14,8 m</span></div><div class="sim"><span>Cél 11</span><div class="bar"><i style="width:60%"></i></div><span>13,7 m</span></div><div class="sim"><span>Cél 12</span><div class="bar"><i style="width:68%"></i></div><span>15,4 m</span></div><div class="sim"><span>Cél 13</span><div class="bar"><i style="width:66%"></i></div><span>15,0 m</span></div><div class="sim"><span>Cél 14</span><div class="bar"><i style="width:70%"></i></div><span>16,0 m</span></div><div class="sim"><span>Cél 15</span><div class="bar"><i style="width:65%"></i></div><span>14,8 m</span></div><div class="sim"><span>Cél 16</span><div class="bar"><i style="width:57%"></i></div><span>13,0 m</span></div><div class="sim"><span>Cél 17</span><div class="bar"><i style="width:36%"></i></div><span>8,1 m</span></div><div class="sim"><span>Cél 18</span><div class="bar"><i style="width:30%"></i></div><span>6,9 m</span></div></div>
+  <h3 style="margin-top:32px">Az 1.7.0-s verzió tesztjei (dec. 19.)</h3>
+  <p class="mute">Mielőtt a robotra került, minden verziót teszteltem: egységtesztek (208 sikeres), a biztonsági híd tesztjei (mind sikeres) és szimuláció a Campus Heart térképén (10/10). A sáv azt mutatja, mennyi idő alatt ért célba a robot (teli sáv = 130 s).</p>
+  <div class="sims"><div class="sim"><span>Egyenes sáv keletre, 9,5 m</span><div class="bar"><i style="width:25%"></i></div><span>32 s</span></div><div class="sim"><span>Messze keletre, 24 m</span><div class="bar"><i style="width:62%"></i></div><span>80 s</span></div><div class="sim"><span>A lelátó megkerülése</span><div class="bar"><i style="width:33%"></i></div><span>43 s</span></div><div class="sim"><span>Nyugati folyosó</span><div class="bar"><i style="width:20%"></i></div><span>26 s</span></div><div class="sim"><span>Visszafordulás</span><div class="bar"><i style="width:25%"></i></div><span>32 s</span></div><div class="sim"><span>Szék az út mellett</span><div class="bar"><i style="width:25%"></i></div><span>33 s</span></div><div class="sim"><span>Ember lép elé</span><div class="bar"><i style="width:28%"></i></div><span>36 s</span></div><div class="sim"><span>Cél a falakon kívül</span><div class="bar"><i class="stop" style="width:100%"></i></div><span>elutasítva</span></div><div class="sim"><span>Elzárt út → kerülő (36 m)</span><div class="bar"><i style="width:96%"></i></div><span>125 s</span></div><div class="sim"><span>Ember elé lép, majd elmegy</span><div class="bar"><i style="width:29%"></i></div><span>38 s</span></div></div>
+  <h3 style="margin-top:36px">Korábban: a labor (dec. 15.)</h3>
   <div class="res">
    <div><b>~3 m</b><span>önálló út 10 s alatt (dec. 15., 12:10); a legelső december 6-án volt, korábbi, részletesen nem dokumentált teszteken</span></div>
    <div><b>4/4</b><span>egymás utáni cél (13:26–13:28), helyben fordulással</span></div>
@@ -479,16 +488,11 @@
  <div class="in campus">
   <div>
    <h2>Campus Heart: minden ott is működjön</h2>
-   <p class="lead">A labor csak az első állomás. Ezért nincs „labortrükk”: nincs padlóra ragasztott jel, a kezdőpozíciót a robot maga találja meg, és minden javítást a campus térképén is ellenőrzök.</p>
-   <ul>
-    <li>A program „helyszíneket” kezel: <b>Labor</b> és <b>Campus</b>, mindegyiknek saját térképe, tiltott zónái és kezdőpontja van.</li>
-    <li>A Campus Heart térképe elkészült: a pontfelhőből szerkesztett 2D térkép virtuális falakkal. Erre épül a Gazebo-szimuláció is.</li>
-    <li>Az önálló tesztek a valódi robottal a Campus Heartban jövőre lesznek, amikor visszajövök: a diplomaosztó után a székek a teremben maradtak (dec. 17.), így nem volt hely a robotnak. Eddig nem volt rá szabad idősáv: amikor tesztelhettem volna, a labor mindig foglalt volt, vagy az egyetem már zárva volt (dec. 15-én ünnepség, dec. 16-án diplomaosztó volt a Campus Heartban).</li>
-    <li>A nagy, nyitott térben várhatóan az üvegfelületek és a nagyobb távolságok lesznek az új kihívás.</li>
-   </ul>
+   <p class="lead">A labor csak az első lépés volt. Nem használtam „labortrükköket”: nincs jel a padlón, a robot magától találja meg a kiindulási helyét. December 18-án a Campus Heartban is működött.</p>
+   <ul><li><b>December 18.:</b> a robottal feltérképeztem a Campus Heartot, és navigációs térképet készítettem belőle (emberi nyomok törölve, virtuális falak).</li><li>Ugyanaznap a robot önállóan közlekedett: az 1.7.0-s verzióval <b>18 célból 18-at elért</b>, a leghosszabb 22,8 m volt, ütközés nélkül.</li><li>Egy parancs elég, hogy átmenjen a csarnokon, és ha egy út el van zárva, másikat keres.</li><li>Még javítandó: a lelátó melletti egyik sávban olyan tárgyak voltak, amik nincsenek a térképen. Ott a robot ötször beszorult 0,5–2,5 percre, mielőtt kitalált.</li></ul>
    <a class="vid" href="https://youtu.be/8qie8q1bnBw" target="_blank" rel="noopener"><img src="img/m_vtitle.jpg" alt="" loading="lazy"><span><b>▶ Videó a YouTube-on</b>TRON1 önálló A→B navigáció a Campus Heart Gazebo-szimulációjában</span></a>
   </div>
-  <figure><img src="img/ch_chairs_1217.jpg" alt="A Campus Heart tele székekkel a diplomaosztó után" loading="lazy"><figcaption>Dec. 17.: a diplomaosztó után a székek a teremben maradtak, ezért a robotteszt jövőre lesz</figcaption></figure><figure><img src="img/cc_top.jpg" alt="A campus felülnézeti pontfelhője CloudCompare-ben" loading="lazy"><figcaption>A Campus Heart felülnézetből, ebből készült a szimulációs térkép</figcaption></figure>
+  <figure><img src="img/ch_chairs_1217.jpg" alt="A Campus Heart tele székekkel a diplomaosztó után" loading="lazy"><figcaption>Dec. 17.: a ballagás után a székek a csarnokban maradtak; dec. 18-án szabad volt a csarnok, és a robot mehetett</figcaption></figure><figure><img src="img/cc_top.jpg" alt="A campus felülnézeti pontfelhője CloudCompare-ben" loading="lazy"><figcaption>A Campus Heart felülnézetből, ebből készült a szimulációs térkép</figcaption></figure>
   <div class="cph"><figure><img src="img/p_ch_stage.jpg" alt="A robot a Campus Heart színpada előtt, előtérben a Dell laptop" loading="lazy"><figcaption>A robot a Campus Heartban, a Dellen fut a TRON Control</figcaption></figure><figure><img src="img/p_ch_laptop.jpg" alt="A Dell laptop a TRON Controllal, háttérben a robot" loading="lazy"><figcaption>A laptop felől</figcaption></figure><figure><img src="img/p_ch_col2.jpg" alt="A robot a Campus Heart nyitott terében" loading="lazy"><figcaption>A nyitott tér, középen az oszlop</figcaption></figure><figure><img src="img/p_ch_col3.jpg" alt="A robot az oszlop mellett" loading="lazy"><figcaption>Az oszlop, ahonnan a szkennelés indult</figcaption></figure><figure><img src="img/p_ch_remote.jpg" alt="Térképezés közben távirányítóval vezetem a robotot" loading="lazy"><figcaption>Térképezés közben távirányítóval vezetem a robotot</figcaption></figure><figure><img src="img/p_ch_hall_laptop.jpg" alt="A robot a csarnokban, a laptopon a TRON Control" loading="lazy"><figcaption>A robot a csarnokban, a laptopon a TRON Control</figcaption></figure><figure><img src="img/p_ch_stage2.jpg" alt="A robot a színpad előtt" loading="lazy"><figcaption>A robot a színpad előtt</figcaption></figure><figure><img src="img/p_ch_livemap.jpg" alt="Élő pontfelhő a Dellen térképezés közben" loading="lazy"><figcaption>Élő pontfelhő a Dellen térképezés közben</figcaption></figure><figure><img src="img/p_ch_above.jpg" alt="A Campus Heart az emeletről" loading="lazy"><figcaption>A Campus Heart az emeletről</figcaption></figure><figure><img src="img/p_ch_hall.jpg" alt="A hosszú csarnok lépcsőkkel és a színpaddal" loading="lazy"><figcaption>A hosszú csarnok lépcsőkkel és a színpaddal</figcaption></figure><figure><img src="img/p_ch_open.jpg" alt="A nyitott tér: nagy terület üveggel és bútorokkal" loading="lazy"><figcaption>A nyitott tér: nagy terület üveggel és bútorokkal</figcaption></figure></div>
  </div>
 </section>
@@ -518,11 +522,11 @@
  <div class="in">
   <h2>Következő lépések</h2>
   <ol class="next">
-   <li><div><b>Szlalom Szűk módban</b>: a szimulátorban a robot még nem tud 3 doboz között kanyarogni. Ezt a következő verzióban szeretném megoldani.</div></li>
-   <li><div><b>Bútorok közelében</b>: a szekrényeknél a robot néha tétovázik vagy megáll. Ez biztonságos, de gyorsabban kellene döntenie.</div></li>
-   <li><div><b>Campus Heart teszt a valódi robottal</b>: a kész térkép betöltése, a tiltott zónák (üveg) ellenőrzése, első önálló út. Jövőre, amikor visszajövök.</div></li>
+   <li><div><b>Beszorulás szűk helyen</b>: ha a robot 15–20 másodpercig nem talál utat, hátráljon, utána adja fel a célt, és írja ki érthetően, egy helyben forgás helyett.</div></li>
+   <li><div><b>Térkép frissítése</b>: a lelátó melletti sáv tárgyai kerüljenek fel a térképre (vagy virtuális fal), hogy a robot előre kikerülje őket.</div></li>
+   <li><div><b>Kényelem</b>: a Campus Heart legyen az alapértelmezett helyszín, és a TRON Control mutassa élőben az akkut.</div></li>
   </ol>
-  <footer style="margin-top:36px">Forrás: GitHub, <a href="https://github.com/Morganaa-01/Tron-Control/tree/tron-control-1.6.5">Morganaa-01/Tron-Control</a>, ág: <i>tron-control-1.6.5</i> (docs/HANDOFF.md, docs/CODE_GUIDE.md, laborjegyzetek, naplók). Képek: a Dell képernyőképei (okt.–dec.), TRON Control-képek, a dec. 15–16-i videók kockái, a korábbi ChatGPT-s munkajegyzetek és a <a href="https://youtu.be/8qie8q1bnBw">Gazebo-bemutató videó</a>.</footer>
+  <footer style="margin-top:36px">Forrás: GitHub, <a href="https://github.com/Morganaa-01/Tron-Control/tree/tron-control-1.7.0">Morganaa-01/Tron-Control</a>, ág: <i>tron-control-1.7.0</i> (docs/HANDOFF.md, docs/CODE_GUIDE.md, laborjegyzetek, naplók). Képek: a Dell képernyőképei (okt.–dec.), TRON Control-képek, a dec. 15–16-i videók kockái, a korábbi ChatGPT-s munkajegyzetek és a <a href="https://youtu.be/8qie8q1bnBw">Gazebo-bemutató videó</a>.</footer>
  </div>
 </section>
 
@@ -562,7 +566,12 @@ const vers=[
  ["1.6.2","dec. 15. este","távolságtartás, alacsony akadályok, idegen mozgás zárolása, fekete doboz"],
 ["1.6.3","dec. 16. du.","Normál / Szűk mód, hátrálás, sípolás + felugró üzenetek"],
 ["1.6.4","dec. 16. du.","minden szöveg magyarul és angolul"],
-["1.6.5","dec. 17.","rendbe tett, angolul kommentelt kód, új kódleírás; a robot ugyanúgy működik, 196 teszt sikeres"]
+["1.6.5","dec. 17.","rendbe tett, angolul kommentelt kód, új kódleírás; a robot ugyanúgy működik, 196 teszt sikeres"],
+["1.6.6","dec. 18. de.","Gazebo: zöld virtuális falak, sétáló ember a henger helyett"],
+["1.6.7","dec. 18.","a valódi Campus Heart térkép (V3) új helyszínként, emberi nyomok törölve"],
+["1.6.8","dec. 18. du.","sima érkezés a célba, nincs téves hiba a „mindent leállít”-nál"],
+["1.6.9","dec. 18. du.","egy céllal az egész Campus Hearton át (kerítés max. 40 m), kerülő elzárt útnál"],
+["1.7.0","dec. 18. este","gyorsabb a Campus Heartban: elfelejti az elsétáló embereket, a biztonsági program nem fagyhat le; élesben 18/18 cél"]
 ];
 document.getElementById('vers').innerHTML=vers.map((v,i)=>`<div class="ver${i==vers.length-1?' cur':''}"><b>${v[0]}</b><span class="dt">${v[1]}</span><span>${v[2]}</span></div>`).join('');
 

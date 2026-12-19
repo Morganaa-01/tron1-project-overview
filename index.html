@@ -14,14 +14,14 @@
  <div class="in">
   <div>
    <nav class="lang" aria-label="Nyelv / Language / Kieli"><a href="index.html" lang="en" aria-current="page">English</a><a href="hu.html" lang="hu">Magyar</a><a href="fi.html" lang="fi">Suomi</a></nav>
-   <div class="who">Project overview · Jennifer Molnár · 17 December 2026</div>
-   <h1>The TRON1 robot from simulation to the real lab: autonomous travel from point A to point B</h1>
-   <p style="margin-top:16px">The goal of my project: a LimX TRON1 wheel-legged robot drives to a chosen point on its own. First in the robotics lab, later in the Campus Heart area. In September I started by learning about the robot and reading the documentation. Then I worked in Gazebo simulation. On 6 December the real robot made its first autonomous trip from A to B. Everything starts from my own control program (TRON Control), so the demo does not need the command line.</p>
+   <div class="who">Project overview · Jennifer Molnár · 19 December 2026</div>
+   <h1>The TRON1 robot from simulation to the real lab and Campus Heart: autonomous travel from point A to point B</h1>
+   <p style="margin-top:16px">The goal of my project: a LimX TRON1 wheel-legged robot drives to a chosen point on its own. First in the robotics lab, later in the Campus Heart area. In September I started by learning about the robot and reading the documentation. Then I worked in Gazebo simulation. On 6 December the real robot made its first autonomous trip from A to B. Everything starts from my own control program (TRON Control), so the demo does not need the command line. <b>On 18 December it worked in Campus Heart too: I mapped the hall with the robot, and the same afternoon it reached 18 goals out of 18 on its own, up to 22.8 m away.</b></p>
    <div class="kpis">
     <div class="kpi"><b>6 Dec</b><span>first real autonomous A→B trip, about 3 m</span></div>
-    <div class="kpi"><b>~7 m</b><span>longest goal reached in the lab</span></div>
-    <div class="kpi"><b><em>0</em></b><span>collisions in the live 1.6.2 test</span></div>
-    <div class="kpi"><b>1.2→1.6.5</b><span>TRON Control versions since 26 Oct</span></div>
+    <div class="kpi"><b>18/18</b><span>autonomous goals reached in Campus Heart on 18 Dec</span></div>
+    <div class="kpi"><b>22.8 m</b><span>longest autonomous goal (Campus Heart)</span></div>
+    <div class="kpi"><b>1.2→1.7.0</b><span>TRON Control versions since 26 Oct</span></div>
    </div>
   </div>
   <div class="pics">
@@ -49,8 +49,8 @@
 <section class="band" id="ido">
  <div class="in">
   <h2>How we got here</h2>
-  <p class="lead">September: learning about the robot and first tries to connect. October: ROS connection and my own control program. November: maps and simulation. December: the real robot moves. My contract ends on 18 December. The Campus Heart test with the real robot moves to next year, when I come back. <span class="tag prep">preparation</span> <span class="tag sim">simulation</span> <span class="tag">real robot</span> <span class="tag plan">plan</span></p>
-  <div class="months"><div><b>September</b><span>learning, documentation, first connection</span></div><div><b>October</b><span>ROS connection, Dell setup, TRON Control</span></div><div><b>November</b><span>maps, Campus Heart Gazebo world</span></div><div><b>1–15 December</b><span>real robot: motion, first autonomous A→B</span></div><div class="plan"><b>16–18 Dec</b><span>handover; Campus Heart test next year</span></div></div>
+  <p class="lead">September: learning about the robot and first tries to connect. October: ROS connection and my own control program. November: maps and simulation. December: the real robot moves. My contract ended on 18 December, and on that last day the robot drove autonomously in Campus Heart. <span class="tag prep">preparation</span> <span class="tag sim">simulation</span> <span class="tag">real robot</span> <span class="tag plan">plan</span></p>
+  <div class="months"><div><b>September</b><span>learning, documentation, first connection</span></div><div><b>October</b><span>ROS connection, Dell setup, TRON Control</span></div><div><b>November</b><span>maps, Campus Heart Gazebo world</span></div><div><b>1–15 December</b><span>real robot: motion, first autonomous A→B</span></div><div><b>17–18 Dec</b><span>Campus Heart map and autonomous runs with the real robot</span></div></div>
   <div class="tl">
    <div class="mon">September</div>
    <div class="step">
@@ -198,9 +198,10 @@
    </div>
 
    <div class="step">
-    <div class="d">17–18 Dec<small>Campus Heart</small></div>
-    <div><h3><span class="tag plan">plan</span>Handover; the Campus Heart test moves to next year</h3>
-     <ul><li>I planned the first autonomous A→B trip in Campus Heart for 17 December, with the finished map and the glass surfaces as keep-out zones. But after the graduation ceremony the chairs stayed in the hall, so I could not put the robot down there.</li><li>The Campus Heart test moves to next year, when I come back. The program and the map are ready for it.</li><li>Handover: documentation and demo. My contract ends on 18 December.</li></ul></div>
+    <div class="d">18 Dec<small>Campus Heart, 1.6.6–1.7.0</small></div>
+    <div><h3><span class="tag">real robot</span>Campus Heart: mapping, then autonomous A→B with one command</h3>
+     <ul><li><b>Morning, Gazebo (1.6.6):</b> the professor asked for green virtual walls and a walking person instead of the cylinder. Both are in the simulation now.</li><li><b>13:40–13:44:</b> I mapped Campus Heart with the robot (map “V3”, 51 × 35 m, no drift). From it I made the navigation map: people’s trails erased, virtual walls around the reachable area (about 300 m²). Version 1.6.7.</li><li><b>Afternoon (1.6.8 → 1.6.9):</b> the first runs stopped after 8 m because of the per-goal safety fence. I made the fence depend on the site: in Campus Heart one goal can go across the whole hall (max 40 m). If a way is blocked, the robot finds another one (tested in simulation).</li><li><b>17:00–17:20:</b> from the logs I found two causes of long stops: people who stepped close and walked away were “remembered” for 30 s, and the safety program crashed three times. Both fixed in 1.7.0; the memory is 5 s now.</li><li><b>18:24–19:10, version 1.7.0:</b> <b>18 goals out of 18 reached</b>, from 0.9 m up to 22.8 m. No collision, no crash. When it got stuck, it backed out by itself and continued.</li><li>Every run is saved (rosbag + logs), and the results are on GitHub.</li></ul></div>
+    <div class="ph"><figure><img src="img/ch_v3_nav.jpg" alt="The Campus Heart navigation map (V3): blue = reachable, green = virtual wall, orange = erased people trails" loading="lazy"><figcaption>The Campus Heart navigation map (V3): blue = reachable, green = virtual wall, orange = erased people trails</figcaption></figure><figure><img src="img/gz_walker.jpg" alt="Gazebo: the walking person that replaces the cylinder (1.6.6)" loading="lazy"><figcaption>Gazebo: the walking person that replaces the cylinder (1.6.6)</figcaption></figure></div>
    </div>
 
   </div>
@@ -450,7 +451,7 @@
 <section class="band" id="verziok" style="background:var(--panel)">
  <div class="in">
   <h2>How TRON Control evolved</h2>
-  <p class="lead">Each new version installs next to the old one, so I can always go back. Current version: <b>1.6.5</b>. The <a href="https://github.com/Morganaa-01/Tron-Control/blob/tron-control-1.6.5/docs/CODE_GUIDE.md" target="_blank" rel="noopener">code guide</a> explains the architecture, the safety layers and every file.</p>
+  <p class="lead">Each new version installs next to the old one, so I can always go back. Current version: <b>1.7.0</b>. The <a href="https://github.com/Morganaa-01/Tron-Control/blob/tron-control-1.7.0/docs/CODE_GUIDE.md" target="_blank" rel="noopener">code guide</a> explains the architecture, the safety layers and every file.</p>
   <div class="vers" id="vers"></div>
  </div>
 </section>
@@ -458,6 +459,14 @@
 <section class="band dark" id="eredmenyek">
  <div class="in">
   <h2>Results in numbers</h2>
+  <div class="res"><div><b>18/18</b><span>autonomous goals reached in Campus Heart (18 Dec, version 1.7.0)</span></div><div><b>22.8 m</b><span>longest goal, across the hall</span></div><div><b><em>0</em></b><span>collisions in Campus Heart</span></div><div><b>10/10</b><span>Campus Heart simulation tests passed, 208 unit tests pass</span></div></div>
+  <h3>18 December, Campus Heart, goal by goal (version 1.7.0)</h3>
+  <p class="mute">Each bar is one autonomous goal, in order (18:24–19:10). All 18 were reached. Earlier that afternoon version 1.6.9 also reached 5 goals (12–25 m).</p>
+  <div class="sims"><div class="sim"><span>Goal 1</span><div class="bar"><i style="width:69%"></i></div><span>15.8 m</span></div><div class="sim"><span>Goal 2</span><div class="bar"><i style="width:89%"></i></div><span>20.3 m</span></div><div class="sim"><span>Goal 3</span><div class="bar"><i style="width:100%"></i></div><span>22.8 m</span></div><div class="sim"><span>Goal 4</span><div class="bar"><i style="width:26%"></i></div><span>6.0 m</span></div><div class="sim"><span>Goal 5</span><div class="bar"><i style="width:15%"></i></div><span>3.5 m</span></div><div class="sim"><span>Goal 6</span><div class="bar"><i style="width:4%"></i></div><span>0.9 m</span></div><div class="sim"><span>Goal 7</span><div class="bar"><i style="width:12%"></i></div><span>2.8 m</span></div><div class="sim"><span>Goal 8</span><div class="bar"><i style="width:50%"></i></div><span>11.3 m</span></div><div class="sim"><span>Goal 9</span><div class="bar"><i style="width:69%"></i></div><span>15.7 m</span></div><div class="sim"><span>Goal 10</span><div class="bar"><i style="width:65%"></i></div><span>14.8 m</span></div><div class="sim"><span>Goal 11</span><div class="bar"><i style="width:60%"></i></div><span>13.7 m</span></div><div class="sim"><span>Goal 12</span><div class="bar"><i style="width:68%"></i></div><span>15.4 m</span></div><div class="sim"><span>Goal 13</span><div class="bar"><i style="width:66%"></i></div><span>15.0 m</span></div><div class="sim"><span>Goal 14</span><div class="bar"><i style="width:70%"></i></div><span>16.0 m</span></div><div class="sim"><span>Goal 15</span><div class="bar"><i style="width:65%"></i></div><span>14.8 m</span></div><div class="sim"><span>Goal 16</span><div class="bar"><i style="width:57%"></i></div><span>13.0 m</span></div><div class="sim"><span>Goal 17</span><div class="bar"><i style="width:36%"></i></div><span>8.1 m</span></div><div class="sim"><span>Goal 18</span><div class="bar"><i style="width:30%"></i></div><span>6.9 m</span></div></div>
+  <h3 style="margin-top:32px">Tests of version 1.7.0 (19 Dec)</h3>
+  <p class="mute">Before it went to the robot, every version was tested: unit tests (208 pass), safety bridge tests (all pass) and simulation on the Campus Heart map (10/10). The bar shows how long the robot needed to reach the goal (full bar = 130 s).</p>
+  <div class="sims"><div class="sim"><span>Straight lane east, 9.5 m</span><div class="bar"><i style="width:25%"></i></div><span>32 s</span></div><div class="sim"><span>Far east, 24 m</span><div class="bar"><i style="width:62%"></i></div><span>80 s</span></div><div class="sim"><span>Around the stand</span><div class="bar"><i style="width:33%"></i></div><span>43 s</span></div><div class="sim"><span>West corridor</span><div class="bar"><i style="width:20%"></i></div><span>26 s</span></div><div class="sim"><span>Turn back</span><div class="bar"><i style="width:25%"></i></div><span>32 s</span></div><div class="sim"><span>Chair beside the path</span><div class="bar"><i style="width:25%"></i></div><span>33 s</span></div><div class="sim"><span>Person steps in front</span><div class="bar"><i style="width:28%"></i></div><span>36 s</span></div><div class="sim"><span>Goal outside the walls</span><div class="bar"><i class="stop" style="width:100%"></i></div><span>rejected</span></div><div class="sim"><span>Way blocked → detour (36 m)</span><div class="bar"><i style="width:96%"></i></div><span>125 s</span></div><div class="sim"><span>Person steps in, walks away</span><div class="bar"><i style="width:29%"></i></div><span>38 s</span></div></div>
+  <h3 style="margin-top:36px">Earlier: the lab (15 Dec)</h3>
   <div class="res">
    <div><b>~3 m</b><span>autonomous trip in 10 s (15 Dec, 12:10); the very first one was on 6 Dec, in earlier tests that I did not document in detail</span></div>
    <div><b>4/4</b><span>goals in a row (13:26–13:28), turning on the spot</span></div>
@@ -478,16 +487,11 @@
  <div class="in campus">
   <div>
    <h2>Campus Heart: it has to work there too</h2>
-   <p class="lead">The lab is only the first step. So I use no “lab tricks”: there are no markers on the floor, the robot finds its start position by itself, and I test every fix on the campus map too.</p>
-   <ul>
-    <li>The program has “sites”: <b>Lab</b> and <b>Campus</b>, each with its own map, keep-out zones and start point.</li>
-    <li>The Campus Heart map is done: a 2D map edited from the point cloud, with virtual walls. The Gazebo simulation is built on it too.</li>
-    <li>The autonomous tests with the real robot in Campus Heart move to next year, when I come back: after the graduation ceremony the chairs stayed in the hall (17 Dec), so there was no room for the robot. Until now there was no free time slot: when I could test, the lab was always busy or the university was already closed (on 15 Dec there was a celebration and on 16 Dec a graduation ceremony in Campus Heart).</li>
-    <li>In the large open space, I expect glass surfaces and longer distances to be the new challenges.</li>
-   </ul>
+   <p class="lead">The lab was only the first step. I used no “lab tricks”: no markers on the floor, the robot finds its start position by itself. On 18 December it worked in Campus Heart too.</p>
+   <ul><li><b>18 December:</b> I mapped Campus Heart with the robot and made a navigation map from it (people trails erased, virtual walls).</li><li>The same day the robot drove autonomously: with version 1.7.0 it reached <b>18 goals out of 18</b>, the longest 22.8 m, with no collision.</li><li>One command is enough to cross the hall, and if a way is blocked, the robot looks for another one.</li><li>Still to improve: in one lane near the stand there were objects that are not on the map, and the robot got stuck there for 0.5–2.5 minutes five times before it found its way out.</li></ul>
    <a class="vid" href="https://youtu.be/8qie8q1bnBw" target="_blank" rel="noopener"><img src="img/m_vtitle.jpg" alt="" loading="lazy"><span><b>▶ Video on YouTube</b>TRON1 autonomous A→B navigation in the Campus Heart Gazebo simulation</span></a>
   </div>
-  <figure><img src="img/ch_chairs_1217.jpg" alt="Campus Heart full of chairs after the graduation ceremony" loading="lazy"><figcaption>17 Dec: after the graduation ceremony the chairs stayed in the hall, so the robot test moves to next year</figcaption></figure><figure><img src="img/cc_top.jpg" alt="Top-view point cloud of the campus in CloudCompare" loading="lazy"><figcaption>Campus Heart from above; the simulation map was made from this</figcaption></figure>
+  <figure><img src="img/ch_chairs_1217.jpg" alt="Campus Heart full of chairs after the graduation ceremony" loading="lazy"><figcaption>17 Dec: after the graduation ceremony the chairs stayed in the hall; on 18 Dec the hall was free and the robot could drive</figcaption></figure><figure><img src="img/cc_top.jpg" alt="Top-view point cloud of the campus in CloudCompare" loading="lazy"><figcaption>Campus Heart from above; the simulation map was made from this</figcaption></figure>
   <div class="cph"><figure><img src="img/p_ch_stage.jpg" alt="The robot in front of the Campus Heart stage, the Dell laptop in the foreground" loading="lazy"><figcaption>The robot in Campus Heart, TRON Control running on the Dell</figcaption></figure><figure><img src="img/p_ch_laptop.jpg" alt="The Dell laptop with TRON Control, the robot behind it" loading="lazy"><figcaption>From the laptop</figcaption></figure><figure><img src="img/p_ch_col2.jpg" alt="The robot in the open space of Campus Heart" loading="lazy"><figcaption>The open space, with the column in the middle</figcaption></figure><figure><img src="img/p_ch_col3.jpg" alt="The robot next to the column" loading="lazy"><figcaption>The column where the scan started</figcaption></figure><figure><img src="img/p_ch_remote.jpg" alt="Driving the robot with the remote during mapping" loading="lazy"><figcaption>Driving the robot with the remote during mapping</figcaption></figure><figure><img src="img/p_ch_hall_laptop.jpg" alt="The robot in the hall, TRON Control on the laptop" loading="lazy"><figcaption>The robot in the hall, TRON Control on the laptop</figcaption></figure><figure><img src="img/p_ch_stage2.jpg" alt="The robot in front of the stage" loading="lazy"><figcaption>The robot in front of the stage</figcaption></figure><figure><img src="img/p_ch_livemap.jpg" alt="The live point cloud on the Dell while mapping" loading="lazy"><figcaption>The live point cloud on the Dell while mapping</figcaption></figure><figure><img src="img/p_ch_above.jpg" alt="Campus Heart from the upper floor" loading="lazy"><figcaption>Campus Heart from the upper floor</figcaption></figure><figure><img src="img/p_ch_hall.jpg" alt="The long hall with stairs and the stage" loading="lazy"><figcaption>The long hall with stairs and the stage</figcaption></figure><figure><img src="img/p_ch_open.jpg" alt="The open area: a large space with glass and furniture" loading="lazy"><figcaption>The open area: a large space with glass and furniture</figcaption></figure></div>
  </div>
 </section>
@@ -517,11 +521,11 @@
  <div class="in">
   <h2>Next steps</h2>
   <ol class="next">
-   <li><div><b>Slalom in Tight mode</b>: in the simulator the robot cannot yet drive between 3 boxes. I want to fix this in the next version.</div></li>
-   <li><div><b>Close to furniture</b>: near the lockers the robot sometimes hesitates or stops. It is safe, but it should decide faster.</div></li>
-   <li><div><b>Campus Heart test with the real robot</b>: loading the finished map, checking keep-out zones (glass), first autonomous trip. Next year, when I come back.</div></li>
+   <li><div><b>Stuck in a narrow spot</b>: if the robot finds no path for 15–20 s, it should back out and then give up the goal with a clear message, instead of turning on the spot.</div></li>
+   <li><div><b>Map update</b>: add the objects in the lane near the stand to the map (or a virtual wall), so the robot plans around them.</div></li>
+   <li><div><b>Comfort</b>: Campus Heart as the default site, live battery level in TRON Control.</div></li>
   </ol>
-  <footer style="margin-top:36px">Source: GitHub, <a href="https://github.com/Morganaa-01/Tron-Control/tree/tron-control-1.6.5">Morganaa-01/Tron-Control</a>, branch <i>tron-control-1.6.5</i> (docs/HANDOFF.md, docs/CODE_GUIDE.md, lab notes, logs). Images: screenshots from the Dell (Oct–Dec), TRON Control images, frames from the 15–16 December videos, earlier ChatGPT work notes and the <a href="https://youtu.be/8qie8q1bnBw">Gazebo demo video</a>.</footer>
+  <footer style="margin-top:36px">Source: GitHub, <a href="https://github.com/Morganaa-01/Tron-Control/tree/tron-control-1.7.0">Morganaa-01/Tron-Control</a>, branch <i>tron-control-1.7.0</i> (docs/HANDOFF.md, docs/CODE_GUIDE.md, lab notes, logs). Images: screenshots from the Dell (Oct–Dec), TRON Control images, frames from the 15–16 December videos, earlier ChatGPT work notes and the <a href="https://youtu.be/8qie8q1bnBw">Gazebo demo video</a>.</footer>
  </div>
 </section>
 
@@ -561,7 +565,12 @@ const vers=[
  ["1.6.2","15 Dec evening","clearance keeping, low obstacles, lock on unexpected motion, black box"],
 ["1.6.3","16 Dec p.m.","Normal / Tight mode, backing out, beeps + pop-up messages"],
 ["1.6.4","16 Dec p.m.","every text in Hungarian and English"],
-["1.6.5","17 Dec","code cleaned up and commented in English, new code guide; the robot works the same, 196 tests pass"]
+["1.6.5","17 Dec","code cleaned up and commented in English, new code guide; the robot works the same, 196 tests pass"],
+["1.6.6","18 Dec a.m.","Gazebo: green virtual walls, walking person instead of the cylinder"],
+["1.6.7","18 Dec","real Campus Heart map (V3) as a new site, people trails erased"],
+["1.6.8","18 Dec p.m.","smooth arrival at the goal, no false error at “stop all”"],
+["1.6.9","18 Dec p.m.","one goal across the whole Campus Heart (fence up to 40 m), detour when a way is blocked"],
+["1.7.0","18 Dec evening","faster in Campus Heart: forgets people who walk away, safety program cannot crash; 18/18 goals live"]
 ];
 document.getElementById('vers').innerHTML=vers.map((v,i)=>`<div class="ver${i==vers.length-1?' cur':''}"><b>${v[0]}</b><span class="dt">${v[1]}</span><span>${v[2]}</span></div>`).join('');
 
