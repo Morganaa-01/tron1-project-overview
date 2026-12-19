@@ -22,7 +22,7 @@
     <div class="kpi"><b>12.06.</b><span>első valódi önálló A→B út, kb. 3 m</span></div>
     <div class="kpi"><b>18/18</b><span>önállóan elért cél a Campus Heartban, dec. 18.</span></div>
     <div class="kpi"><b>22,8 m</b><span>a leghosszabb önálló cél (Campus Heart)</span></div>
-    <div class="kpi"><b>1.2→1.7.0</b><span>a TRON Control verziói okt. 26. óta</span></div>
+    <div class="kpi"><b>1.2→1.7.1</b><span>a TRON Control verziói okt. 26. óta</span></div>
    </div>
   </div>
   <div class="pics">
@@ -452,7 +452,7 @@
 <section class="band" id="verziok" style="background:var(--panel)">
  <div class="in">
   <h2>A TRON Control fejlődése</h2>
-  <p class="lead">Minden új verzió a régi mellé települ, így bármikor vissza lehet állni. A jelenlegi: <b>1.7.0</b>. A <a href="https://github.com/Morganaa-01/Tron-Control/blob/tron-control-1.7.0/docs/CODE_GUIDE.md" target="_blank" rel="noopener">kódleírás</a> (angolul) bemutatja a felépítést, a biztonsági rétegeket és minden fájlt.</p>
+  <p class="lead">Minden új verzió a régi mellé települ, így bármikor vissza lehet állni. A jelenlegi: <b>1.7.1</b>. A <a href="https://github.com/Morganaa-01/Tron-Control/blob/tron-control-1.7.1/docs/CODE_GUIDE.md" target="_blank" rel="noopener">kódleírás</a> (angolul) bemutatja a felépítést, a biztonsági rétegeket és minden fájlt.</p>
   <div class="vers" id="vers"></div>
  </div>
 </section>
@@ -523,6 +523,10 @@
   <h3 style="margin-top:30px">Négy lépés a szkenneléstől a vezetésig</h3>
   <div class="msteps"><figure><img src="img/ch_v3_raw.jpg" alt="Nyers 2D térkép" loading="lazy"><figcaption><b><span class="n">1</span>Nyers 2D térkép</b>A 3D pontfelhőből készül: a padlót vízszintesre igazítom, aztán ami a robot magasságában van, az fal lesz (kék).</figcaption></figure><figure><img src="img/ch_v3_clean.jpg" alt="Tisztított térkép" loading="lazy"><figcaption><b><span class="n">2</span>Tisztított térkép</b>Az emberek nyomait törlöm, így a tervező nem hiszi, hogy falak vannak a csarnok közepén.</figcaption></figure><figure><img src="img/ch_v3_navmap.jpg" alt="Navigációs térkép" loading="lazy"><figcaption><b><span class="n">3</span>Navigációs térkép</b>Zöld vonal: virtuális fal a megengedett terület körül. Zöld terület: ahol a robot közlekedhet, biztonságos távolságot tartva mindentől.</figcaption></figure><figure><img src="img/ch_v3_paths.jpg" alt="Az igazi út" loading="lazy"><figcaption><b><span class="n">4</span>Az igazi út</b>A robot valódi útvonala december 18-án, 18:24–19:10 között. A szín az idővel változik: az elején rózsaszín, aztán kék és zöld, a végén sárga.</figcaption></figure></div>
   <figure class="bigmap"><img src="img/ch_v3_paths_big.jpg" alt="December 18. összes önálló útvonala a Campus Heart térképén (18:24–19:10, 1.7.0-s verzió). A szín az idővel változik: rózsaszín → kék → zöld → sárga." loading="lazy"><figcaption>December 18. összes önálló útvonala a Campus Heart térképén (18:24–19:10, 1.7.0-s verzió). A szín az idővel változik: rózsaszín → kék → zöld → sárga.</figcaption></figure>
+  <h3 style="margin-top:34px">Ugyanez a hely a szimulációban (Gazebo, 1.7.1-es verzió)</h3>
+  <p class="mute">A valódi V3 térképből Gazebo világot is készítettem. A térkép minden foglalt képpontjából egy oszlop lesz, olyan magas, amilyennek a pontfelhőben mértük (kék: alacsony bútor, lila és homokszín: magasabb tárgyak, szürke: falak), zöld: virtuális fal. A szimulált LiDAR pontosan azt látja, ami a térképen van, így a navigációt a számítógépen is ugyanazon a térképen lehet tesztelni, amin a valódi robot ment.</p>
+  <figure class="bigmap" style="margin-top:14px"><img src="img/gz_v3_world.jpg" alt="A Campus Heart V3 világ a Gazebóban, felülről" loading="lazy"><figcaption>A Campus Heart V3 világ a Gazebóban, felülről</figcaption></figure>
+  <div class="msteps" style="margin-top:18px"><figure><img src="img/gz_v3_robot_view.jpg" alt="Amit a robot a kezdőpontról „lát”: a lelátó előtti sáv" loading="lazy"><figcaption>Amit a robot a kezdőpontról „lát”: a lelátó előtti sáv</figcaption></figure><figure><img src="img/gz_v3_east.jpg" alt="A csarnok a keleti végéből" loading="lazy"><figcaption>A csarnok a keleti végéből</figcaption></figure></div>
  </div>
 </section>
 
@@ -547,7 +551,7 @@
    <li><div><b>Térkép frissítése</b>: a lelátó melletti sáv tárgyai kerüljenek fel a térképre (vagy virtuális fal), hogy a robot előre kikerülje őket.</div></li>
    <li><div><b>Kényelem</b>: a Campus Heart legyen az alapértelmezett helyszín, és a TRON Control mutassa élőben az akkut.</div></li>
   </ol>
-  <footer style="margin-top:36px">Forrás: GitHub, <a href="https://github.com/Morganaa-01/Tron-Control/tree/tron-control-1.7.0">Morganaa-01/Tron-Control</a>, ág: <i>tron-control-1.7.0</i> (docs/HANDOFF.md, docs/CODE_GUIDE.md, laborjegyzetek, naplók). Képek: a Dell képernyőképei (okt.–dec.), TRON Control-képek, a dec. 15–16-i videók kockái, a korábbi ChatGPT-s munkajegyzetek és a <a href="https://youtu.be/8qie8q1bnBw">Gazebo-bemutató videó</a>.</footer>
+  <footer style="margin-top:36px">Forrás: GitHub, <a href="https://github.com/Morganaa-01/Tron-Control/tree/tron-control-1.7.1">Morganaa-01/Tron-Control</a>, ág: <i>tron-control-1.7.1</i> (docs/HANDOFF.md, docs/CODE_GUIDE.md, laborjegyzetek, naplók). Képek: a Dell képernyőképei (okt.–dec.), TRON Control-képek, a dec. 15–16-i videók kockái, a korábbi ChatGPT-s munkajegyzetek és a <a href="https://youtu.be/8qie8q1bnBw">Gazebo-bemutató videó</a>.</footer>
  </div>
 </section>
 
@@ -592,7 +596,8 @@ const vers=[
 ["1.6.7","dec. 18.","a valódi Campus Heart térkép (V3) új helyszínként, emberi nyomok törölve"],
 ["1.6.8","dec. 18. du.","sima érkezés a célba, nincs téves hiba a „mindent leállít”-nál"],
 ["1.6.9","dec. 18. du.","egy céllal az egész Campus Hearton át (kerítés max. 40 m), kerülő elzárt útnál"],
-["1.7.0","dec. 18. este","gyorsabb a Campus Heartban: elfelejti az elsétáló embereket, a biztonsági program nem fagyhat le; élesben 18/18 cél"]
+["1.7.0","dec. 18. este","gyorsabb a Campus Heartban: elfelejti az elsétáló embereket, a biztonsági program nem fagyhat le; élesben 18/18 cél"],
+["1.7.1","dec. 19.","Gazebo világ a valódi Campus Heart V3 térképből (valódi magasságok a pontfelhőből), világválasztó a Gazebo fülön"]
 ];
 document.getElementById('vers').innerHTML=vers.map((v,i)=>`<div class="ver${i==vers.length-1?' cur':''}"><b>${v[0]}</b><span class="dt">${v[1]}</span><span>${v[2]}</span></div>`).join('');
 

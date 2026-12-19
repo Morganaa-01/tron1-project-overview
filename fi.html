@@ -21,7 +21,7 @@
     <div class="kpi"><b>6.12.</b><span>ensimmäinen oikea itsenäinen A→B-matka, noin 3 m</span></div>
     <div class="kpi"><b>18/18</b><span>itsenäisesti saavutettua kohdetta Campus Heartissa 18.12.</span></div>
     <div class="kpi"><b>22,8 m</b><span>pisin itsenäinen kohde (Campus Heart)</span></div>
-    <div class="kpi"><b>1.2→1.7.0</b><span>TRON Controlin versiot 26.10. lähtien</span></div>
+    <div class="kpi"><b>1.2→1.7.1</b><span>TRON Controlin versiot 26.10. lähtien</span></div>
    </div>
   </div>
   <div class="pics">
@@ -451,7 +451,7 @@
 <section class="band" id="verziok" style="background:var(--panel)">
  <div class="in">
   <h2>TRON Controlin kehitys</h2>
-  <p class="lead">Jokainen uusi versio asentuu vanhan rinnalle, joten aina voi palata taaksepäin. Nykyinen versio: <b>1.7.0</b>. <a href="https://github.com/Morganaa-01/Tron-Control/blob/tron-control-1.7.0/docs/CODE_GUIDE.md" target="_blank" rel="noopener">Koodiopas</a> (englanniksi) kertoo arkkitehtuurin, turvakerrokset ja jokaisen tiedoston.</p>
+  <p class="lead">Jokainen uusi versio asentuu vanhan rinnalle, joten aina voi palata taaksepäin. Nykyinen versio: <b>1.7.1</b>. <a href="https://github.com/Morganaa-01/Tron-Control/blob/tron-control-1.7.1/docs/CODE_GUIDE.md" target="_blank" rel="noopener">Koodiopas</a> (englanniksi) kertoo arkkitehtuurin, turvakerrokset ja jokaisen tiedoston.</p>
   <div class="vers" id="vers"></div>
  </div>
 </section>
@@ -522,6 +522,10 @@
   <h3 style="margin-top:30px">Neljä vaihetta keilauksesta ajoon</h3>
   <div class="msteps"><figure><img src="img/ch_v3_raw.jpg" alt="Raaka 2D-kartta" loading="lazy"><figcaption><b><span class="n">1</span>Raaka 2D-kartta</b>Tehty 3D-pistepilvestä: lattia suoristetaan, ja kaikki robotin korkeudella oleva muuttuu seinäksi (sininen).</figcaption></figure><figure><img src="img/ch_v3_clean.jpg" alt="Siivottu kartta" loading="lazy"><figcaption><b><span class="n">2</span>Siivottu kartta</b>Ihmisten jäljet poistetaan, jotta suunnittelija ei luule hallin keskellä olevan seiniä.</figcaption></figure><figure><img src="img/ch_v3_navmap.jpg" alt="Navigointikartta" loading="lazy"><figcaption><b><span class="n">3</span>Navigointikartta</b>Vihreä viiva: virtuaaliseinä sallitun alueen ympärillä. Vihreä alue: missä robotti saa ajaa turvavälin päässä kaikesta.</figcaption></figure><figure><img src="img/ch_v3_paths.jpg" alt="Todellinen ajo" loading="lazy"><figcaption><b><span class="n">4</span>Todellinen ajo</b>Robotin todellinen reitti 18.12. klo 18:24–19:10. Väri muuttuu ajan mukaan: alussa vaaleanpunainen, sitten sininen ja vihreä, lopussa keltainen.</figcaption></figure></div>
   <figure class="bigmap"><img src="img/ch_v3_paths_big.jpg" alt="Kaikki 18.12. itsenäiset reitit Campus Heartin kartalla (18:24–19:10, versio 1.7.0). Väri muuttuu ajan mukaan: vaaleanpunainen → sininen → vihreä → keltainen." loading="lazy"><figcaption>Kaikki 18.12. itsenäiset reitit Campus Heartin kartalla (18:24–19:10, versio 1.7.0). Väri muuttuu ajan mukaan: vaaleanpunainen → sininen → vihreä → keltainen.</figcaption></figure>
+  <h3 style="margin-top:34px">Sama paikka simulaatiossa (Gazebo, versio 1.7.1)</h3>
+  <p class="mute">Tein oikeasta V3-kartasta myös Gazebo-maailman. Jokaisesta kartan varatusta pikselistä tulee pylväs, joka on yhtä korkea kuin pistepilvessä mitattiin (sininen: matalat kalusteet, violetti ja hiekka: korkeammat esineet, harmaa: seinät), vihreä: virtuaaliseinät. Simuloitu LiDAR näkee täsmälleen sen, mitä kartalla on, joten navigointia voi testata tietokoneella samalla kartalla, jota oikea robotti käytti.</p>
+  <figure class="bigmap" style="margin-top:14px"><img src="img/gz_v3_world.jpg" alt="Campus Heart V3 -maailma Gazebossa ylhäältä" loading="lazy"><figcaption>Campus Heart V3 -maailma Gazebossa ylhäältä</figcaption></figure>
+  <div class="msteps" style="margin-top:18px"><figure><img src="img/gz_v3_robot_view.jpg" alt="Mitä robotti ”näkee” aloituspisteestä: kaista katsomon edessä" loading="lazy"><figcaption>Mitä robotti ”näkee” aloituspisteestä: kaista katsomon edessä</figcaption></figure><figure><img src="img/gz_v3_east.jpg" alt="Halli itäpäästä" loading="lazy"><figcaption>Halli itäpäästä</figcaption></figure></div>
  </div>
 </section>
 
@@ -546,7 +550,7 @@
    <li><div><b>Kartan päivitys</b>: katsomon vieressä olevan kaistan esineet kartalle (tai virtuaaliseinä), jotta robotti kiertää ne etukäteen.</div></li>
    <li><div><b>Mukavuus</b>: Campus Heart oletuspaikaksi ja akun varaus näkyviin TRON Controliin livenä.</div></li>
   </ol>
-  <footer style="margin-top:36px">Lähde: GitHub, <a href="https://github.com/Morganaa-01/Tron-Control/tree/tron-control-1.7.0">Morganaa-01/Tron-Control</a>, haara <i>tron-control-1.7.0</i> (docs/HANDOFF.md, docs/CODE_GUIDE.md, laboratoriomuistiinpanot, lokit). Kuvat: Dellin kuvakaappaukset (loka–joulukuu), TRON Control -kuvat, ruudut 15.–16. joulukuuta kuvatuista videoista, aiemmat ChatGPT-työmuistiinpanot ja <a href="https://youtu.be/8qie8q1bnBw">Gazebo-esittelyvideo</a>.</footer>
+  <footer style="margin-top:36px">Lähde: GitHub, <a href="https://github.com/Morganaa-01/Tron-Control/tree/tron-control-1.7.1">Morganaa-01/Tron-Control</a>, haara <i>tron-control-1.7.1</i> (docs/HANDOFF.md, docs/CODE_GUIDE.md, laboratoriomuistiinpanot, lokit). Kuvat: Dellin kuvakaappaukset (loka–joulukuu), TRON Control -kuvat, ruudut 15.–16. joulukuuta kuvatuista videoista, aiemmat ChatGPT-työmuistiinpanot ja <a href="https://youtu.be/8qie8q1bnBw">Gazebo-esittelyvideo</a>.</footer>
  </div>
 </section>
 
@@ -591,7 +595,8 @@ const vers=[
 ["1.6.7","18.12.","oikea Campus Heart -kartta (V3) uutena paikkana, ihmisten jäljet poistettu"],
 ["1.6.8","18.12. ip.","pehmeä saapuminen kohteeseen, ei väärää virhettä ”pysäytä kaikki” -toiminnossa"],
 ["1.6.9","18.12. ip.","yksi kohde koko Campus Heartin poikki (aita enintään 40 m), kiertotie tukitulla reitillä"],
-["1.7.0","18.12. ilta","nopeampi Campus Heartissa: unohtaa pois kävelevät ihmiset, turvaohjelma ei voi kaatua; livenä 18/18 kohdetta"]
+["1.7.0","18.12. ilta","nopeampi Campus Heartissa: unohtaa pois kävelevät ihmiset, turvaohjelma ei voi kaatua; livenä 18/18 kohdetta"],
+["1.7.1","19.12.","Gazebo-maailma oikeasta Campus Heart V3 -kartasta (oikeat korkeudet pistepilvestä), maailman valinta Gazebo-välilehdellä"]
 ];
 document.getElementById('vers').innerHTML=vers.map((v,i)=>`<div class="ver${i==vers.length-1?' cur':''}"><b>${v[0]}</b><span class="dt">${v[1]}</span><span>${v[2]}</span></div>`).join('');
 

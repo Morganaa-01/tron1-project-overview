@@ -21,7 +21,7 @@
     <div class="kpi"><b>6 Dec</b><span>first real autonomous A→B trip, about 3 m</span></div>
     <div class="kpi"><b>18/18</b><span>autonomous goals reached in Campus Heart on 18 Dec</span></div>
     <div class="kpi"><b>22.8 m</b><span>longest autonomous goal (Campus Heart)</span></div>
-    <div class="kpi"><b>1.2→1.7.0</b><span>TRON Control versions since 26 Oct</span></div>
+    <div class="kpi"><b>1.2→1.7.1</b><span>TRON Control versions since 26 Oct</span></div>
    </div>
   </div>
   <div class="pics">
@@ -451,7 +451,7 @@
 <section class="band" id="verziok" style="background:var(--panel)">
  <div class="in">
   <h2>How TRON Control evolved</h2>
-  <p class="lead">Each new version installs next to the old one, so I can always go back. Current version: <b>1.7.0</b>. The <a href="https://github.com/Morganaa-01/Tron-Control/blob/tron-control-1.7.0/docs/CODE_GUIDE.md" target="_blank" rel="noopener">code guide</a> explains the architecture, the safety layers and every file.</p>
+  <p class="lead">Each new version installs next to the old one, so I can always go back. Current version: <b>1.7.1</b>. The <a href="https://github.com/Morganaa-01/Tron-Control/blob/tron-control-1.7.1/docs/CODE_GUIDE.md" target="_blank" rel="noopener">code guide</a> explains the architecture, the safety layers and every file.</p>
   <div class="vers" id="vers"></div>
  </div>
 </section>
@@ -522,6 +522,10 @@
   <h3 style="margin-top:30px">Four steps from the scan to the drive</h3>
   <div class="msteps"><figure><img src="img/ch_v3_raw.jpg" alt="Raw 2D map" loading="lazy"><figcaption><b><span class="n">1</span>Raw 2D map</b>Made from the 3D point cloud: the floor is levelled, then everything at robot height becomes a wall (blue).</figcaption></figure><figure><img src="img/ch_v3_clean.jpg" alt="Cleaned map" loading="lazy"><figcaption><b><span class="n">2</span>Cleaned map</b>The people trails are erased, so the planner does not think there are walls in the middle of the hall.</figcaption></figure><figure><img src="img/ch_v3_navmap.jpg" alt="Navigation map" loading="lazy"><figcaption><b><span class="n">3</span>Navigation map</b>Green line: virtual wall around the area I allow. Green area: where the robot may drive, keeping a safe distance from everything.</figcaption></figure><figure><img src="img/ch_v3_paths.jpg" alt="The real drive" loading="lazy"><figcaption><b><span class="n">4</span>The real drive</b>The robot’s real route on 18 December, 18:24–19:10. The colour changes with time: pink at the start, then blue and green, yellow at the end.</figcaption></figure></div>
   <figure class="bigmap"><img src="img/ch_v3_paths_big.jpg" alt="All autonomous routes of 18 December on the Campus Heart map (18:24–19:10, version 1.7.0). Colour: pink → blue → green → yellow as time passes." loading="lazy"><figcaption>All autonomous routes of 18 December on the Campus Heart map (18:24–19:10, version 1.7.0). Colour: pink → blue → green → yellow as time passes.</figcaption></figure>
+  <h3 style="margin-top:34px">The same place in the simulation (Gazebo, version 1.7.1)</h3>
+  <p class="mute">From the real V3 map I also made a Gazebo world. Every map cell becomes a column as tall as the point cloud measured there (blue: low furniture, lavender and sand: higher objects, grey: walls), green: virtual walls. The simulated LiDAR sees exactly what is on the map, so the navigation can be tested in the computer on the same map that the real robot used.</p>
+  <figure class="bigmap" style="margin-top:14px"><img src="img/gz_v3_world.jpg" alt="The Campus Heart V3 world in Gazebo, from above" loading="lazy"><figcaption>The Campus Heart V3 world in Gazebo, from above</figcaption></figure>
+  <div class="msteps" style="margin-top:18px"><figure><img src="img/gz_v3_robot_view.jpg" alt="What the robot “sees” from its start point: the lane in front of the stand" loading="lazy"><figcaption>What the robot “sees” from its start point: the lane in front of the stand</figcaption></figure><figure><img src="img/gz_v3_east.jpg" alt="The hall from the east end" loading="lazy"><figcaption>The hall from the east end</figcaption></figure></div>
  </div>
 </section>
 
@@ -546,7 +550,7 @@
    <li><div><b>Map update</b>: add the objects in the lane near the stand to the map (or a virtual wall), so the robot plans around them.</div></li>
    <li><div><b>Comfort</b>: Campus Heart as the default site, live battery level in TRON Control.</div></li>
   </ol>
-  <footer style="margin-top:36px">Source: GitHub, <a href="https://github.com/Morganaa-01/Tron-Control/tree/tron-control-1.7.0">Morganaa-01/Tron-Control</a>, branch <i>tron-control-1.7.0</i> (docs/HANDOFF.md, docs/CODE_GUIDE.md, lab notes, logs). Images: screenshots from the Dell (Oct–Dec), TRON Control images, frames from the 15–16 December videos, earlier ChatGPT work notes and the <a href="https://youtu.be/8qie8q1bnBw">Gazebo demo video</a>.</footer>
+  <footer style="margin-top:36px">Source: GitHub, <a href="https://github.com/Morganaa-01/Tron-Control/tree/tron-control-1.7.1">Morganaa-01/Tron-Control</a>, branch <i>tron-control-1.7.1</i> (docs/HANDOFF.md, docs/CODE_GUIDE.md, lab notes, logs). Images: screenshots from the Dell (Oct–Dec), TRON Control images, frames from the 15–16 December videos, earlier ChatGPT work notes and the <a href="https://youtu.be/8qie8q1bnBw">Gazebo demo video</a>.</footer>
  </div>
 </section>
 
@@ -591,7 +595,8 @@ const vers=[
 ["1.6.7","18 Dec","real Campus Heart map (V3) as a new site, people trails erased"],
 ["1.6.8","18 Dec p.m.","smooth arrival at the goal, no false error at “stop all”"],
 ["1.6.9","18 Dec p.m.","one goal across the whole Campus Heart (fence up to 40 m), detour when a way is blocked"],
-["1.7.0","18 Dec evening","faster in Campus Heart: forgets people who walk away, safety program cannot crash; 18/18 goals live"]
+["1.7.0","18 Dec evening","faster in Campus Heart: forgets people who walk away, safety program cannot crash; 18/18 goals live"],
+["1.7.1","19 Dec","Gazebo world made from the real Campus Heart V3 map (real heights from the point cloud), world choice in the Gazebo tab"]
 ];
 document.getElementById('vers').innerHTML=vers.map((v,i)=>`<div class="ver${i==vers.length-1?' cur':''}"><b>${v[0]}</b><span class="dt">${v[1]}</span><span>${v[2]}</span></div>`).join('');
 
