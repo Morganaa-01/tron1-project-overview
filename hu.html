@@ -33,7 +33,7 @@
 </header>
 
 <nav class="scroll" aria-label="Fejezetek">
- <a href="#rolam">Magamról</a><a href="#ido">Idővonal</a><a href="#rendszer">Felépítés</a><a href="#algoritmusok">Algoritmusok</a><a href="#tron-control">TRON Control</a><a href="#biztonsag">Biztonság</a><a href="#nehezsegek">Nehézségek</a><a href="#eszkozok">Eszközök</a><a href="#verziok">Verziók</a><a href="#eredmenyek">Labor eredmények</a><a href="#campus">Campus Heart</a><a href="#campus-eredmenyek">Campus Heart eredmények</a><a href="#kovetkezo">Következő lépések</a>
+ <a href="#rolam">Magamról</a><a href="#ido">Idővonal</a><a href="#rendszer">Felépítés</a><a href="#algoritmusok">Algoritmusok</a><a href="#tron-control">TRON Control</a><a href="#biztonsag">Biztonság</a><a href="#nehezsegek">Nehézségek</a><a href="#eszkozok">Eszközök</a><a href="#verziok">Verziók</a><a href="#eredmenyek">Labor eredmények</a><a href="#campus">Campus Heart</a><a href="#campus-terkep">V3 térkép</a><a href="#campus-eredmenyek">Campus Heart eredmények</a><a href="#kovetkezo">Következő lépések</a>
 </nav>
 
 <section class="band" id="rolam">
@@ -510,6 +510,20 @@
  </div>
 </section>
 
+<section class="band mapsec" id="campus-terkep">
+ <div class="in">
+  <h2>Campus Heart V3: a lézerszkenneléstől a térképig, amin a robot közlekedik</h2>
+  <p class="lead">December 18-án 4 percig vezettem végig a robotot a Campus Hearton. A LiDAR több millió 3D pontot rögzített. Ebből készítettem el a térképet, amin utána a robot magától elérte a 18 célt.</p>
+  <div class="mk"><div><b>51 × 35 m</b><span>a térkép területe</span></div><div><b>5 cm</b><span>a térkép egy képpontja</span></div><div><b>4 perc</b><span>térképező út (13:40–13:44)</span></div><div><b>550 MB</b><span>3D pontfelhő</span></div><div><b>4,1° → 0,01°</b><span>a padló dőlése, automatikusan javítva</span></div><div><b>1641</b><span>képpontnyi emberi nyom törölve</span></div><div><b>~300 m²</b><span>ahol a robot közlekedhet</span></div><div><b>~400 m</b><span>önállóan megtett út 46 perc alatt</span></div></div>
+  <h3>Tisztítás előtt és után</h3>
+  <div class="cmp"><img src="img/ch_v3_clean.jpg" alt="Tisztított Campus Heart térkép" loading="lazy"><img class="top" src="img/ch_v3_raw.jpg" alt="Nyers Campus Heart térkép narancs emberi nyomokkal" loading="lazy"><div class="bar"></div><span class="lab l">Nyers térkép</span><span class="lab r">Tisztított térkép</span><input type="range" min="0" max="100" value="50" aria-label="Hasonlítsd össze a nyers és a tisztított térképet"></div>
+  <p class="mute" style="margin-top:10px">Húzd a csúszkát. A narancs vonalak emberek, akik a szkennelés közben elsétáltak: a LiDAR falnak látta őket. Ezeket kitöröltem, a valódi falak és bútorok megmaradtak.</p>
+  <h3 style="margin-top:30px">Négy lépés a szkenneléstől a vezetésig</h3>
+  <div class="msteps"><figure><img src="img/ch_v3_raw.jpg" alt="Nyers 2D térkép" loading="lazy"><figcaption><b><span class="n">1</span>Nyers 2D térkép</b>A 3D pontfelhőből készül: a padlót vízszintesre igazítom, aztán ami a robot magasságában van, az fal lesz (kék).</figcaption></figure><figure><img src="img/ch_v3_clean.jpg" alt="Tisztított térkép" loading="lazy"><figcaption><b><span class="n">2</span>Tisztított térkép</b>Az emberek nyomait törlöm, így a tervező nem hiszi, hogy falak vannak a csarnok közepén.</figcaption></figure><figure><img src="img/ch_v3_navmap.jpg" alt="Navigációs térkép" loading="lazy"><figcaption><b><span class="n">3</span>Navigációs térkép</b>Zöld vonal: virtuális fal a megengedett terület körül. Zöld terület: ahol a robot közlekedhet, biztonságos távolságot tartva mindentől.</figcaption></figure><figure><img src="img/ch_v3_paths.jpg" alt="Az igazi út" loading="lazy"><figcaption><b><span class="n">4</span>Az igazi út</b>A robot valódi útvonala december 18-án, 18:24–19:10 között. A szín az idővel változik: az elején rózsaszín, aztán kék és zöld, a végén sárga.</figcaption></figure></div>
+  <figure class="bigmap"><img src="img/ch_v3_paths_big.jpg" alt="December 18. összes önálló útvonala a Campus Heart térképén (18:24–19:10, 1.7.0-s verzió). A szín az idővel változik: rózsaszín → kék → zöld → sárga." loading="lazy"><figcaption>December 18. összes önálló útvonala a Campus Heart térképén (18:24–19:10, 1.7.0-s verzió). A szín az idővel változik: rózsaszín → kék → zöld → sárga.</figcaption></figure>
+ </div>
+</section>
+
 <section class="band dark" id="campus-eredmenyek">
  <div class="in">
   <h2>Campus Heart: eredmények és tesztek</h2>
@@ -593,6 +607,8 @@ document.getElementById('prev').addEventListener('click',()=>step(-1));
 document.getElementById('next').addEventListener('click',()=>step(1));
 gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 }
+
+document.querySelectorAll('.cmp input').forEach(r=>r.addEventListener('input',()=>r.parentElement.style.setProperty('--p',r.value+'%')));
 </script>
 </body>
 </html>

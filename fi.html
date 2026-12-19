@@ -32,7 +32,7 @@
 </header>
 
 <nav class="scroll" aria-label="Osiot">
- <a href="#rolam">Minusta</a><a href="#ido">Aikajana</a><a href="#rendszer">Rakenne</a><a href="#algoritmusok">Algoritmit</a><a href="#tron-control">TRON Control</a><a href="#biztonsag">Turvallisuus</a><a href="#nehezsegek">Haasteet</a><a href="#eszkozok">Työkalut</a><a href="#verziok">Versiot</a><a href="#eredmenyek">Laboratorion tulokset</a><a href="#campus">Campus Heart</a><a href="#campus-eredmenyek">Campus Heartin tulokset</a><a href="#kovetkezo">Seuraavat askeleet</a>
+ <a href="#rolam">Minusta</a><a href="#ido">Aikajana</a><a href="#rendszer">Rakenne</a><a href="#algoritmusok">Algoritmit</a><a href="#tron-control">TRON Control</a><a href="#biztonsag">Turvallisuus</a><a href="#nehezsegek">Haasteet</a><a href="#eszkozok">Työkalut</a><a href="#verziok">Versiot</a><a href="#eredmenyek">Laboratorion tulokset</a><a href="#campus">Campus Heart</a><a href="#campus-terkep">V3-kartta</a><a href="#campus-eredmenyek">Campus Heartin tulokset</a><a href="#kovetkezo">Seuraavat askeleet</a>
 </nav>
 
 <section class="band" id="rolam">
@@ -509,6 +509,20 @@
  </div>
 </section>
 
+<section class="band mapsec" id="campus-terkep">
+ <div class="in">
+  <h2>Campus Heart V3: laserkeilauksesta kartaksi, jolla robotti ajaa</h2>
+  <p class="lead">Ajoin 18. joulukuuta robotilla Campus Heartin läpi 4 minuutissa. LiDAR tallensi miljoonia 3D-pisteitä. Niistä tein kartan, jonka avulla robotti saavutti sen jälkeen itse 18 kohdetta.</p>
+  <div class="mk"><div><b>51 × 35 m</b><span>kartan pinta-ala</span></div><div><b>5 cm</b><span>kartan yksi pikseli</span></div><div><b>4 min</b><span>kartoitusajo (13:40–13:44)</span></div><div><b>550 MB</b><span>3D-pistepilvi</span></div><div><b>4,1° → 0,01°</b><span>lattian kallistus, korjattu automaattisesti</span></div><div><b>1641</b><span>pikseliä kävelijöiden jälkiä poistettu</span></div><div><b>~300 m²</b><span>alue, jolla robotti saa ajaa</span></div><div><b>~400 m</b><span>ajettu itsenäisesti 46 minuutissa</span></div></div>
+  <h3>Ennen ja jälkeen siivouksen</h3>
+  <div class="cmp"><img src="img/ch_v3_clean.jpg" alt="Siivottu Campus Heartin kartta" loading="lazy"><img class="top" src="img/ch_v3_raw.jpg" alt="Campus Heartin raakakartta, oranssit ihmisten jäljet" loading="lazy"><div class="bar"></div><span class="lab l">Raakakartta</span><span class="lab r">Siivottu kartta</span><input type="range" min="0" max="100" value="50" aria-label="Vertaa raakaa ja siivottua karttaa"></div>
+  <p class="mute" style="margin-top:10px">Vedä liukusäädintä. Oranssit viivat ovat ihmisiä, jotka kävelivät ohi keilauksen aikana: LiDAR näki heidät seininä. Poistin ne; oikeat seinät ja kalusteet jäävät.</p>
+  <h3 style="margin-top:30px">Neljä vaihetta keilauksesta ajoon</h3>
+  <div class="msteps"><figure><img src="img/ch_v3_raw.jpg" alt="Raaka 2D-kartta" loading="lazy"><figcaption><b><span class="n">1</span>Raaka 2D-kartta</b>Tehty 3D-pistepilvestä: lattia suoristetaan, ja kaikki robotin korkeudella oleva muuttuu seinäksi (sininen).</figcaption></figure><figure><img src="img/ch_v3_clean.jpg" alt="Siivottu kartta" loading="lazy"><figcaption><b><span class="n">2</span>Siivottu kartta</b>Ihmisten jäljet poistetaan, jotta suunnittelija ei luule hallin keskellä olevan seiniä.</figcaption></figure><figure><img src="img/ch_v3_navmap.jpg" alt="Navigointikartta" loading="lazy"><figcaption><b><span class="n">3</span>Navigointikartta</b>Vihreä viiva: virtuaaliseinä sallitun alueen ympärillä. Vihreä alue: missä robotti saa ajaa turvavälin päässä kaikesta.</figcaption></figure><figure><img src="img/ch_v3_paths.jpg" alt="Todellinen ajo" loading="lazy"><figcaption><b><span class="n">4</span>Todellinen ajo</b>Robotin todellinen reitti 18.12. klo 18:24–19:10. Väri muuttuu ajan mukaan: alussa vaaleanpunainen, sitten sininen ja vihreä, lopussa keltainen.</figcaption></figure></div>
+  <figure class="bigmap"><img src="img/ch_v3_paths_big.jpg" alt="Kaikki 18.12. itsenäiset reitit Campus Heartin kartalla (18:24–19:10, versio 1.7.0). Väri muuttuu ajan mukaan: vaaleanpunainen → sininen → vihreä → keltainen." loading="lazy"><figcaption>Kaikki 18.12. itsenäiset reitit Campus Heartin kartalla (18:24–19:10, versio 1.7.0). Väri muuttuu ajan mukaan: vaaleanpunainen → sininen → vihreä → keltainen.</figcaption></figure>
+ </div>
+</section>
+
 <section class="band dark" id="campus-eredmenyek">
  <div class="in">
   <h2>Campus Heart: tulokset ja testit</h2>
@@ -592,6 +606,8 @@ document.getElementById('prev').addEventListener('click',()=>step(-1));
 document.getElementById('next').addEventListener('click',()=>step(1));
 gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 }
+
+document.querySelectorAll('.cmp input').forEach(r=>r.addEventListener('input',()=>r.parentElement.style.setProperty('--p',r.value+'%')));
 </script>
 </body>
 </html>

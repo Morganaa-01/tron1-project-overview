@@ -32,7 +32,7 @@
 </header>
 
 <nav class="scroll" aria-label="Sections">
- <a href="#rolam">About</a><a href="#ido">Timeline</a><a href="#rendszer">Architecture</a><a href="#algoritmusok">Algorithms</a><a href="#tron-control">TRON Control</a><a href="#biztonsag">Safety</a><a href="#nehezsegek">Challenges</a><a href="#eszkozok">Tools</a><a href="#verziok">Versions</a><a href="#eredmenyek">Lab results</a><a href="#campus">Campus Heart</a><a href="#campus-eredmenyek">Campus Heart results</a><a href="#kovetkezo">Next steps</a>
+ <a href="#rolam">About</a><a href="#ido">Timeline</a><a href="#rendszer">Architecture</a><a href="#algoritmusok">Algorithms</a><a href="#tron-control">TRON Control</a><a href="#biztonsag">Safety</a><a href="#nehezsegek">Challenges</a><a href="#eszkozok">Tools</a><a href="#verziok">Versions</a><a href="#eredmenyek">Lab results</a><a href="#campus">Campus Heart</a><a href="#campus-terkep">V3 map</a><a href="#campus-eredmenyek">Campus Heart results</a><a href="#kovetkezo">Next steps</a>
 </nav>
 
 <section class="band" id="rolam">
@@ -509,6 +509,20 @@
  </div>
 </section>
 
+<section class="band mapsec" id="campus-terkep">
+ <div class="in">
+  <h2>Campus Heart V3: from a laser scan to a map the robot drives on</h2>
+  <p class="lead">On 18 December I drove the robot through Campus Heart for 4 minutes. Its LiDAR recorded millions of 3D points. From them I made the map that the robot then used to reach 18 goals by itself.</p>
+  <div class="mk"><div><b>51 × 35 m</b><span>area of the map</span></div><div><b>5 cm</b><span>one pixel of the map</span></div><div><b>4 min</b><span>mapping drive (13:40–13:44)</span></div><div><b>550 MB</b><span>3D point cloud</span></div><div><b>4.1° → 0.01°</b><span>floor tilt, corrected automatically</span></div><div><b>1641</b><span>pixels of walking people erased</span></div><div><b>~300 m²</b><span>area where the robot may drive</span></div><div><b>~400 m</b><span>driven autonomously in 46 minutes</span></div></div>
+  <h3>Before and after cleaning</h3>
+  <div class="cmp"><img src="img/ch_v3_clean.jpg" alt="Cleaned Campus Heart map" loading="lazy"><img class="top" src="img/ch_v3_raw.jpg" alt="Raw Campus Heart map with orange people trails" loading="lazy"><div class="bar"></div><span class="lab l">Raw map</span><span class="lab r">Cleaned map</span><input type="range" min="0" max="100" value="50" aria-label="Compare the raw and the cleaned map"></div>
+  <p class="mute" style="margin-top:10px">Drag the slider. The orange lines are people who walked past while I was scanning: the LiDAR saw them as walls. I erased them; the real walls and furniture stay.</p>
+  <h3 style="margin-top:30px">Four steps from the scan to the drive</h3>
+  <div class="msteps"><figure><img src="img/ch_v3_raw.jpg" alt="Raw 2D map" loading="lazy"><figcaption><b><span class="n">1</span>Raw 2D map</b>Made from the 3D point cloud: the floor is levelled, then everything at robot height becomes a wall (blue).</figcaption></figure><figure><img src="img/ch_v3_clean.jpg" alt="Cleaned map" loading="lazy"><figcaption><b><span class="n">2</span>Cleaned map</b>The people trails are erased, so the planner does not think there are walls in the middle of the hall.</figcaption></figure><figure><img src="img/ch_v3_navmap.jpg" alt="Navigation map" loading="lazy"><figcaption><b><span class="n">3</span>Navigation map</b>Green line: virtual wall around the area I allow. Green area: where the robot may drive, keeping a safe distance from everything.</figcaption></figure><figure><img src="img/ch_v3_paths.jpg" alt="The real drive" loading="lazy"><figcaption><b><span class="n">4</span>The real drive</b>The robot’s real route on 18 December, 18:24–19:10. The colour changes with time: pink at the start, then blue and green, yellow at the end.</figcaption></figure></div>
+  <figure class="bigmap"><img src="img/ch_v3_paths_big.jpg" alt="All autonomous routes of 18 December on the Campus Heart map (18:24–19:10, version 1.7.0). Colour: pink → blue → green → yellow as time passes." loading="lazy"><figcaption>All autonomous routes of 18 December on the Campus Heart map (18:24–19:10, version 1.7.0). Colour: pink → blue → green → yellow as time passes.</figcaption></figure>
+ </div>
+</section>
+
 <section class="band dark" id="campus-eredmenyek">
  <div class="in">
   <h2>Campus Heart: results and tests</h2>
@@ -592,6 +606,8 @@ document.getElementById('prev').addEventListener('click',()=>step(-1));
 document.getElementById('next').addEventListener('click',()=>step(1));
 gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 }
+
+document.querySelectorAll('.cmp input').forEach(r=>r.addEventListener('input',()=>r.parentElement.style.setProperty('--p',r.value+'%')));
 </script>
 </body>
 </html>
