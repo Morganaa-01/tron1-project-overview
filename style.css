@@ -362,3 +362,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 @media(max-width:820px){.msteps{grid-template-columns:1fr}}
 .bigmap{margin-top:34px}
 .bigmap img{box-shadow:0 0 0 1px #252b35,0 20px 60px rgba(0,0,0,.5)}
+
+/* YouTube videos */
+.ytv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px;margin-top:22px;align-items:start}
+.ytv figure{margin:0}
+.ytv iframe{width:100%;border:0;border-radius:12px;background:#000;display:block}
+.ytv .wide iframe{aspect-ratio:16/9}
+.ytv .short iframe{aspect-ratio:9/16;max-width:320px;max-height:70vh;margin:0 auto}
+.ytv figcaption{font-size:14px;color:var(--mute);margin-top:6px}
